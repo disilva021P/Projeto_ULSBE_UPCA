@@ -38,6 +38,7 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 | `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, SQLite |
 
 * O utente não tem conta. Medicação, fotografias, tomas e contactos ficam só no SQLite do telemóvel.
+* A app traz um pacote inicial de conteúdos (`app/app/src/main/assets/conteudo_inicial.json`). Na primeira utilização copia esse pacote para o SQLite e funciona sem internet.
 
 ## Identidade visual
 
@@ -64,6 +65,10 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 | Início: registo dos últimos 7 dias (completo, incompleto ou sem tomas) | RF11 |
 | Histórico: "X de Y dias completos" nos últimos 30 dias; cada dia abre a lista dos medicamentos tomados e a hora | RF11 |
 | Contactos importantes: médico, farmácia, familiares e serviços de saúde, com chamada direta; o número leva a bandeira e o indicativo do país (🇵🇹 +351 por omissão) | RF15 |
+| Aprender: os temas uns por baixo dos outros (escolhe-se um) e artigos com ligações para sites oficiais | RF20 |
+| Perguntas do dia a dia: percursos de sim ou não que acabam em casa, SNS 24 ou 112 | RF12 a RF15 |
+| Sinais de alerta: cada cartão tem o seu botão de chamada, com o número lido do SQLite | RF17 |
+| Dicionário em toda a app: qualquer palavra do dicionário aparece sublinhada e, ao tocar, abre o significado | RF16 |
 | Definições: letra, leitura automática, notificações dos lembretes e apagar todos os dados | RF03, RF18 |
 
 A leitura automática vem desligada. A app pergunta na primeira utilização e a escolha pode ser mudada nas Definições. O botão "Ouvir" está sempre no topo de cada ecrã.
@@ -72,6 +77,7 @@ A leitura automática vem desligada. A app pergunta na primeira utilização e a
 
 | Texto do QR | O que faz |
 |---|---|
+| `cuidas://artigo/7` | Abre o artigo 7 |
 | `cuidas://receita?n=Ramipril&d=1%20comprimido&h=08:00,20:00&p=tensao&f=2026-12-31` | Abre "Adicionar medicamento" já preenchido (`f` é a data de término, opcional) |
 | Receita eletrónica do SNS (Base64 + gzip) | Lê cada linha `LRC`: código CNPEM, quantidade, horas e duração a partir da posologia |
 | `{"tipo":"receita","medicamentos":[...]}` | Formato JSON, vários medicamentos no mesmo código |
@@ -87,15 +93,16 @@ app/app/src/main/java/pt/ipca/cuidas/
   CuidasApp.kt      Application: inicia o Contentor uma vez ao arrancar
   Contentor.kt      object com os repositórios partilhados; os ViewModels usam Contentor.xxx
   Helpers.kt        funções de extensão (datas em pt-PT, leitura de JSON)
-  models/           data classes (Medicamento, Contacto, RegistoDia, ...)
-  data/local/       SQLite (CuidasBd, Esquema, Migracoes) e preferências
-  data/repository/  repositórios usados pelos ViewModels (medicamentos, tomas, registo dos dias, contactos)
+  models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...)
+  data/local/       SQLite (CuidasBd, Esquema, Migracoes), preferências e pacote inicial
+  data/repository/  repositórios usados pelos ViewModels (medicamentos, tomas, contactos, conteúdos, ...)
   lembretes/        alarmes e notificações das tomas
-  utils/            fotos, chamadas, voz e leitura de QR
+  utils/            fotos, chamadas, sites oficiais, voz e leitura de QR
   ui/theme/         Color.kt, Type.kt, Theme.kt (CuidasTheme)
   ui/components/    componentes reutilizáveis (MyTopBar, Ecra, Botoes, Cartao, Aviso, Texto, ...)
   ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (XxxViewState + StateFlow):
-                    boasvindas, home, medicamentos (+ form), historico, contactos, definicoes
+                    home, medicamentos (+ form), historico, contactos, sinaisalerta, diaadia, aprender,
+                    dicionario, definicoes, boasvindas
 ```
 
 ## Base de dados local (SQLite, versão 1)
@@ -106,9 +113,11 @@ app/app/src/main/java/pt/ipca/cuidas/
 | `horario` | horas de cada medicamento |
 | `toma` | tomas confirmadas (uma por horário e por dia) |
 | `contacto` | contactos importantes; o SNS 24 e o 112 têm chave fixa e não se podem apagar |
+| `conteudo` | cada conteúdo aprovado com a sua versão |
 
 ## Pontos a confirmar com a ULSBE
 
+* Os conteúdos e os percursos de exemplo.
 * O formato do QR das receitas (SPMS).
 * A ligação a partir da MyULSBE.
 
@@ -119,3 +128,4 @@ app/app/src/main/java/pt/ipca/cuidas/
 ---
 
 *Esta aplicação não substitui um profissional de saúde.*
+ 

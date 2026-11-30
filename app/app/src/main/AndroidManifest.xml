@@ -39,7 +39,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Ligação direta a partir da MyULSBE ou de um código QR: cuidas://abrir, cuidas://receita?... -->
+            <!-- Ligação direta a partir da MyULSBE ou de um código QR: cuidas://abrir, cuidas://artigo/ID, cuidas://receita?... -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -74,3 +74,4 @@
         </provider>
     </application>
 </manifest>
+ 

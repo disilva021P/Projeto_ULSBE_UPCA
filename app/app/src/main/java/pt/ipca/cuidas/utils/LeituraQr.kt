@@ -1,4 +1,4 @@
-// Interpreta o texto dos códigos QR: receita (RF06) e abertura da aplicação (RF04).
+// Interpreta o texto dos códigos QR: receita (RF06), artigo e abertura da aplicação (RF04).
 package pt.ipca.cuidas.utils
 
 import android.net.Uri
@@ -19,6 +19,7 @@ object LeituraQr {
     // Resultado da leitura de um código QR ou de uma ligação cuidas:// (só usado com a LeituraQr).
     sealed class QrLido {
         class Receita(val medicamentos: List<Medicamento>) : QrLido()
+        class Artigo(val id: Long) : QrLido()
         object Abrir : QrLido()
         object Desconhecido : QrLido()
     }
@@ -34,10 +35,11 @@ object LeituraQr {
         }
     }
 
-    // Lê uma ligação cuidas:// (receita ou abrir a app).
+    // Lê uma ligação cuidas:// (receita, artigo ou abrir a app).
     fun deLigacao(uri: Uri?): QrLido {
         if (uri == null || !uri.scheme.equals("cuidas", ignoreCase = true)) return QrLido.Desconhecido
         return when (uri.host?.lowercase()) {
+            "artigo" -> uri.lastPathSegment?.toLongOrNull()?.let { QrLido.Artigo(it) } ?: QrLido.Desconhecido
             "receita" -> receitaLigacao(uri) ?: QrLido.Desconhecido
             "abrir" -> QrLido.Abrir
             else -> QrLido.Desconhecido
@@ -189,3 +191,4 @@ object LeituraQr {
         return if (h in 0..23 && m in 0..59) Horario(hora = h, minuto = m) else null
     }
 }
+ 

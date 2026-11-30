@@ -1,4 +1,4 @@
-// Contactos importantes em SQLite, incluindo os números oficiais do SNS 24 e do 112.
+// Contactos importantes em SQLite, incluindo os números usados pelos sinais de alerta.
 package pt.ipca.cuidas.data.repository
 
 import android.content.ContentValues
@@ -15,6 +15,9 @@ class ContactoRepositorio(private val bd: CuidasBd) {
 
     fun obter(id: Long): Contacto? =
         consultar("SELECT id, nome, numero, tipo, chave FROM contacto WHERE id = ?", id.toString()).firstOrNull()
+
+    fun porChave(chave: String): Contacto? =
+        consultar("SELECT id, nome, numero, tipo, chave FROM contacto WHERE chave = ?", chave).firstOrNull()
 
     // Insere ou atualiza um contacto.
     fun guardar(contacto: Contacto) {
@@ -57,3 +60,4 @@ class ContactoRepositorio(private val bd: CuidasBd) {
         const val ORDEM_PESSOAIS = 10
     }
 }
+ 

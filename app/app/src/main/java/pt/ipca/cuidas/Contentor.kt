@@ -7,6 +7,7 @@ import android.app.Application
 import pt.ipca.cuidas.data.local.CuidasBd
 import pt.ipca.cuidas.data.local.Preferencias
 import pt.ipca.cuidas.data.repository.ContactoRepositorio
+import pt.ipca.cuidas.data.repository.ConteudoRepositorio
 import pt.ipca.cuidas.data.repository.MedicamentoRepositorio
 import pt.ipca.cuidas.data.repository.RegistoDiasRepositorio
 import pt.ipca.cuidas.data.repository.TomaRepositorio
@@ -25,8 +26,11 @@ object Contentor {
     // Definições do utilizador guardadas no telemóvel (tamanho da letra, leitura em voz alta, boas vindas feitas, ...).
     val preferencias by lazy { Preferencias(app) }
 
-    // Base de dados SQLite da app (tabelas medicamento, horario, toma e contacto).
+    // Base de dados SQLite da app (medicamentos, tomas, contactos e conteúdos).
     val bd by lazy { CuidasBd(app) }
+
+    // Conteúdos aprovados pela ULSBE (artigos, perguntas, dicionário, percursos e sinais), guardados no telemóvel.
+    val conteudos by lazy { ConteudoRepositorio(app, bd) }
 
     // Acesso aos medicamentos e aos seus horários na base de dados (listar, guardar, apagar).
     val medicamentos by lazy { MedicamentoRepositorio(bd) }
@@ -46,3 +50,4 @@ object Contentor {
     // Marca e desmarca os alarmes dos lembretes de cada toma, segundo os horários dos medicamentos e as preferências.
     val agendador by lazy { AgendadorLembretes(app, medicamentos, preferencias) }
 }
+ 

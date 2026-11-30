@@ -1,0 +1,518 @@
+{
+ "nota": "Pacote inicial gerado a partir de backoffice/src/main/resources/conteudo-inicial.json. Os conteúdos de exemplo têm de ser aprovados pela ULSBE.",
+ "versao": "ca754584b198e0fd",
+ "itens": [
+  {
+   "id": 1,
+   "tipo": "ARTIGO",
+   "versao": 1,
+   "dados": {
+    "id": 1,
+    "modulo": "RECONCILIACAO_MEDICACAO",
+    "moduloNome": "Reconciliação da medicação",
+    "titulo": "Tenha sempre a sua lista de medicação",
+    "texto": "Guarde uma lista com todos os medicamentos que toma, mesmo os que compra sem receita. Leve a lista a todas as consultas, à urgência e ao internamento. Assim o médico sabe tudo o que está a tomar e evita erros.",
+    "pictograma": "lista",
+    "fonte": "DGS, Segurança do Doente",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "SNS 24",
+      "url": "https://www.sns24.gov.pt"
+     },
+     {
+      "titulo": "Portal do SNS",
+      "url": "https://www.sns.gov.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "ARTIGO",
+   "versao": 2,
+   "dados": {
+    "id": 2,
+    "modulo": "RECONCILIACAO_MEDICACAO",
+    "moduloNome": "Reconciliação da medicação",
+    "titulo": "Depois da alta, confirme o que mudou",
+    "texto": "Quando sai do hospital, a sua medicação pode ter mudado. Pergunte que medicamentos deve deixar de tomar, quais são novos e quais continuam iguais. Atualize a sua lista no mesmo dia.",
+    "pictograma": "hospital",
+    "fonte": "DGS, Segurança do Doente",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "SNS 24",
+      "url": "https://www.sns24.gov.pt"
+     },
+     {
+      "titulo": "Portal do SNS",
+      "url": "https://www.sns.gov.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "ARTIGO",
+   "versao": 3,
+   "dados": {
+    "id": 3,
+    "modulo": "ERROS_MEDICACAO",
+    "moduloNome": "Erros de medicação",
+    "titulo": "Caixas parecidas, medicamentos diferentes",
+    "texto": "Muitas caixas são parecidas. Confirme sempre o nome e a dose antes de tomar. Um genérico pode ter outro nome na caixa, mas ser o mesmo medicamento. Se tiver dúvidas, pergunte ao farmacêutico.",
+    "pictograma": "caixas",
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "INFARMED",
+      "url": "https://www.infarmed.pt"
+     },
+     {
+      "titulo": "SNS 24",
+      "url": "https://www.sns24.gov.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "ARTIGO",
+   "versao": 4,
+   "dados": {
+    "id": 4,
+    "modulo": "ERROS_MEDICACAO",
+    "moduloNome": "Erros de medicação",
+    "titulo": "Nunca tome a dose a dobrar",
+    "texto": "Se se esqueceu de uma toma, não tome duas doses de uma vez para compensar. Use a função Perguntas do dia a dia para saber o que fazer.",
+    "pictograma": "alerta",
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "INFARMED",
+      "url": "https://www.infarmed.pt"
+     },
+     {
+      "titulo": "SNS 24",
+      "url": "https://www.sns24.gov.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "ARTIGO",
+   "versao": 5,
+   "dados": {
+    "id": 5,
+    "modulo": "USO_SEGURO_MEDICAMENTO",
+    "moduloNome": "Uso seguro do medicamento",
+    "titulo": "Como guardar os medicamentos",
+    "texto": "Guarde os medicamentos num sítio fresco e seco, longe do calor e da humidade da casa de banho. Mantenha-os na caixa original e fora do alcance das crianças. Não use medicamentos fora do prazo.",
+    "pictograma": "casa",
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "INFARMED",
+      "url": "https://www.infarmed.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "ARTIGO",
+   "versao": 6,
+   "dados": {
+    "id": 6,
+    "modulo": "USO_SEGURO_MEDICAMENTO",
+    "moduloNome": "Uso seguro do medicamento",
+    "titulo": "Medicamentos fora de uso",
+    "texto": "Não deite medicamentos no lixo nem na sanita. Entregue os que já não usa, e as embalagens vazias, na farmácia, no contentor próprio.",
+    "pictograma": "farmacia",
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "INFARMED",
+      "url": "https://www.infarmed.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "ARTIGO",
+   "versao": 7,
+   "dados": {
+    "id": 7,
+    "modulo": "COMUNICACAO_PROFISSIONAIS",
+    "moduloNome": "Comunicação com os profissionais",
+    "titulo": "Diga quando não percebeu",
+    "texto": "Não tenha vergonha de dizer que não percebeu. Peça ao médico ou ao enfermeiro para explicar outra vez, com palavras simples. Repita pelas suas palavras o que tem de fazer, para confirmar que percebeu bem.",
+    "pictograma": "conversa",
+    "fonte": "DGS, Literacia em Saúde",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "Direção-Geral da Saúde",
+      "url": "https://www.dgs.pt"
+     },
+     {
+      "titulo": "SNS 24",
+      "url": "https://www.sns24.gov.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "ARTIGO",
+   "versao": 8,
+   "dados": {
+    "id": 8,
+    "modulo": "PARTICIPACAO_DOENTE",
+    "moduloNome": "Participação do doente",
+    "titulo": "A sua segurança também depende de si",
+    "texto": "Fale das suas alergias e dos medicamentos que toma. Se algo não lhe parece bem, diga. Pode sempre ligar para o SNS 24, ou para o 112 em caso de emergência.",
+    "pictograma": "pessoa",
+    "fonte": "OMS, Plano de Ação Global para a Segurança do Doente",
+    "dataRevisao": "2026-11-09",
+    "ligacoes": [
+     {
+      "titulo": "Direção-Geral da Saúde",
+      "url": "https://www.dgs.pt"
+     },
+     {
+      "titulo": "SNS 24",
+      "url": "https://www.sns24.gov.pt"
+     }
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "PERGUNTA",
+   "versao": 9,
+   "dados": {
+    "id": 9,
+    "artigoId": 4,
+    "modulo": "ERROS_MEDICACAO",
+    "moduloNome": "Erros de medicação",
+    "titulo": "O que faço se me esquecer de uma toma?",
+    "explicacao": "Nunca tome a dose a dobrar. Cada medicamento tem uma regra própria, que está no folheto. Se não souber, pergunte ao farmacêutico ou ligue para o SNS 24.",
+    "opcoes": [
+     {
+      "texto": "Tomo o dobro na toma seguinte",
+      "correta": false
+     },
+     {
+      "texto": "Leio o folheto ou pergunto ao farmacêutico",
+      "correta": true
+     },
+     {
+      "texto": "Deixo de tomar o medicamento",
+      "correta": false
+     }
+    ],
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09"
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "PERGUNTA",
+   "versao": 10,
+   "dados": {
+    "id": 10,
+    "artigoId": 1,
+    "modulo": "RECONCILIACAO_MEDICACAO",
+    "moduloNome": "Reconciliação da medicação",
+    "titulo": "O que deve levar às consultas?",
+    "explicacao": "Leve sempre a lista completa, com os medicamentos que compra sem receita. Pode mostrar a lista que tem nesta aplicação.",
+    "opcoes": [
+     {
+      "texto": "A lista de todos os medicamentos que toma",
+      "correta": true
+     },
+     {
+      "texto": "Só a última receita",
+      "correta": false
+     },
+     {
+      "texto": "Nada, o médico já sabe tudo",
+      "correta": false
+     }
+    ],
+    "fonte": "DGS, Segurança do Doente",
+    "dataRevisao": "2026-11-09"
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "PERGUNTA",
+   "versao": 11,
+   "dados": {
+    "id": 11,
+    "artigoId": 3,
+    "modulo": "ERROS_MEDICACAO",
+    "moduloNome": "Erros de medicação",
+    "titulo": "Duas caixas com nomes diferentes podem ser o mesmo medicamento?",
+    "explicacao": "O genérico tem o mesmo medicamento, mas outro nome na caixa. Se tomar os dois, pode tomar a dose a dobrar. Pergunte ao farmacêutico.",
+    "opcoes": [
+     {
+      "texto": "Sim, um genérico pode ter outro nome",
+      "correta": true
+     },
+     {
+      "texto": "Não, nomes diferentes são sempre medicamentos diferentes",
+      "correta": false
+     }
+    ],
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09"
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "PERGUNTA",
+   "versao": 12,
+   "dados": {
+    "id": 12,
+    "artigoId": 5,
+    "modulo": "USO_SEGURO_MEDICAMENTO",
+    "moduloNome": "Uso seguro do medicamento",
+    "titulo": "Onde deve guardar os medicamentos?",
+    "explicacao": "O calor e a humidade estragam os medicamentos. Guarde-os num armário fresco e seco, longe das crianças.",
+    "opcoes": [
+     {
+      "texto": "Na casa de banho",
+      "correta": false
+     },
+     {
+      "texto": "Num sítio fresco e seco, fora do alcance das crianças",
+      "correta": true
+     },
+     {
+      "texto": "Perto do fogão, para não esquecer",
+      "correta": false
+     }
+    ],
+    "fonte": "INFARMED",
+    "dataRevisao": "2026-11-09"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "PERGUNTA",
+   "versao": 13,
+   "dados": {
+    "id": 13,
+    "artigoId": 7,
+    "modulo": "COMUNICACAO_PROFISSIONAIS",
+    "moduloNome": "Comunicação com os profissionais",
+    "titulo": "Se não percebeu o que o médico disse, o que deve fazer?",
+    "explicacao": "Tem o direito de perceber. Peça para explicar outra vez com palavras simples. Pode escrever ou gravar as suas perguntas antes da consulta.",
+    "opcoes": [
+     {
+      "texto": "Ficar calado para não incomodar",
+      "correta": false
+     },
+     {
+      "texto": "Pedir para explicar outra vez",
+      "correta": true
+     }
+    ],
+    "fonte": "DGS, Literacia em Saúde",
+    "dataRevisao": "2026-11-09"
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "TERMO",
+   "versao": 14,
+   "dados": {
+    "id": 14,
+    "titulo": "Hipertensão",
+    "texto": "Tensão alta. O sangue faz força a mais nas paredes das artérias."
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "TERMO",
+   "versao": 15,
+   "dados": {
+    "id": 15,
+    "titulo": "Jejum",
+    "texto": "Não comer nem beber durante um tempo, normalmente antes de uma análise ou de uma cirurgia. Pergunte se pode beber água."
+   }
+  },
+  {
+   "id": 16,
+   "tipo": "TERMO",
+   "versao": 16,
+   "dados": {
+    "id": 16,
+    "titulo": "Efeito secundário",
+    "texto": "Um efeito que o medicamento pode causar além do efeito que se quer, por exemplo enjoo ou sono."
+   }
+  },
+  {
+   "id": 17,
+   "tipo": "TERMO",
+   "versao": 17,
+   "dados": {
+    "id": 17,
+    "titulo": "Genérico",
+    "texto": "Medicamento com a mesma substância e o mesmo efeito do original, mas com outro nome e normalmente mais barato."
+   }
+  },
+  {
+   "id": 18,
+   "tipo": "TERMO",
+   "versao": 18,
+   "dados": {
+    "id": 18,
+    "titulo": "Posologia",
+    "texto": "A quantidade de medicamento a tomar e quando tomar. Por exemplo, um comprimido de manhã."
+   }
+  },
+  {
+   "id": 19,
+   "tipo": "TERMO",
+   "versao": 19,
+   "dados": {
+    "id": 19,
+    "titulo": "Diurético",
+    "texto": "Medicamento que faz urinar mais. Ajuda a tirar líquido a mais do corpo."
+   }
+  },
+  {
+   "id": 20,
+   "tipo": "TERMO",
+   "versao": 20,
+   "dados": {
+    "id": 20,
+    "titulo": "Princípio ativo",
+    "texto": "A substância do medicamento que faz efeito. Está escrita na caixa, por baixo do nome."
+   }
+  },
+  {
+   "id": 21,
+   "tipo": "PERCURSO",
+   "versao": 21,
+   "dados": {
+    "id": 21,
+    "titulo": "Esqueci-me de um comprimido",
+    "texto": "Para saber o que fazer quando se esquece de uma toma.",
+    "passos": [
+     {
+      "pergunta": "Sente-se muito mal, com falta de ar, dor no peito ou desmaio?",
+      "acaoSim": "LIGAR_112",
+      "instrucaoSim": "",
+      "acaoNao": "SEGUINTE",
+      "instrucaoNao": ""
+     },
+     {
+      "pergunta": "Tomou mais comprimidos do que devia?",
+      "acaoSim": "LIGAR_SNS24",
+      "instrucaoSim": "",
+      "acaoNao": "SEGUINTE",
+      "instrucaoNao": ""
+     },
+     {
+      "pergunta": "Sabe o que diz o folheto sobre esquecer uma toma?",
+      "acaoSim": "FICAR_EM_CASA",
+      "instrucaoSim": "Siga o que diz o folheto. Nunca tome a dose a dobrar.",
+      "acaoNao": "FICAR_EM_CASA",
+      "instrucaoNao": "Não tome a dose a dobrar. Pergunte ao farmacêutico o que fazer com este medicamento. Se não conseguir, ligue para o SNS 24."
+     }
+    ],
+    "fonte": null
+   }
+  },
+  {
+   "id": 22,
+   "tipo": "PERCURSO",
+   "versao": 22,
+   "dados": {
+    "id": 22,
+    "titulo": "Tenho febre",
+    "texto": "Para saber se pode ficar em casa ou se deve pedir ajuda.",
+    "passos": [
+     {
+      "pergunta": "Tem dificuldade em respirar, dor no peito, manchas na pele ou está confuso?",
+      "acaoSim": "LIGAR_112",
+      "instrucaoSim": "",
+      "acaoNao": "SEGUINTE",
+      "instrucaoNao": ""
+     },
+     {
+      "pergunta": "A febre dura há mais de 3 dias ou tem uma doença crónica?",
+      "acaoSim": "LIGAR_SNS24",
+      "instrucaoSim": "",
+      "acaoNao": "SEGUINTE",
+      "instrucaoNao": ""
+     },
+     {
+      "pergunta": "Consegue beber líquidos e sente-se a melhorar?",
+      "acaoSim": "FICAR_EM_CASA",
+      "instrucaoSim": "Descanse, beba água e meça a temperatura. Se piorar, ligue para o SNS 24.",
+      "acaoNao": "LIGAR_SNS24",
+      "instrucaoNao": ""
+     }
+    ],
+    "fonte": null
+   }
+  },
+  {
+   "id": 23,
+   "tipo": "SINAL",
+   "versao": 23,
+   "dados": {
+    "id": 23,
+    "titulo": "Dor no peito ou falta de ar",
+    "texto": "Dor forte no peito, falta de ar ou desmaio.",
+    "destino": "LIGAR_112"
+   }
+  },
+  {
+   "id": 24,
+   "tipo": "SINAL",
+   "versao": 24,
+   "dados": {
+    "id": 24,
+    "titulo": "Fala ou cara diferente",
+    "texto": "Boca ao lado, braço sem força ou dificuldade em falar.",
+    "destino": "LIGAR_112"
+   }
+  },
+  {
+   "id": 25,
+   "tipo": "SINAL",
+   "versao": 25,
+   "dados": {
+    "id": 25,
+    "titulo": "Ferida vermelha ou quente",
+    "texto": "Ferida vermelha, inchada, quente ou com pus.",
+    "destino": "LIGAR_SNS24"
+   }
+  },
+  {
+   "id": 26,
+   "tipo": "SINAL",
+   "versao": 26,
+   "dados": {
+    "id": 26,
+    "titulo": "Tonturas depois de um medicamento novo",
+    "texto": "Tonturas, enjoo forte ou manchas na pele depois de começar um medicamento.",
+    "destino": "LIGAR_SNS24"
+   }
+  }
+ ]
+}
+ 

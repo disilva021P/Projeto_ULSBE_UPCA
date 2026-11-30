@@ -112,7 +112,7 @@ class MedicamentoFormViewModel : ViewModel() {
                     aoTerminar()
                 }
             }
-            QrLido.Abrir -> aoAvisar("Este código não é uma receita.")
+            is QrLido.Artigo, QrLido.Abrir -> aoAvisar("Este código não é uma receita.")
             QrLido.Desconhecido -> aoAvisar("Não foi possível ler a receita. Pode escrever à mão.")
         }
     }
@@ -157,3 +157,4 @@ class MedicamentoFormViewModel : ViewModel() {
         m.horarios.forEach { juntarHorario(it) }
     }
 }
+ 

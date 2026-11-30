@@ -57,10 +57,20 @@ object Esquema {
             )
             """.trimIndent()
         )
+        db.execSQL(
+            """
+            CREATE TABLE conteudo (
+                id INTEGER PRIMARY KEY,
+                tipo TEXT NOT NULL,
+                versao INTEGER NOT NULL,
+                dados TEXT NOT NULL
+            )
+            """.trimIndent()
+        )
         semearContactosDeServico(db)
     }
 
-    // Números oficiais do SNS 24 e do 112, que aparecem sempre nos contactos importantes.
+    // Números oficiais usados pelos sinais de alerta e pelas perguntas do dia a dia.
     // Têm chave para serem encontrados sem depender do nome escrito.
     private fun semearContactosDeServico(db: SQLiteDatabase) {
         listOf(
@@ -77,3 +87,4 @@ object Esquema {
         }
     }
 }
+ 

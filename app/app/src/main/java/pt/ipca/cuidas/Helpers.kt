@@ -33,3 +33,8 @@ fun Long.toShortTime(): String = Instant.ofEpochMilli(this).atZone(ZoneId.system
 // Campos em falta não fazem falhar a aplicação.
 fun JSONArray?.objetos(): List<JSONObject> =
     if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
+
+// Texto de um campo JSON, ou null se faltar ou estiver vazio.
+fun JSONObject.textoOuNulo(campo: String): String? =
+    if (isNull(campo)) null else optString(campo, "").ifBlank { null }
+ 

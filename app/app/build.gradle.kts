@@ -52,6 +52,7 @@ dependencies {
     // ViewModel e utilitários do ViewModel para Compose
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
-    // Leitura do código QR da receita
+    // Leitura do código QR da receita e dos códigos QR dos artigos
     implementation(libs.zxing.android.embedded)
 }
+ 

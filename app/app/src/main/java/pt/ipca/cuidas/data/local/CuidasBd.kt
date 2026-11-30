@@ -20,7 +20,7 @@ class CuidasBd(context: Context) : SQLiteOpenHelper(context, NOME, null, VERSAO)
         if (oldVersion < newVersion) Migracoes.paraVersao(newVersion, db)
     }
 
-    // RF03. Os números oficiais (SNS 24 e 112) ficam, porque não são pessoais.
+    // RF03. Os conteúdos aprovados e os números oficiais ficam, porque não são pessoais.
     fun apagarDadosDoUtilizador() {
         writableDatabase.transacao {
             delete("toma", null, null)
@@ -36,3 +36,4 @@ class CuidasBd(context: Context) : SQLiteOpenHelper(context, NOME, null, VERSAO)
         const val VERSAO = 1
     }
 }
+ 

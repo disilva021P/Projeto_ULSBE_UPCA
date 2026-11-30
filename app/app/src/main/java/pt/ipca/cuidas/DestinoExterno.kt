@@ -13,6 +13,7 @@ object DestinoExterno {
      * Verifica primeiro se existe um extra explícito para abrir diretamente o ecrã de medicamentos.
      * Caso contrário, tenta ler e interpretar o URI (deep link/QR code) associado ao intent:
      * - Se for uma receita válida, redireciona para o formulário de criação de medicamento com os dados do QR.
+     * - Se for um artigo, abre o artigo.
      * - Se for nulo, desconhecido ou apenas um comando genérico de abertura, retorna `null` (mantendo o fluxo padrão).
      *
      * @param intent O [Intent] recebido pela Activity (ex: via notificação, atalho ou link externo).
@@ -22,9 +23,11 @@ object DestinoExterno {
         if (intent == null) return null
         if (intent.getStringExtra(MainActivity.EXTRA_ABRIR) == MainActivity.ABRIR_MEDICAMENTOS) return Screen.Medicamentos.route
         val uri = intent.data ?: return null
-        return when (LeituraQr.deLigacao(uri)) {
+        return when (val lido = LeituraQr.deLigacao(uri)) {
+            is QrLido.Artigo -> Screen.ArtigoDetalhe.route.replace("{id}", lido.id.toString())
             is QrLido.Receita -> Screen.MedicamentoForm.criar(0, qr = uri.toString())
             QrLido.Abrir, QrLido.Desconhecido -> null
         }
     }
 }
+ 
