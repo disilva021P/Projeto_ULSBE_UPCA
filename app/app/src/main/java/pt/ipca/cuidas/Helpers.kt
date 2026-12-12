@@ -37,4 +37,3 @@ fun JSONArray?.objetos(): List<JSONObject> =
 // Texto de um campo JSON, ou null se faltar ou estiver vazio.
 fun JSONObject.textoOuNulo(campo: String): String? =
     if (isNull(campo)) null else optString(campo, "").ifBlank { null }
- 

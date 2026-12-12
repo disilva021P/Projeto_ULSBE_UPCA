@@ -7,7 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.ui.components.Aviso
@@ -23,7 +23,7 @@ fun ArtigoView(
     navController: NavController = rememberNavController(),
     id: Long = 0L,
 ) {
-    val viewModel: ArtigoViewModel = viewModel()
+    val viewModel: ArtigoViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(id) {
@@ -55,4 +55,3 @@ fun ArtigoView(
         LigacoesOficiais(artigo.ligacoes)
     }
 }
- 

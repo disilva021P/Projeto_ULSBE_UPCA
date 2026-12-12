@@ -5,11 +5,12 @@ app/app/build/
 app/local.properties
 app/.idea/
 *.iml
-# Backoffice
-backoffice/target/
-backoffice/.idea/
 .DS_Store
 app/.kotlin/
-backoffice/dados-demo/
 _backup/
-.idea/
+
+# Cópias de segurança locais (levam o google-services.json)
+_backup-*.zip
+
+# Configuração do Firebase (chaves do projeto)
+google-services.json

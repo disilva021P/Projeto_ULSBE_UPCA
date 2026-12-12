@@ -22,4 +22,3 @@ fun LigacoesOficiais(ligacoes: List<LigacaoOficial>) {
     }
     Text("Abre o site no navegador do telemóvel.", style = MaterialTheme.typography.bodyMedium, color = Cores.TextoSuave)
 }
- 

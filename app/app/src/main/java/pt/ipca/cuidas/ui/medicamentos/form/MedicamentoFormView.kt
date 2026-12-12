@@ -13,7 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.ui.components.BotaoPerigo
@@ -37,7 +37,7 @@ fun MedicamentoFormView(
     qr: String? = null,
 ) {
     val context = LocalContext.current
-    val viewModel: MedicamentoFormViewModel = viewModel()
+    val viewModel: MedicamentoFormViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
     var confirmarApagar by remember { mutableStateOf(false) }
 

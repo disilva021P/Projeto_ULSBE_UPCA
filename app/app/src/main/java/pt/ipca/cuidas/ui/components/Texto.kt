@@ -23,7 +23,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import pt.ipca.cuidas.Contentor
 import pt.ipca.cuidas.models.Termo
 import pt.ipca.cuidas.ui.theme.Cores
 
@@ -66,9 +65,9 @@ fun Texto(
 // Explicação de um termo do dicionário, lida em voz alta.
 @Composable
 fun DialogoTermo(termo: Termo, aoFechar: () -> Unit) {
-    val c = Contentor
+    val falarTexto = LocalFalar.current
     val falar = "${termo.titulo}. ${termo.texto}"
-    LaunchedEffect(termo) { c.voz.falar(falar) }
+    LaunchedEffect(termo) { falarTexto(falar) }
     AlertDialog(
         onDismissRequest = aoFechar,
         title = { Text(termo.titulo) },
@@ -79,7 +78,7 @@ fun DialogoTermo(termo: Termo, aoFechar: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = { c.voz.falar(falar) }, modifier = Modifier.heightIn(min = 56.dp)) {
+            TextButton(onClick = { falarTexto(falar) }, modifier = Modifier.heightIn(min = 56.dp)) {
                 Text("Ouvir", style = MaterialTheme.typography.labelLarge)
             }
         },
@@ -121,4 +120,3 @@ fun anotarTermos(texto: String, termos: List<Termo>): AnnotatedString {
         append(texto.substring(pos))
     }
 }
- 

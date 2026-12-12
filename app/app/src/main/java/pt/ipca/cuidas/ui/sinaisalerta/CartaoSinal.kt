@@ -43,4 +43,3 @@ fun CartaoSinal(sinal: Sinal, contactos: ContactosServico) {
         if (contacto != null) BotaoLigar(contacto)
     }
 }
- 

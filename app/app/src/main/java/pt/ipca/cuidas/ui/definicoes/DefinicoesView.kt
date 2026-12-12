@@ -7,7 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.Screen
@@ -24,7 +24,7 @@ fun DefinicoesView(
     navController: NavController = rememberNavController(),
 ) {
     val context = LocalContext.current
-    val viewModel: DefinicoesViewModel = viewModel()
+    val viewModel: DefinicoesViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(Unit) {

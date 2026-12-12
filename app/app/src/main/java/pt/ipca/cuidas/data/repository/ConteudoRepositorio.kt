@@ -1,17 +1,16 @@
-// Conteúdos aprovados guardados em SQLite, item a item, com a versão de cada um.
+// Conteúdos aprovados guardados em SQLite (Room), item a item, com a versão de cada um.
 package pt.ipca.cuidas.data.repository
 
-import android.content.ContentValues
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
 import pt.ipca.cuidas.data.local.CuidasBd
 import pt.ipca.cuidas.data.local.PacoteInicial
-import pt.ipca.cuidas.data.local.contar
-import pt.ipca.cuidas.data.local.transacao
+import pt.ipca.cuidas.data.local.entidades.ConteudoEntidade
 import pt.ipca.cuidas.models.Conteudos
 import pt.ipca.cuidas.models.ItemConteudo
 
-class ConteudoRepositorio(private val context: Context, private val bd: CuidasBd) {
+class ConteudoRepositorio(private val context: Context, bd: CuidasBd) {
+
+    private val dao = bd.conteudoDao()
 
     // Lê sempre os conteúdos diretamente do SQLite.
     private fun conteudos(): Conteudos = carregar()
@@ -28,28 +27,15 @@ class ConteudoRepositorio(private val context: Context, private val bd: CuidasBd
     // Lê os conteúdos do SQLite; na primeira vez copia o pacote inicial.
     private fun carregar(): Conteudos {
         garantirPacoteInicial()
-        val itens = mutableListOf<ItemConteudo>()
-        bd.readableDatabase.rawQuery("SELECT id, tipo, versao, dados FROM conteudo", null).use { c ->
-            while (c.moveToNext()) itens += ItemConteudo(c.getLong(0), c.getString(1), c.getLong(2), c.getString(3))
-        }
+        val itens = dao.listar().map { ItemConteudo(it.id, it.tipo, it.versao, it.dados) }
         return Conteudos.de(itens)
     }
 
     // Na primeira utilização copia o pacote que vem com a aplicação, incluindo as perguntas do dia a dia,
     // para tudo funcionar sem internet.
     private fun garantirPacoteInicial() {
-        if (bd.readableDatabase.contar("SELECT COUNT(*) FROM conteudo") > 0) return
+        if (dao.contar() > 0) return
         val pacote = runCatching { PacoteInicial.ler(context) }.getOrNull() ?: return
-        bd.writableDatabase.transacao {
-            pacote.itens.forEach { item ->
-                insertWithOnConflict("conteudo", null, ContentValues().apply {
-                    put("id", item.id)
-                    put("tipo", item.tipo)
-                    put("versao", item.versao)
-                    put("dados", item.dados)
-                }, SQLiteDatabase.CONFLICT_REPLACE)
-            }
-        }
+        dao.inserirTodos(pacote.itens.map { ConteudoEntidade(it.id, it.tipo, it.versao, it.dados) })
     }
 }
- 

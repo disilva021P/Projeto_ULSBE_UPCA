@@ -3,7 +3,7 @@ package pt.ipca.cuidas
 
 import android.content.Intent
 import pt.ipca.cuidas.utils.LeituraQr
-import pt.ipca.cuidas.utils.LeituraQr.QrLido
+import pt.ipca.cuidas.utils.TipoQr
 
 object DestinoExterno {
 
@@ -23,11 +23,11 @@ object DestinoExterno {
         if (intent == null) return null
         if (intent.getStringExtra(MainActivity.EXTRA_ABRIR) == MainActivity.ABRIR_MEDICAMENTOS) return Screen.Medicamentos.route
         val uri = intent.data ?: return null
-        return when (val lido = LeituraQr.deLigacao(uri)) {
-            is QrLido.Artigo -> Screen.ArtigoDetalhe.route.replace("{id}", lido.id.toString())
-            is QrLido.Receita -> Screen.MedicamentoForm.criar(0, qr = uri.toString())
-            QrLido.Abrir, QrLido.Desconhecido -> null
+        val lido = LeituraQr.deLigacao(uri)
+        return when (lido.tipo) {
+            TipoQr.ARTIGO -> Screen.ArtigoDetalhe.criar(lido.artigoId)
+            TipoQr.RECEITA -> Screen.MedicamentoForm.criar(0, qr = uri.toString())
+            TipoQr.ABRIR, TipoQr.DESCONHECIDO -> null
         }
     }
 }
- 

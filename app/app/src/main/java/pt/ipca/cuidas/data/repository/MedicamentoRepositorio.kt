@@ -1,41 +1,34 @@
-// Medicamentos e horários guardados no SQLite do telemóvel (RF05).
+// Medicamentos e horários guardados no SQLite do telemóvel, através do Room (RF05).
 package pt.ipca.cuidas.data.repository
 
-import android.content.ContentValues
-import android.database.sqlite.SQLiteDatabase
 import java.time.LocalDate
+import java.util.concurrent.Callable
 import pt.ipca.cuidas.data.local.CuidasBd
-import pt.ipca.cuidas.data.local.stringOuNulo
-import pt.ipca.cuidas.data.local.transacao
+import pt.ipca.cuidas.data.local.entidades.HorarioEntidade
+import pt.ipca.cuidas.data.local.entidades.MedicamentoEntidade
 import pt.ipca.cuidas.models.Horario
 import pt.ipca.cuidas.models.Medicamento
 import pt.ipca.cuidas.toLocalDateOrNull
 
 class MedicamentoRepositorio(private val bd: CuidasBd) {
 
+    private val dao = bd.medicamentoDao()
+
     // Todos os medicamentos com os seus horários, por ordem alfabética.
     fun listarTodos(): List<Medicamento> {
-        val horarios = horariosPorMedicamento()
-        val lista = mutableListOf<Medicamento>()
-        bd.readableDatabase.rawQuery(
-            "SELECT id, nome, dose, para_que_serve, foto, data_inicio, data_fim FROM medicamento ORDER BY nome COLLATE NOCASE",
-            null,
-        ).use { c ->
-            while (c.moveToNext()) {
-                val id = c.getLong(0)
-                lista += Medicamento(
-                    id = id,
-                    nome = c.getString(1),
-                    dose = c.getString(2),
-                    paraQueServe = c.getString(3),
-                    foto = c.stringOuNulo(4),
-                    horarios = horarios[id].orEmpty(),
-                    dataInicio = c.getString(5).toLocalDateOrNull() ?: LocalDate.now(),
-                    dataFim = c.stringOuNulo(6).toLocalDateOrNull(),
-                )
-            }
+        val horarios = dao.horarios().groupBy({ it.medicamentoId }, { Horario(it.id, it.hora, it.minuto) })
+        return dao.listar().map { m ->
+            Medicamento(
+                id = m.id,
+                nome = m.nome,
+                dose = m.dose,
+                paraQueServe = m.paraQueServe,
+                foto = m.foto,
+                horarios = horarios[m.id].orEmpty(),
+                dataInicio = m.dataInicio.toLocalDateOrNull() ?: LocalDate.now(),
+                dataFim = m.dataFim.toLocalDateOrNull(),
+            )
         }
-        return lista
     }
 
     // Medicamentos em toma num dia.
@@ -57,57 +50,35 @@ class MedicamentoRepositorio(private val bd: CuidasBd) {
         listarTodos().filter { !it.terminado(hoje) }.flatMap { it.horarios }
 
     // Insere ou atualiza o medicamento e os horários numa só transação.
-    fun guardar(m: Medicamento): Long = bd.writableDatabase.transacao {
-        val valores = ContentValues().apply {
-            put("nome", m.nome.trim())
-            put("dose", m.dose.trim())
-            put("para_que_serve", m.paraQueServe)
-            put("foto", m.foto)
-            put("data_inicio", m.dataInicio.toString())
-            put("data_fim", m.dataFim?.toString())
-        }
-        val id = if (m.id == 0L) {
-            valores.put("criado_em", System.currentTimeMillis())
-            insertOrThrow("medicamento", null, valores)
-        } else {
-            update("medicamento", valores, "id = ?", arrayOf(m.id.toString()))
-            m.id
-        }
-        atualizarHorarios(this, id, m.horarios)
+    fun guardar(m: Medicamento): Long = bd.runInTransaction(Callable {
+        val existente = if (m.id == 0L) null else dao.obter(m.id)
+        val entidade = MedicamentoEntidade(
+            id = existente?.id ?: 0,
+            nome = m.nome.trim(),
+            dose = m.dose.trim(),
+            paraQueServe = m.paraQueServe,
+            foto = m.foto,
+            criadoEm = existente?.criadoEm ?: System.currentTimeMillis(),
+            dataInicio = m.dataInicio.toString(),
+            dataFim = m.dataFim?.toString(),
+        )
+        val id = if (existente == null) dao.inserir(entidade) else entidade.id.also { dao.atualizar(entidade) }
+        atualizarHorarios(id, m.horarios)
         id
-    }
+    })
 
     // Apaga o medicamento; os horários e as tomas vão em cascata.
-    fun apagar(id: Long) {
-        bd.writableDatabase.delete("medicamento", "id = ?", arrayOf(id.toString()))
-    }
+    fun apagar(id: Long) = dao.apagar(id)
 
     // Mantém os horários que não mudaram, para não perder as tomas já confirmadas.
-    private fun atualizarHorarios(db: SQLiteDatabase, medicamentoId: Long, horarios: List<Horario>) {
-        val existentes = mutableMapOf<Int, Long>()
-        db.rawQuery("SELECT id, hora, minuto FROM horario WHERE medicamento_id = ?", arrayOf(medicamentoId.toString())).use { c ->
-            while (c.moveToNext()) existentes[c.getInt(1) * 60 + c.getInt(2)] = c.getLong(0)
-        }
+    private fun atualizarHorarios(medicamentoId: Long, horarios: List<Horario>) {
+        val existentes = dao.horariosDe(medicamentoId).associate { it.hora * 60 + it.minuto to it.id }
         val novos = horarios.map { it.minutosDoDia() }.toSet()
         for ((minutos, horarioId) in existentes) {
-            if (minutos !in novos) db.delete("horario", "id = ?", arrayOf(horarioId.toString()))
+            if (minutos !in novos) dao.apagarHorario(horarioId)
         }
         for (minutos in novos - existentes.keys) {
-            db.insertOrThrow("horario", null, ContentValues().apply {
-                put("medicamento_id", medicamentoId)
-                put("hora", minutos / 60)
-                put("minuto", minutos % 60)
-            })
+            dao.inserirHorario(HorarioEntidade(medicamentoId = medicamentoId, hora = minutos / 60, minuto = minutos % 60))
         }
-    }
-
-    private fun horariosPorMedicamento(): Map<Long, List<Horario>> {
-        val mapa = mutableMapOf<Long, MutableList<Horario>>()
-        bd.readableDatabase.rawQuery("SELECT id, medicamento_id, hora, minuto FROM horario ORDER BY hora, minuto", null).use { c ->
-            while (c.moveToNext()) {
-                mapa.getOrPut(c.getLong(1)) { mutableListOf() } += Horario(c.getLong(0), c.getInt(2), c.getInt(3))
-            }
-        }
-        return mapa
     }
 }

@@ -58,4 +58,3 @@ fun OpcaoEscolha(texto: String, escolhido: Boolean, modifier: Modifier = Modifie
         }
     }
 }
- 

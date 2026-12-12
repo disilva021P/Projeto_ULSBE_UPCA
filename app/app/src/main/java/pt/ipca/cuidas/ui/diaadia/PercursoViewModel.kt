@@ -2,13 +2,16 @@ package pt.ipca.cuidas.ui.diaadia
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pt.ipca.cuidas.Contentor
+import pt.ipca.cuidas.data.repository.ContactoRepositorio
+import pt.ipca.cuidas.data.repository.ConteudoRepositorio
 import pt.ipca.cuidas.models.Acao
 import pt.ipca.cuidas.models.Contacto
 import pt.ipca.cuidas.models.ContactosServico
@@ -26,7 +29,11 @@ data class PercursoViewState(
     val atual: Passo? get() = percurso?.passos?.getOrNull(passo)
 }
 
-class PercursoViewModel : ViewModel() {
+@HiltViewModel
+class PercursoViewModel @Inject constructor(
+    private val conteudoRepositorio: ConteudoRepositorio,
+    private val contactoRepositorio: ContactoRepositorio,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PercursoViewState())
     val uiState: StateFlow<PercursoViewState> = _uiState.asStateFlow()
@@ -35,9 +42,9 @@ class PercursoViewModel : ViewModel() {
     fun fetchPercurso(id: Long) {
         if (_uiState.value.percurso?.id == id) return
         viewModelScope.launch {
-            val percurso = withContext(Dispatchers.IO) { Contentor.conteudos.percurso(id) }
+            val percurso = withContext(Dispatchers.IO) { conteudoRepositorio.percurso(id) }
             val contactos = withContext(Dispatchers.IO) {
-                ContactosServico(Contentor.contactos.porChave(Contacto.SNS24), Contentor.contactos.porChave(Contacto.EMERGENCIA))
+                ContactosServico(contactoRepositorio.porChave(Contacto.SNS24), contactoRepositorio.porChave(Contacto.EMERGENCIA))
             }
             _uiState.value = _uiState.value.copy(percurso = percurso, contactos = contactos, isLoading = false)
         }
@@ -67,4 +74,3 @@ class PercursoViewModel : ViewModel() {
         _uiState.value = _uiState.value.copy(passo = 0, destino = null, instrucao = null)
     }
 }
- 

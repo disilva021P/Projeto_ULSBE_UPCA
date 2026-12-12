@@ -7,7 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.Screen
@@ -23,7 +23,7 @@ fun DiaADiaView(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
 ) {
-    val viewModel: DiaADiaViewModel = viewModel()
+    val viewModel: DiaADiaViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(Unit) {
@@ -37,10 +37,9 @@ fun DiaADiaView(
         if (uiState.percursos.isEmpty()) Aviso("Ainda não há perguntas. Ligue-se à internet para receber os conteúdos.")
         uiState.percursos.forEach { p ->
             BotaoSecundario(p.titulo, icone = Icones.Conversa) {
-                navController.navigate(Screen.PercursoDetalhe.route.replace("{id}", p.id.toString()))
+                navController.navigate(Screen.PercursoDetalhe.criar(p.id))
             }
         }
         AvisoNaoSubstitui()
     }
 }
- 

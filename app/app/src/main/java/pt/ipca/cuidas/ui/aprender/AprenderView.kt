@@ -5,7 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.Screen
@@ -21,7 +21,7 @@ fun AprenderView(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
 ) {
-    val viewModel: AprenderViewModel = viewModel()
+    val viewModel: AprenderViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(Unit) {
@@ -31,7 +31,7 @@ fun AprenderView(
     val falar = "Aprender. ${uiState.temas.getOrNull(uiState.indice).orEmpty()}. " +
         uiState.artigos.joinToString(". ") { it.titulo }
 
-    Ecra(titulo = "Aprender", textoParaOuvir = falar, modifier = modifier, navController = navController) {
+    Ecra(titulo = "Aprender", textoParaOuvir = falar, modifier = modifier, navController = navController, isBaseScreen = true) {
         if (uiState.temas.isEmpty()) {
             Aviso("Ainda não há artigos. Ligue-se à internet para receber os conteúdos.")
             return@Ecra
@@ -42,10 +42,9 @@ fun AprenderView(
         TituloSecao("Artigos deste tema")
         uiState.artigos.forEach { a ->
             BotaoSecundario(a.titulo, icone = Icones.Livro) {
-                navController.navigate(Screen.ArtigoDetalhe.route.replace("{id}", a.id.toString()))
+                navController.navigate(Screen.ArtigoDetalhe.criar(a.id))
             }
         }
         LigacoesOficiais(uiState.artigos.flatMap { it.ligacoes }.distinctBy { it.url })
     }
 }
- 

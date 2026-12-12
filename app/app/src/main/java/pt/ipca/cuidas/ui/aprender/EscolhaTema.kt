@@ -10,4 +10,3 @@ fun EscolhaTema(temas: List<String>, selecionado: Int, aoEscolher: (Int) -> Unit
         OpcaoEscolha(tema, escolhido = i == selecionado) { aoEscolher(i) }
     }
 }
- 

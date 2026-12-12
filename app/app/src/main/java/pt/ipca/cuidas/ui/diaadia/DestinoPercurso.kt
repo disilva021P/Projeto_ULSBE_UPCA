@@ -41,4 +41,3 @@ fun falarDestino(destino: Acao, instrucao: String?): String = when (destino) {
     Acao.LIGAR_SNS24 -> "Ligue para o SNS 24."
     else -> "Pode ficar em casa. ${instrucao.orEmpty()}"
 }
- 

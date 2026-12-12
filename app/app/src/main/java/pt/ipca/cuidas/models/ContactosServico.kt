@@ -2,4 +2,3 @@
 package pt.ipca.cuidas.models
 
 data class ContactosServico(val sns24: Contacto? = null, val emergencia: Contacto? = null)
- 

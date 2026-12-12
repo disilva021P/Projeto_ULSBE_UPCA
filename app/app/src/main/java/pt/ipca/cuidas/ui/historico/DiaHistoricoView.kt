@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import java.time.LocalDate
@@ -36,7 +36,7 @@ fun DiaHistoricoView(
     navController: NavController = rememberNavController(),
     dia: LocalDate = LocalDate.now(),
 ) {
-    val viewModel: DiaHistoricoViewModel = viewModel()
+    val viewModel: DiaHistoricoViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(dia) {

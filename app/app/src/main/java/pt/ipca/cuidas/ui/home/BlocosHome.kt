@@ -19,4 +19,3 @@ fun blocosHome(): List<BlocoHome> = buildList {
     add(BlocoHome("Dicionário", Icones.Procurar, Screen.Dicionario.route, Cores.Roxo, Cores.RoxoClaro))
     add(BlocoHome("Definições", Icones.Definicoes, Screen.Definicoes.route, Cores.TextoSuave, Cores.Campo))
 }
- 

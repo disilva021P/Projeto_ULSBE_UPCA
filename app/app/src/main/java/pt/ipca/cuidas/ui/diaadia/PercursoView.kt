@@ -7,7 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.models.Pergunta
@@ -26,7 +26,7 @@ fun PercursoView(
     navController: NavController = rememberNavController(),
     id: Long = 0L,
 ) {
-    val viewModel: PercursoViewModel = viewModel()
+    val viewModel: PercursoViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(id) {
@@ -60,4 +60,3 @@ fun PercursoView(
         AvisoNaoSubstitui()
     }
 }
- 

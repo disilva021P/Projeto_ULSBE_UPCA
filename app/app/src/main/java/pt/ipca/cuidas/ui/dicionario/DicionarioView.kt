@@ -7,7 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.ui.components.Aviso
@@ -24,7 +24,7 @@ fun DicionarioView(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
 ) {
-    val viewModel: DicionarioViewModel = viewModel()
+    val viewModel: DicionarioViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(Unit) {
@@ -48,4 +48,3 @@ fun DicionarioView(
         }
     }
 }
- 

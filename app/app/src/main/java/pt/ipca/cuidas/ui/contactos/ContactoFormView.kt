@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.ui.components.BotaoCancelar
@@ -34,7 +34,7 @@ fun ContactoFormView(
     id: Long = 0L,
 ) {
     val context = LocalContext.current
-    val viewModel: ContactoFormViewModel = viewModel()
+    val viewModel: ContactoFormViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
     var confirmarApagar by remember { mutableStateOf(false) }
 

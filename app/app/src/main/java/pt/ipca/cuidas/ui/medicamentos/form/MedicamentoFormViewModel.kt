@@ -2,19 +2,22 @@ package pt.ipca.cuidas.ui.medicamentos.form
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pt.ipca.cuidas.Contentor
+import pt.ipca.cuidas.data.repository.MedicamentoRepositorio
+import pt.ipca.cuidas.lembretes.AgendadorLembretes
 import pt.ipca.cuidas.models.Horario
 import pt.ipca.cuidas.models.Medicamento
-import pt.ipca.cuidas.utils.LeituraQr.QrLido
 import pt.ipca.cuidas.utils.Fotos
 import pt.ipca.cuidas.utils.LeituraQr
+import pt.ipca.cuidas.utils.TipoQr
 
 data class MedicamentoFormViewState(
     val id: Long = 0,
@@ -32,7 +35,11 @@ data class MedicamentoFormViewState(
     val novo: Boolean get() = id == 0L
 }
 
-class MedicamentoFormViewModel : ViewModel() {
+@HiltViewModel
+class MedicamentoFormViewModel @Inject constructor(
+    private val medicamentoRepositorio: MedicamentoRepositorio,
+    private val agendadorLembretes: AgendadorLembretes,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MedicamentoFormViewState())
     val uiState: StateFlow<MedicamentoFormViewState> = _uiState.asStateFlow()
@@ -48,7 +55,7 @@ class MedicamentoFormViewModel : ViewModel() {
         if (id != 0L) {
             _uiState.value = _uiState.value.copy(carregado = false)
             viewModelScope.launch {
-                val m = withContext(Dispatchers.IO) { Contentor.medicamentos.obter(id) }
+                val m = withContext(Dispatchers.IO) { medicamentoRepositorio.obter(id) }
                 if (m != null) {
                     preencher(m)
                     _uiState.value = _uiState.value.copy(foto = m.foto, fotoOriginal = m.foto, dataInicio = m.dataInicio)
@@ -98,22 +105,23 @@ class MedicamentoFormViewModel : ViewModel() {
 
     // Lê o QR da receita: com um medicamento preenche o formulário, com vários guarda-os todos.
     fun aplicarQr(texto: String, aoAvisar: (String) -> Unit, aoTerminar: () -> Unit) {
-        when (val lido = LeituraQr.ler(texto)) {
-            is QrLido.Receita -> if (lido.medicamentos.size == 1) {
+        val lido = LeituraQr.ler(texto)
+        when (lido.tipo) {
+            TipoQr.RECEITA -> if (lido.medicamentos.size == 1) {
                 preencher(lido.medicamentos.first())
                 aoAvisar("Receita lida. Confirme os dados e guarde.")
             } else {
                 viewModelScope.launch {
                     withContext(Dispatchers.IO) {
-                        lido.medicamentos.forEach { Contentor.medicamentos.guardar(it) }
-                        Contentor.agendador.reagendarTodos()
+                        lido.medicamentos.forEach { medicamentoRepositorio.guardar(it) }
+                        agendadorLembretes.reagendarTodos()
                     }
                     aoAvisar("Foram adicionados ${lido.medicamentos.size} medicamentos da receita.")
                     aoTerminar()
                 }
             }
-            is QrLido.Artigo, QrLido.Abrir -> aoAvisar("Este código não é uma receita.")
-            QrLido.Desconhecido -> aoAvisar("Não foi possível ler a receita. Pode escrever à mão.")
+            TipoQr.ARTIGO, TipoQr.ABRIR -> aoAvisar("Este código não é uma receita.")
+            TipoQr.DESCONHECIDO -> aoAvisar("Não foi possível ler a receita. Pode escrever à mão.")
         }
     }
 
@@ -124,9 +132,9 @@ class MedicamentoFormViewModel : ViewModel() {
         _uiState.value = e.copy(isLoading = true)
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                Contentor.medicamentos.guardar(medicamento)
+                medicamentoRepositorio.guardar(medicamento)
                 if (e.fotoOriginal != null && e.fotoOriginal != e.foto) Fotos.apagar(e.fotoOriginal)
-                Contentor.agendador.reagendarTodos()
+                agendadorLembretes.reagendarTodos()
             }
             _uiState.value = _uiState.value.copy(isLoading = false)
             onSuccess(if (medicamento.terminado()) "Guardado no histórico de medicamentos." else "Medicamento guardado.")
@@ -138,9 +146,9 @@ class MedicamentoFormViewModel : ViewModel() {
         val e = _uiState.value
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                Contentor.medicamentos.apagar(e.id)
+                medicamentoRepositorio.apagar(e.id)
                 Fotos.apagar(e.fotoOriginal)
-                Contentor.agendador.reagendarTodos()
+                agendadorLembretes.reagendarTodos()
             }
             onSuccess()
         }
@@ -157,4 +165,3 @@ class MedicamentoFormViewModel : ViewModel() {
         m.horarios.forEach { juntarHorario(it) }
     }
 }
- 

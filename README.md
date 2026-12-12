@@ -35,10 +35,10 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 
 | Pasta | O que é | Tecnologia |
 |---|---|---|
-| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, SQLite |
+| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, Room, Hilt |
 
-* O utente não tem conta. Medicação, fotografias, tomas e contactos ficam só no SQLite do telemóvel.
-* A app traz um pacote inicial de conteúdos (`app/app/src/main/assets/conteudo_inicial.json`). Na primeira utilização copia esse pacote para o SQLite e funciona sem internet.
+* O utente não tem conta. Medicação, fotografias, tomas e contactos ficam só na base de dados Room do telemóvel.
+* A app traz um pacote inicial de conteúdos (`app/app/src/main/assets/conteudo_inicial.json`). Na primeira utilização copia esse pacote para a base de dados Room e funciona sem internet.
 
 ## Identidade visual
 
@@ -87,33 +87,43 @@ A leitura automática vem desligada. A app pergunta na primeira utilização e a
 
 ## Organização do código
 
+Arquitetura MVVM em camadas (como nas aulas): **View → ViewModel → Repositório → Room**.
+
 ```
 app/app/src/main/java/pt/ipca/cuidas/
-  MainActivity.kt   atividade única: NavHost e a sealed class Screen (rotas)
-  CuidasApp.kt      Application: inicia o Contentor uma vez ao arrancar
-  Contentor.kt      object com os repositórios partilhados; os ViewModels usam Contentor.xxx
+  MainActivity.kt   @AndroidEntryPoint: Scaffold com a barra de baixo, NavHost e a sealed class Screen (rotas)
+  CuidasApp.kt      @HiltAndroidApp
   Helpers.kt        funções de extensão (datas em pt-PT, leitura de JSON)
+  di/               AppModule (@Module/@Provides/@Singleton) e o EntryPoint dos lembretes
   models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...)
-  data/local/       SQLite (CuidasBd, Esquema, Migracoes), preferências e pacote inicial
-  data/repository/  repositórios usados pelos ViewModels (medicamentos, tomas, contactos, conteúdos, ...)
+  data/             ResultWrapper (Loading, Success, Error)
+  data/local/       Room: entidades (@Entity), DAOs (@Dao), CuidasBd (@Database), preferências e pacote inicial
+  data/repository/  repositórios injetados nos ViewModels (medicamentos, tomas, contactos, conteúdos, ...)
   lembretes/        alarmes e notificações das tomas
   utils/            fotos, chamadas, sites oficiais, voz e leitura de QR
   ui/theme/         Color.kt, Type.kt, Theme.kt (CuidasTheme)
-  ui/components/    componentes reutilizáveis (MyTopBar, Ecra, Botoes, Cartao, Aviso, Texto, ...)
-  ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (XxxViewState + StateFlow):
+  ui/components/    componentes reutilizáveis (MyTopBar, BarraNavegacao, Ecra, Botoes, Cartao, Aviso, Texto, Locais, ...)
+  ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (@HiltViewModel, XxxViewState + StateFlow):
                     home, medicamentos (+ form), historico, contactos, sinaisalerta, diaadia, aprender,
                     dicionario, definicoes, boasvindas
 ```
 
-## Base de dados local (SQLite, versão 1)
+* **Injeção de dependências (Hilt):** os objetos partilhados são criados no `di/AppModule.kt`. Os ViewModels recebem-nos pelo construtor (`@Inject constructor`) e os ecrãs obtêm-nos com `hiltViewModel()`.
+* **Navegação:** barra de baixo com Início, Medicação e Aprender (ecrãs base, sem seta de voltar). Nos outros ecrãs a barra esconde-se e aparece o voltar na barra de topo.
+* **Estado:** cada ViewModel expõe um `StateFlow<XxxViewState>` (data class). A lista de contactos usa o `ResultWrapper` (a carregar, com dados ou com erro) e uma `LazyColumn`.
+* **Sealed classes:** só a `Screen` e o `ResultWrapper`. O resultado da leitura de um QR é uma data class (`QrLido`) com um enum (`TipoQr`).
 
-| Tabela | Conteúdo |
+## Base de dados local (Room, versão 1)
+
+| Tabela (entidade) | Conteúdo |
 |---|---|
-| `medicamento` | nome, quantidade por toma, para que serve, fotografia, data de início, data de término |
-| `horario` | horas de cada medicamento |
-| `toma` | tomas confirmadas (uma por horário e por dia) |
-| `contacto` | contactos importantes; o SNS 24 e o 112 têm chave fixa e não se podem apagar |
-| `conteudo` | cada conteúdo aprovado com a sua versão |
+| `medicamento` (`MedicamentoEntidade`) | nome, quantidade por toma, para que serve, fotografia, data de início, data de término |
+| `horario` (`HorarioEntidade`) | horas de cada medicamento |
+| `toma` (`TomaEntidade`) | tomas confirmadas (uma por horário e por dia) |
+| `contacto` (`ContactoEntidade`) | contactos importantes; o SNS 24 e o 112 têm chave fixa e não se podem apagar |
+| `conteudo` (`ConteudoEntidade`) | cada conteúdo aprovado com a sua versão |
+
+Os DAOs fazem as consultas e os repositórios transformam as entidades nos modelos da app. Ao mudar de SQLite manual para Room, a app deve ser desinstalada antes de a instalar de novo.
 
 ## Pontos a confirmar com a ULSBE
 
@@ -128,4 +138,3 @@ app/app/src/main/java/pt/ipca/cuidas/
 ---
 
 *Esta aplicação não substitui um profissional de saúde.*
- 

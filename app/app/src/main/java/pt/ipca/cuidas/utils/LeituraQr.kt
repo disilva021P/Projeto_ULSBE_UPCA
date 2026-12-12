@@ -14,35 +14,46 @@ import java.util.zip.GZIPInputStream
 
 // Aceita três formatos de receita: a receita eletrónica do SNS (Base64 + gzip), a ligação curta
 // cuidas://receita gerada pelo backoffice e o JSON. Só este ficheiro precisa de mudar se o formato mudar.
+// O que um código QR pode ser.
+enum class TipoQr { RECEITA, ARTIGO, ABRIR, DESCONHECIDO }
+
+// Resultado da leitura de um código QR ou de uma ligação cuidas://.
+// É uma data class com o tipo (enum) e os dados que só alguns tipos usam: medicamentos na receita, id no artigo.
+data class QrLido(
+    val tipo: TipoQr,
+    val medicamentos: List<Medicamento> = emptyList(),
+    val artigoId: Long = 0,
+)
+
 object LeituraQr {
 
-    // Resultado da leitura de um código QR ou de uma ligação cuidas:// (só usado com a LeituraQr).
-    sealed class QrLido {
-        class Receita(val medicamentos: List<Medicamento>) : QrLido()
-        class Artigo(val id: Long) : QrLido()
-        object Abrir : QrLido()
-        object Desconhecido : QrLido()
-    }
+    private val ABRIR = QrLido(TipoQr.ABRIR)
+    private val DESCONHECIDO = QrLido(TipoQr.DESCONHECIDO)
+
+    // Funções puras que montam cada resultado.
+    private fun receita(medicamentos: List<Medicamento>) = QrLido(TipoQr.RECEITA, medicamentos = medicamentos)
+    private fun artigo(id: Long) = QrLido(TipoQr.ARTIGO, artigoId = id)
+
 
     // Identifica o tipo de QR (ligação cuidas://, JSON ou receita do SNS) e lê-o.
     fun ler(texto: String?): QrLido {
-        if (texto.isNullOrBlank()) return QrLido.Desconhecido
+        if (texto.isNullOrBlank()) return DESCONHECIDO
         val t = texto.trim().removePrefix("﻿")
         return when {
             t.startsWith("cuidas:", ignoreCase = true) -> deLigacao(Uri.parse(t))
-            t.startsWith("{") -> runCatching { receitaJson(JSONObject(t)) }.getOrNull() ?: QrLido.Desconhecido
-            else -> receitaSns(t) ?: QrLido.Desconhecido
+            t.startsWith("{") -> runCatching { receitaJson(JSONObject(t)) }.getOrNull() ?: DESCONHECIDO
+            else -> receitaSns(t) ?: DESCONHECIDO
         }
     }
 
     // Lê uma ligação cuidas:// (receita, artigo ou abrir a app).
     fun deLigacao(uri: Uri?): QrLido {
-        if (uri == null || !uri.scheme.equals("cuidas", ignoreCase = true)) return QrLido.Desconhecido
+        if (uri == null || !uri.scheme.equals("cuidas", ignoreCase = true)) return DESCONHECIDO
         return when (uri.host?.lowercase()) {
-            "artigo" -> uri.lastPathSegment?.toLongOrNull()?.let { QrLido.Artigo(it) } ?: QrLido.Desconhecido
-            "receita" -> receitaLigacao(uri) ?: QrLido.Desconhecido
-            "abrir" -> QrLido.Abrir
-            else -> QrLido.Desconhecido
+            "artigo" -> uri.lastPathSegment?.toLongOrNull()?.let { artigo(it) } ?: DESCONHECIDO
+            "receita" -> receitaLigacao(uri) ?: DESCONHECIDO
+            "abrir" -> ABRIR
+            else -> DESCONHECIDO
         }
     }
 
@@ -57,7 +68,7 @@ object LeituraQr {
             horarios = horarios(uri.getQueryParameter("h")?.split(",").orEmpty()),
             dataFim = uri.getQueryParameter("f").toLocalDateOrNull(),
         )
-        return QrLido.Receita(listOf(medicamento))
+        return receita(listOf(medicamento))
     }
 
     // Formato JSON, também aceite: permite vários medicamentos no mesmo código.
@@ -75,7 +86,7 @@ object LeituraQr {
                 dataFim = m.optString("fim").toLocalDateOrNull(),
             )
         }
-        return if (lista.isEmpty()) null else QrLido.Receita(lista)
+        return if (lista.isEmpty()) null else receita(lista)
     }
 
     // Receita eletrónica do SNS. O texto do QR é Base64 de um ficheiro gzip. Descomprimido, tem um
@@ -111,7 +122,7 @@ object LeituraQr {
                 dataFim = fimDaPosologia(posologia, emissao ?: LocalDate.now()),
             )
         }
-        return if (lista.isEmpty()) null else QrLido.Receita(lista)
+        return if (lista.isEmpty()) null else receita(lista)
     }
 
     // "1.0 comprimidos, pequeno-almoço, ..." -> "1 comprimido". Se não perceber, fica o primeiro pedaço.
@@ -191,4 +202,3 @@ object LeituraQr {
         return if (h in 0..23 && m in 0..59) Horario(hora = h, minuto = m) else null
     }
 }
- 

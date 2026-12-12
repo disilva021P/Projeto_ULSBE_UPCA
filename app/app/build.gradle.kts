@@ -1,6 +1,10 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // KSP gera o código do Room (DAOs e base de dados) e do Hilt durante o build.
+    alias(libs.plugins.ksp)
+    // Dagger Hilt: injeção de dependências
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -52,7 +56,17 @@ dependencies {
     // ViewModel e utilitários do ViewModel para Compose
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
+    // Room: base de dados SQLite com entidades e DAOs
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    // Dagger Hilt: cria os repositórios e entrega-os aos ViewModels (@HiltViewModel + @Inject)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    // hiltViewModel() dentro dos ecrãs Compose
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+
     // Leitura do código QR da receita e dos códigos QR dos artigos
     implementation(libs.zxing.android.embedded)
 }
- 

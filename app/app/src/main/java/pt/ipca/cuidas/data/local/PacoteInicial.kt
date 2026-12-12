@@ -20,4 +20,3 @@ object PacoteInicial {
         return Pacote(o.optString("versao", ""), itens)
     }
 }
- 

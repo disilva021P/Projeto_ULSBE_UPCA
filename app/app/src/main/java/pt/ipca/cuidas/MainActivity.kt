@@ -2,33 +2,51 @@
 package pt.ipca.cuidas
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import dagger.hilt.android.AndroidEntryPoint
 import java.time.LocalDate
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import pt.ipca.cuidas.data.local.Preferencias
+import pt.ipca.cuidas.data.repository.ConteudoRepositorio
+import pt.ipca.cuidas.lembretes.AgendadorLembretes
 import pt.ipca.cuidas.models.Termo
 import pt.ipca.cuidas.ui.aprender.AprenderView
 import pt.ipca.cuidas.ui.aprender.ArtigoView
 import pt.ipca.cuidas.ui.boasvindas.BoasVindasView
+import pt.ipca.cuidas.ui.components.BarraNavegacao
+import pt.ipca.cuidas.ui.components.ITENS_BARRA
+import pt.ipca.cuidas.ui.components.LocalFalar
+import pt.ipca.cuidas.ui.components.LocalLeituraAutomatica
 import pt.ipca.cuidas.ui.components.LocalTermos
+import pt.ipca.cuidas.ui.components.isBaseScreen
 import pt.ipca.cuidas.ui.contactos.ContactoFormView
 import pt.ipca.cuidas.ui.contactos.ContactosView
 import pt.ipca.cuidas.ui.definicoes.DefinicoesView
@@ -43,10 +61,18 @@ import pt.ipca.cuidas.ui.medicamentos.TodosMedicamentosView
 import pt.ipca.cuidas.ui.medicamentos.form.MedicamentoFormView
 import pt.ipca.cuidas.ui.sinaisalerta.SinaisAlertaView
 import pt.ipca.cuidas.ui.theme.CuidasTheme
+import pt.ipca.cuidas.utils.Voz
 
 const val TAG = "CUIDAS"
 
+// @AndroidEntryPoint: o Hilt preenche os campos @Inject desta atividade e permite usar hiltViewModel() nos ecrãs.
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject lateinit var preferencias: Preferencias
+    @Inject lateinit var conteudos: ConteudoRepositorio
+    @Inject lateinit var agendador: AgendadorLembretes
+    @Inject lateinit var voz: Voz
 
     private var destinoExterno by mutableStateOf<String?>(null)
 
@@ -54,93 +80,130 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val c = Contentor
         destinoExterno = DestinoExterno.de(intent)
 
-        lifecycleScope.launch(Dispatchers.IO) { c.agendador.reagendarTodos() }
+        lifecycleScope.launch(Dispatchers.IO) { agendador.reagendarTodos() }
 
         setContent {
             val navController = rememberNavController()
-            val escala by c.preferencias.escala.collectAsState()
+            val escala by preferencias.escala.collectAsState()
+            val leituraAutomatica by preferencias.leituraAutomatica.collectAsState()
             // Termos do dicionário, lidos do SQLite ao abrir a aplicação.
             val termos by produceState(emptyList<Termo>()) {
-                value = withContext(Dispatchers.IO) { c.conteudos.termos() }
+                value = withContext(Dispatchers.IO) { conteudos.termos() }
             }
-            val inicial = if (c.preferencias.boasVindasConcluidas) Screen.Home.route else Screen.BoasVindas.route
+            val inicial = if (preferencias.boasVindasConcluidas) Screen.Home.route else Screen.BoasVindas.route
+
+            // Rota do ecrã que está aberto, para saber se é um ecrã base (mostra a barra de baixo).
+            val backStackEntry by navController.currentBackStackEntryAsState()
+            val rotaAtual = backStackEntry?.destination?.route
+            // Separador escolhido na barra de baixo; rememberSaveable mantém-no ao rodar o ecrã.
+            var selecionado by rememberSaveable { mutableIntStateOf(0) }
+            // Se se chegou a um ecrã base por outro caminho (ex.: bloco do Início), acerta o separador.
+            LaunchedEffect(rotaAtual) {
+                val indice = ITENS_BARRA.indexOfFirst { it.rota == rotaAtual }
+                if (indice >= 0) selecionado = indice
+            }
+            // Função guardada como valor e partilhada com todos os ecrãs (botão Ouvir).
+            val falar: (String) -> Unit = { texto -> voz.falar(texto) }
 
             CuidasTheme(escala) {
-                CompositionLocalProvider(LocalTermos provides termos) {
-                    NavHost(navController = navController, startDestination = inicial) {
-                        composable(Screen.BoasVindas.route) {
-                            BoasVindasView(navController = navController)
-                        }
-                        composable(Screen.Home.route) {
-                            HomeView(navController = navController)
-                        }
-                        composable(Screen.Medicamentos.route) {
-                            MedicamentosView(navController = navController)
-                        }
-                        composable(
-                            Screen.MedicamentoForm.route,
-                            arguments = listOf(navArgument("qr") {
-                                type = NavType.StringType
-                                nullable = true
-                                defaultValue = null
-                            }),
-                        ) { backStackEntry ->
-                            MedicamentoFormView(
-                                navController = navController,
-                                id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
-                                qr = backStackEntry.arguments?.getString("qr"),
-                            )
-                        }
-                        composable(Screen.TodosMedicamentos.route) {
-                            TodosMedicamentosView(navController = navController)
-                        }
-                        composable(Screen.Historico.route) {
-                            HistoricoView(navController = navController)
-                        }
-                        composable(Screen.Dia.route) { backStackEntry ->
-                            DiaHistoricoView(
-                                navController = navController,
-                                dia = backStackEntry.arguments?.getString("dia").toLocalDateOrNull() ?: LocalDate.now(),
-                            )
-                        }
-                        composable(Screen.Contactos.route) {
-                            ContactosView(navController = navController)
-                        }
-                        composable(Screen.ContactoForm.route) { backStackEntry ->
-                            ContactoFormView(
-                                navController = navController,
-                                id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
-                            )
-                        }
-                        composable(Screen.Sinais.route) {
-                            SinaisAlertaView(navController = navController)
-                        }
-                        composable(Screen.DiaADia.route) {
-                            DiaADiaView(navController = navController)
-                        }
-                        composable(Screen.PercursoDetalhe.route) { backStackEntry ->
-                            PercursoView(
-                                navController = navController,
-                                id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
-                            )
-                        }
-                        composable(Screen.Aprender.route) {
-                            AprenderView(navController = navController)
-                        }
-                        composable(Screen.ArtigoDetalhe.route) { backStackEntry ->
-                            ArtigoView(
-                                navController = navController,
-                                id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
-                            )
-                        }
-                        composable(Screen.Dicionario.route) {
-                            DicionarioView(navController = navController)
-                        }
-                        composable(Screen.Definicoes.route) {
-                            DefinicoesView(navController = navController)
+                CompositionLocalProvider(
+                    LocalTermos provides termos,
+                    LocalFalar provides falar,
+                    LocalLeituraAutomatica provides leituraAutomatica,
+                ) {
+                    Scaffold(
+                        // As barras de topo estão em cada ecrã (Ecra); aqui só fica a barra de baixo.
+                        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+                        bottomBar = {
+                            if (isBaseScreen(rotaAtual)) {
+                                BarraNavegacao(selecionado) { indice, item ->
+                                    selecionado = indice
+                                    navController.navigate(item.rota) {
+                                        // Volta sempre à base da pilha, para não acumular ecrãs ao trocar de separador.
+                                        popUpTo(Screen.Home.route) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                        },
+                    ) { innerPadding ->
+                        Box(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
+                            NavHost(navController = navController, startDestination = inicial) {
+                                composable(Screen.BoasVindas.route) {
+                                    BoasVindasView(navController = navController)
+                                }
+                                composable(Screen.Home.route) {
+                                    HomeView(navController = navController)
+                                }
+                                composable(Screen.Medicamentos.route) {
+                                    MedicamentosView(navController = navController)
+                                }
+                                composable(
+                                    Screen.MedicamentoForm.route,
+                                    arguments = listOf(navArgument("qr") {
+                                        type = NavType.StringType
+                                        nullable = true
+                                        defaultValue = null
+                                    }),
+                                ) { backStackEntry ->
+                                    MedicamentoFormView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                        qr = backStackEntry.arguments?.getString("qr"),
+                                    )
+                                }
+                                composable(Screen.TodosMedicamentos.route) {
+                                    TodosMedicamentosView(navController = navController)
+                                }
+                                composable(Screen.Historico.route) {
+                                    HistoricoView(navController = navController)
+                                }
+                                composable(Screen.Dia.route) { backStackEntry ->
+                                    DiaHistoricoView(
+                                        navController = navController,
+                                        dia = backStackEntry.arguments?.getString("dia").toLocalDateOrNull() ?: LocalDate.now(),
+                                    )
+                                }
+                                composable(Screen.Contactos.route) {
+                                    ContactosView(navController = navController)
+                                }
+                                composable(Screen.ContactoForm.route) { backStackEntry ->
+                                    ContactoFormView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                    )
+                                }
+                                composable(Screen.Sinais.route) {
+                                    SinaisAlertaView(navController = navController)
+                                }
+                                composable(Screen.DiaADia.route) {
+                                    DiaADiaView(navController = navController)
+                                }
+                                composable(Screen.PercursoDetalhe.route) { backStackEntry ->
+                                    PercursoView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                    )
+                                }
+                                composable(Screen.Aprender.route) {
+                                    AprenderView(navController = navController)
+                                }
+                                composable(Screen.ArtigoDetalhe.route) { backStackEntry ->
+                                    ArtigoView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                    )
+                                }
+                                composable(Screen.Dicionario.route) {
+                                    DicionarioView(navController = navController)
+                                }
+                                composable(Screen.Definicoes.route) {
+                                    DefinicoesView(navController = navController)
+                                }
+                            }
                         }
                     }
                 }
@@ -148,7 +211,7 @@ class MainActivity : ComponentActivity() {
                 // Só depois das boas vindas: sem a escolha da leitura e da letra não se salta para outro ecrã.
                 LaunchedEffect(destinoExterno) {
                     val destino = destinoExterno
-                    if (destino != null && c.preferencias.boasVindasConcluidas) {
+                    if (destino != null && preferencias.boasVindasConcluidas) {
                         navController.navigate(destino) { launchSingleTop = true }
                         destinoExterno = null
                     }
@@ -172,31 +235,3 @@ class MainActivity : ComponentActivity() {
         const val ABRIR_MEDICAMENTOS = "medicamentos"
     }
 }
-
-/**
- * Define as rotas
- */
-sealed class Screen(val route: String) {
-    object BoasVindas : Screen("boas_vindas")
-    object Home : Screen("home")
-    object Medicamentos : Screen("medicamentos")
-    object MedicamentoForm : Screen("medicamento/{id}?qr={qr}") {
-        // O código QR da receita é opcional, por isso a rota é montada aqui.
-        fun criar(id: Long, qr: String? = null) = "medicamento/$id" + (qr?.let { "?qr=" + Uri.encode(it) } ?: "")
-    }
-    object TodosMedicamentos : Screen("medicamentos/todos")
-    object Historico : Screen("historico")
-    object Dia : Screen("historico/{dia}") {
-        fun criar(dia: LocalDate) = "historico/$dia"
-    }
-    object Contactos : Screen("contactos")
-    object ContactoForm : Screen("contacto/{id}")
-    object Sinais : Screen("sinais")
-    object DiaADia : Screen("dia_a_dia")
-    object PercursoDetalhe : Screen("percurso/{id}")
-    object Aprender : Screen("aprender")
-    object ArtigoDetalhe : Screen("artigo/{id}")
-    object Dicionario : Screen("dicionario")
-    object Definicoes : Screen("definicoes")
-}
- 

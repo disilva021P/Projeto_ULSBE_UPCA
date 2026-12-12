@@ -4,7 +4,7 @@ package pt.ipca.cuidas.lembretes
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import pt.ipca.cuidas.Contentor
+import pt.ipca.cuidas.di.objetosLembretes
 
 class TomaReceiver : BroadcastReceiver() {
 
@@ -12,8 +12,8 @@ class TomaReceiver : BroadcastReceiver() {
         val horarioId = intent.getLongExtra(EXTRA_HORARIO, -1L)
         if (horarioId < 0) return
         emSegundoPlano {
-            val c = Contentor
-            c.tomas.confirmar(horarioId)
+            val c = objetosLembretes(context)
+            c.tomas().confirmar(horarioId)
             Notificacoes.fechar(context, horarioId)
         }
     }

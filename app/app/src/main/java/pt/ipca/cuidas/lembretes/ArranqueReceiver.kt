@@ -4,12 +4,12 @@ package pt.ipca.cuidas.lembretes
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import pt.ipca.cuidas.Contentor
+import pt.ipca.cuidas.di.objetosLembretes
 
 class ArranqueReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        emSegundoPlano { Contentor.agendador.reagendarTodos() }
+        emSegundoPlano { objetosLembretes(context).agendador().reagendarTodos() }
     }
 }

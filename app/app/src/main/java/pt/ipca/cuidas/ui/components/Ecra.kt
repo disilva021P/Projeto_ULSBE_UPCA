@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -17,7 +18,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,7 +31,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import pt.ipca.cuidas.Contentor
 import pt.ipca.cuidas.ui.theme.Cores
 
 // Ícone com a palavra por baixo, em tamanho fixo, para caber na barra mesmo com letra muito grande.
@@ -60,12 +59,17 @@ fun Ecra(
     modifier: Modifier = Modifier,
     navController: NavController = rememberNavController(),
     isBaseScreen: Boolean = false,
+    // Ações extra da barra de topo (ex.: partilhar e guardar, no artigo).
+    acoes: @Composable RowScope.() -> Unit = {},
+    // false quando o conteúdo tem a sua própria lista com scroll (LazyColumn).
+    comScroll: Boolean = true,
     conteudo: @Composable ColumnScope.() -> Unit,
 ) {
-    val c = Contentor
-    val leituraAutomatica by c.preferencias.leituraAutomatica.collectAsState()
+    val falar = LocalFalar.current
+    val leituraAutomatica = LocalLeituraAutomatica.current
+    // Efeito secundário: só volta a correr quando o texto do ecrã muda (não em cada recomposição).
     LaunchedEffect(textoParaOuvir) {
-        if (leituraAutomatica) c.voz.falar(textoParaOuvir)
+        if (leituraAutomatica) falar(textoParaOuvir)
     }
     var tituloCortado by remember(titulo) { mutableStateOf(false) }
 
@@ -78,16 +82,20 @@ fun Ecra(
                 navController = navController,
                 isBaseScreen = isBaseScreen,
                 onTitleOverflow = { tituloCortado = it },
-                actions = { BotaoOuvir { c.voz.falar(textoParaOuvir) } },
+                actions = {
+                    acoes()
+                    BotaoOuvir { falar(textoParaOuvir) }
+                },
             )
         },
     ) { innerPadding ->
+        // A ordem dos Modifier conta: primeiro o espaço das barras, depois o scroll e só no fim a margem interior.
+        val base = Modifier
+            .padding(innerPadding)
+            .fillMaxSize()
+            .imePadding()
         Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
+            modifier = (if (comScroll) base.verticalScroll(rememberScrollState()) else base)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
