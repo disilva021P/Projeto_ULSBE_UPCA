@@ -11,6 +11,8 @@ import javax.inject.Singleton
 import pt.ipca.cuidas.data.local.CuidasBd
 import pt.ipca.cuidas.data.local.Preferencias
 import pt.ipca.cuidas.data.local.criarCuidasBd
+import pt.ipca.cuidas.data.remote.AutenticacaoRepositorio
+import pt.ipca.cuidas.data.remote.Rede
 import pt.ipca.cuidas.data.repository.ContactoRepositorio
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
 import pt.ipca.cuidas.data.repository.DadosUtilizadorRepositorio
@@ -80,4 +82,14 @@ object AppModule {
         medicamentos: MedicamentoRepositorio,
         preferencias: Preferencias,
     ): AgendadorLembretes = AgendadorLembretes(app, medicamentos, preferencias)
+
+    // Login com a conta Google (Firebase Auth).
+    @Provides
+    @Singleton
+    fun provideAutenticacaoRepositorio(): AutenticacaoRepositorio = AutenticacaoRepositorio()
+
+    // Estado da internet, para o ecrã Entrar.
+    @Provides
+    @Singleton
+    fun provideRede(app: Application): Rede = Rede(app)
 }

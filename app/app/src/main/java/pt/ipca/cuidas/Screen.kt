@@ -8,6 +8,7 @@ import java.time.LocalDate
  * Define as rotas (com o ResultWrapper, são as únicas sealed classes da app, como nas aulas).
  */
 sealed class Screen(val route: String) {
+    object Entrar : Screen("entrar")
     object BoasVindas : Screen("boas_vindas")
     object Home : Screen("home")
     object Medicamentos : Screen("medicamentos")

@@ -23,7 +23,7 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 ### Princípios
 
 1. **Conteúdo clínico fechado e pré-aprovado.** Só mostra informação de fontes oficiais (DGS, SNS 24, INFARMED, Ordem dos Farmacêuticos), revista por profissionais de saúde. Não gera respostas livres nem diagnósticos.
-2. **Privacidade por desenho.** Sem conta e sem recolha de dados pessoais ou de saúde. Os dados do utilizador ficam só no telemóvel. Os indicadores são sempre anónimos e agregados.
+2. **Privacidade por desenho.** O utilizador entra com a conta Google, mas os seus dados ficam só no telemóvel. Os indicadores são sempre anónimos e agregados.
 
 ### Funcionalidades
 
@@ -35,9 +35,9 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 
 | Pasta | O que é | Tecnologia |
 |---|---|---|
-| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, Room, Hilt |
+| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, Room, Hilt, Firebase Auth (login com Google) |
 
-* O utente não tem conta. Medicação, fotografias, tomas e contactos ficam só na base de dados Room do telemóvel.
+* O utente entra com a conta Google (Firebase Auth). Na primeira vez é precisa internet; depois a sessão fica guardada e a app abre sem internet. A conta serve só para entrar: medicação, fotografias, tomas e contactos ficam só na base de dados Room do telemóvel.
 * A app traz um pacote inicial de conteúdos (`app/app/src/main/assets/conteudo_inicial.json`). Na primeira utilização copia esse pacote para a base de dados Room e funciona sem internet.
 
 ## Identidade visual
@@ -46,15 +46,23 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 * Texto escuro sobre o azul.
 * O vermelho só aparece no 112 e nos botões de apagar.
 
+## Firebase (login com Google, configurar uma vez)
+
+1. Em [console.firebase.google.com](https://console.firebase.google.com) criar um projeto e adicionar uma app Android com o pacote `pt.ipca.cuidas`.
+2. Juntar a impressão digital SHA-1 da chave de debug (no Android Studio: Gradle > app > Tasks > android > signingReport).
+3. Authentication > Sign-in method: ativar **Google**.
+4. Descarregar o `google-services.json` (depois de ativar o Google) e pô-lo em `app/app/google-services.json` (não o pôr num repositório público).
+
 ## Arrancar a app Android
 
 1. Abrir a pasta `app/` no Android Studio e esperar pela sincronização do Gradle.
-2. Correr num emulador (Android 8.0 ou superior).
+2. Correr num emulador ou telemóvel com Google Play (Android 8.0 ou superior).
 
 ### Ecrãs da app
 
 | Ecrã | Requisitos |
 |---|---|
+| Entrar: entrar ou registar com a conta Google (só na primeira vez, com internet) | RF02, RF28 |
 | Boas vindas: privacidade, pergunta se quer leitura em voz alta, tamanho da letra | RF02, RF18 |
 | Início: as secções em blocos quadrados iguais | RNF02 |
 | Início: próxima toma com "Já tomei" e botão "Mostrar todos os medicamentos" | RF11 |
@@ -97,6 +105,7 @@ app/app/src/main/java/pt/ipca/cuidas/
   di/               AppModule (@Module/@Provides/@Singleton) e o EntryPoint dos lembretes
   models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...)
   data/             ResultWrapper (Loading, Success, Error)
+  data/remote/      login com a conta Google (AutenticacaoRepositorio) e estado da internet (Rede)
   data/local/       Room: entidades (@Entity), DAOs (@Dao), CuidasBd (@Database), preferências e pacote inicial
   data/repository/  repositórios injetados nos ViewModels (medicamentos, tomas, contactos, conteúdos, ...)
   lembretes/        alarmes e notificações das tomas
@@ -105,7 +114,7 @@ app/app/src/main/java/pt/ipca/cuidas/
   ui/components/    componentes reutilizáveis (MyTopBar, BarraNavegacao, Ecra, Botoes, Cartao, Aviso, Texto, Locais, ...)
   ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (@HiltViewModel, XxxViewState + StateFlow):
                     home, medicamentos (+ form), historico, contactos, sinaisalerta, diaadia, aprender,
-                    dicionario, definicoes, boasvindas
+                    dicionario, definicoes, boasvindas, entrar
 ```
 
 * **Injeção de dependências (Hilt):** os objetos partilhados são criados no `di/AppModule.kt`. Os ViewModels recebem-nos pelo construtor (`@Inject constructor`) e os ecrãs obtêm-nos com `hiltViewModel()`.

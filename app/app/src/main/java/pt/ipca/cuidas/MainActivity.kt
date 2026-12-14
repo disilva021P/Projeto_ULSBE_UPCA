@@ -35,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.data.local.Preferencias
+import pt.ipca.cuidas.data.remote.AutenticacaoRepositorio
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
 import pt.ipca.cuidas.lembretes.AgendadorLembretes
 import pt.ipca.cuidas.models.Termo
@@ -53,6 +54,7 @@ import pt.ipca.cuidas.ui.definicoes.DefinicoesView
 import pt.ipca.cuidas.ui.diaadia.DiaADiaView
 import pt.ipca.cuidas.ui.diaadia.PercursoView
 import pt.ipca.cuidas.ui.dicionario.DicionarioView
+import pt.ipca.cuidas.ui.entrar.EntrarView
 import pt.ipca.cuidas.ui.historico.DiaHistoricoView
 import pt.ipca.cuidas.ui.historico.HistoricoView
 import pt.ipca.cuidas.ui.home.HomeView
@@ -73,6 +75,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var conteudos: ConteudoRepositorio
     @Inject lateinit var agendador: AgendadorLembretes
     @Inject lateinit var voz: Voz
+    @Inject lateinit var autenticacao: AutenticacaoRepositorio
 
     private var destinoExterno by mutableStateOf<String?>(null)
 
@@ -92,7 +95,13 @@ class MainActivity : ComponentActivity() {
             val termos by produceState(emptyList<Termo>()) {
                 value = withContext(Dispatchers.IO) { conteudos.termos() }
             }
-            val inicial = if (preferencias.boasVindasConcluidas) Screen.Home.route else Screen.BoasVindas.route
+            // Sem sessão começa no ecrã Entrar (conta Google, precisa de internet na primeira vez).
+            // Depois a sessão do Firebase fica guardada e a app abre sem internet.
+            val inicial = when {
+                autenticacao.utilizador() == null -> Screen.Entrar.route
+                preferencias.boasVindasConcluidas -> Screen.Home.route
+                else -> Screen.BoasVindas.route
+            }
 
             // Rota do ecrã que está aberto, para saber se é um ecrã base (mostra a barra de baixo).
             val backStackEntry by navController.currentBackStackEntryAsState()
@@ -132,6 +141,9 @@ class MainActivity : ComponentActivity() {
                     ) { innerPadding ->
                         Box(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                             NavHost(navController = navController, startDestination = inicial) {
+                                composable(Screen.Entrar.route) {
+                                    EntrarView(navController = navController)
+                                }
                                 composable(Screen.BoasVindas.route) {
                                     BoasVindasView(navController = navController)
                                 }
@@ -208,10 +220,10 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                // Só depois das boas vindas: sem a escolha da leitura e da letra não se salta para outro ecrã.
+                // Só depois de entrar e das boas vindas: sem conta e sem a escolha da leitura e da letra não se salta para outro ecrã.
                 LaunchedEffect(destinoExterno) {
                     val destino = destinoExterno
-                    if (destino != null && preferencias.boasVindasConcluidas) {
+                    if (destino != null && autenticacao.utilizador() != null && preferencias.boasVindasConcluidas) {
                         navController.navigate(destino) { launchSingleTop = true }
                         destinoExterno = null
                     }
