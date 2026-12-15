@@ -5,8 +5,6 @@ plugins {
     alias(libs.plugins.ksp)
     // Dagger Hilt: injeção de dependências
     alias(libs.plugins.hilt)
-    // Lê o app/google-services.json (projeto Firebase)
-    alias(libs.plugins.google.services)
 }
 
 android {
@@ -71,12 +69,4 @@ dependencies {
 
     // Leitura do código QR da receita e dos códigos QR dos artigos
     implementation(libs.zxing.android.embedded)
-
-    // Firebase Auth (BoM: as versões das bibliotecas Firebase vêm daqui)
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)
-    // Entrar com a conta Google (Credential Manager)
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services.auth)
-    implementation(libs.googleid)
 }

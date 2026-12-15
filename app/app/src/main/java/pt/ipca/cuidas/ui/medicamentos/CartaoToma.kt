@@ -24,8 +24,8 @@ import pt.ipca.cuidas.ui.theme.Cores
 @Composable
 fun CartaoToma(toma: TomaDoDia, aoMudar: (confirmar: Boolean) -> Unit) {
     Cartao(
-        contorno = if (toma.confirmada) Cores.Sucesso else Cores.Atencao,
-        fundo = if (toma.confirmada) Cores.SucessoClaro else Cores.Campo,
+        contorno = if (toma.confirmada) Cores.Linha else Cores.Destaque,
+        fundo = if (toma.confirmada) Cores.DestaqueClaro else Cores.Campo,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(toma.horario.texto(), style = MaterialTheme.typography.titleLarge, color = Cores.DestaqueEscuro)
@@ -40,9 +40,9 @@ fun CartaoToma(toma: TomaDoDia, aoMudar: (confirmar: Boolean) -> Unit) {
         val confirmadaEm = toma.confirmadaEm
         if (confirmadaEm != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icones.Certo, contentDescription = null, tint = Cores.Sucesso, modifier = Modifier.size(26.dp))
+                Icon(Icones.Certo, contentDescription = null, tint = Cores.DestaqueEscuro, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Tomado às ${confirmadaEm.toShortTime()}", style = MaterialTheme.typography.titleMedium, color = Cores.Sucesso)
+                Text("Tomado às ${confirmadaEm.toShortTime()}", style = MaterialTheme.typography.titleMedium, color = Cores.DestaqueEscuro)
             }
             BotaoSecundario("Enganei-me, ainda não tomei") { aoMudar(false) }
         } else {

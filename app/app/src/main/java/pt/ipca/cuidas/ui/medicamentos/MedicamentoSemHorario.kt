@@ -19,7 +19,7 @@ import pt.ipca.cuidas.ui.theme.Cores
 // Medicamento sem horário fixo (por exemplo, para as dores): aparece hoje para não ser esquecido.
 @Composable
 fun MedicamentoSemHorario(m: Medicamento) {
-    Cartao(fundo = Cores.Campo, contorno = Cores.Turquesa) {
+    Cartao(fundo = Cores.Campo, contorno = Cores.Linha) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             MiniaturaMedicamento(m.foto, m.nome, tamanho = 52.dp)
             Spacer(Modifier.width(12.dp))
@@ -29,6 +29,6 @@ fun MedicamentoSemHorario(m: Medicamento) {
                 Texto("Para: ${ParaQueServe.de(m.paraQueServe).nome}", estilo = MaterialTheme.typography.bodyMedium, cor = Cores.TextoSuave)
             }
         }
-        Text("Tome só quando precisar, como o médico indicou.", style = MaterialTheme.typography.bodyMedium, color = Cores.Turquesa)
+        Text("Tome só quando precisar, como o médico indicou.", style = MaterialTheme.typography.bodyMedium, color = Cores.TextoSuave)
     }
 }

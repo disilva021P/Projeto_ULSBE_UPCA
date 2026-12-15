@@ -1,9 +1,12 @@
 // Fim de um percurso: ficar em casa, ligar para o SNS 24 ou ligar 112 (RF13 a RF15).
 package pt.ipca.cuidas.ui.diaadia
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import pt.ipca.cuidas.models.Acao
 import pt.ipca.cuidas.models.ContactosServico
 import pt.ipca.cuidas.ui.components.Aviso
@@ -24,7 +27,10 @@ fun DestinoPercurso(destino: Acao, instrucao: String?, contactos: ContactosServi
         Acao.LIGAR_SNS24 -> {
             Aviso("Ligue para o SNS 24. Um profissional de saúde vai ajudar.", tipo = TipoAviso.ATENCAO)
             contactos.sns24?.let { BotaoLigar(it) }
-            contactos.emergencia?.let { BotaoLigar(it, texto = "Emergência: ligar") }
+            contactos.emergencia?.let {
+                Text("Se for muito grave:", style = MaterialTheme.typography.titleMedium, color = Cores.Perigo, modifier = Modifier.padding(top = 16.dp))
+                BotaoLigar(it, texto = "Emergência: ligar")
+            }
         }
         else -> {
             Aviso("Pode ficar em casa.", tipo = TipoAviso.SUCESSO)

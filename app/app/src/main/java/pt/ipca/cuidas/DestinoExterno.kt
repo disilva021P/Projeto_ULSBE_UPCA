@@ -3,7 +3,7 @@ package pt.ipca.cuidas
 
 import android.content.Intent
 import pt.ipca.cuidas.utils.LeituraQr
-import pt.ipca.cuidas.utils.TipoQr
+import pt.ipca.cuidas.utils.LeituraQr.TipoQr
 
 object DestinoExterno {
 
@@ -21,7 +21,7 @@ object DestinoExterno {
      */
     fun de(intent: Intent?): String? {
         if (intent == null) return null
-        if (intent.getStringExtra(MainActivity.EXTRA_ABRIR) == MainActivity.ABRIR_MEDICAMENTOS) return Screen.Medicamentos.route
+        if (intent.getStringExtra(EXTRA_ABRIR) == ABRIR_MEDICAMENTOS) return Screen.Medicamentos.route
         val uri = intent.data ?: return null
         val lido = LeituraQr.deLigacao(uri)
         return when (lido.tipo) {

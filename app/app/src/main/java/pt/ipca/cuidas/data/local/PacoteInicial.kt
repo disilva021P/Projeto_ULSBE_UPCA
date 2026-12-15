@@ -4,6 +4,7 @@ package pt.ipca.cuidas.data.local
 import android.content.Context
 import org.json.JSONObject
 import pt.ipca.cuidas.models.ItemConteudo
+import pt.ipca.cuidas.models.itemConteudoDeJson
 import pt.ipca.cuidas.objetos
 
 object PacoteInicial {
@@ -16,7 +17,7 @@ object PacoteInicial {
     fun ler(context: Context): Pacote {
         val texto = context.assets.open(FICHEIRO).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val o = JSONObject(texto)
-        val itens = o.optJSONArray("itens").objetos().map { ItemConteudo.fromJson(it) }
+        val itens = o.optJSONArray("itens").objetos().map { itemConteudoDeJson(it) }
         return Pacote(o.optString("versao", ""), itens)
     }
 }

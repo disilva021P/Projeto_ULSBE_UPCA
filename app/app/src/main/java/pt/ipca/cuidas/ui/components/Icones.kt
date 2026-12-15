@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -33,6 +34,7 @@ object Icones {
     val Editar = Icons.Filled.Edit
     val Apagar = Icons.Filled.Delete
     val Confirmar = Icons.Filled.Check
+    val Fechar = Icons.Filled.Close
     val Certo = Icons.Filled.CheckCircle
     val Calendario = Icons.Filled.DateRange
     val Telefone = Icons.Filled.Call

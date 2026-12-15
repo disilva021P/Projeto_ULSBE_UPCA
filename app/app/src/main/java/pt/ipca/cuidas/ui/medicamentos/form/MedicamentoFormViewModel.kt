@@ -17,7 +17,7 @@ import pt.ipca.cuidas.models.Horario
 import pt.ipca.cuidas.models.Medicamento
 import pt.ipca.cuidas.utils.Fotos
 import pt.ipca.cuidas.utils.LeituraQr
-import pt.ipca.cuidas.utils.TipoQr
+import pt.ipca.cuidas.utils.LeituraQr.TipoQr
 
 data class MedicamentoFormViewState(
     val id: Long = 0,
@@ -107,17 +107,14 @@ class MedicamentoFormViewModel @Inject constructor(
     fun aplicarQr(texto: String, aoAvisar: (String) -> Unit, aoTerminar: () -> Unit) {
         val lido = LeituraQr.ler(texto)
         when (lido.tipo) {
-            TipoQr.RECEITA -> if (lido.medicamentos.size == 1) {
-                preencher(lido.medicamentos.first())
-                aoAvisar("Receita lida. Confirme os dados e guarde.")
-            } else {
-                viewModelScope.launch {
-                    withContext(Dispatchers.IO) {
-                        lido.medicamentos.forEach { medicamentoRepositorio.guardar(it) }
-                        agendadorLembretes.reagendarTodos()
-                    }
-                    aoAvisar("Foram adicionados ${lido.medicamentos.size} medicamentos da receita.")
-                    aoTerminar()
+            TipoQr.RECEITA -> {
+                // A receita do SNS só traz o código: o nome fica "Medicamento <código>" e corrige-se no formulário.
+                val lista = lido.medicamentos
+                if (lista.size == 1) {
+                    preencher(lista.first())
+                    aoAvisar("Receita lida. Confirme os dados e guarde.")
+                } else {
+                    guardarTodos(lista, aoAvisar, aoTerminar)
                 }
             }
             TipoQr.ARTIGO, TipoQr.ABRIR -> aoAvisar("Este código não é uma receita.")
@@ -125,10 +122,24 @@ class MedicamentoFormViewModel @Inject constructor(
         }
     }
 
-    // Guarda o medicamento, apaga a fotografia antiga e reagenda os lembretes.
+    // Guarda os medicamentos de uma receita e reagenda os lembretes.
+    private fun guardarTodos(lista: List<Medicamento>, aoAvisar: (String) -> Unit, aoTerminar: () -> Unit) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                lista.forEach { medicamentoRepositorio.guardar(it) }
+                agendadorLembretes.reagendarTodos()
+            }
+            aoAvisar("Foram adicionados ${lista.size} medicamentos da receita.")
+            aoTerminar()
+        }
+    }
+
+    // Guarda o medicamento e reagenda os lembretes.
     fun guardar(onSuccess: (mensagem: String) -> Unit) {
         val e = _uiState.value
-        val medicamento = Medicamento(e.id, e.nome, e.dose, e.paraQueServe, e.foto, e.horarios, e.dataInicio, e.dataFim)
+        val medicamento = Medicamento(
+            e.id, e.nome, e.dose, e.paraQueServe, e.foto, e.horarios, e.dataInicio, e.dataFim,
+        )
         _uiState.value = e.copy(isLoading = true)
         viewModelScope.launch {
             withContext(Dispatchers.IO) {

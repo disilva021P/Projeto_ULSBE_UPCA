@@ -20,6 +20,9 @@ object Cores {
     val TextoSuave = Color(0xFF4A4A4A)
     val Linha = Color(0xFFC4C4C4)
 
+    // Cinzento mais forte para o contorno dos botões secundários, para não competirem com o principal.
+    val LinhaForte = Color(0xFF7D8A93)
+
     // Cores de apoio: verde é feito ou completo, laranja é por fazer ou atenção, vermelho é urgente ou apagar.
     // Todas têm contraste suficiente com texto branco.
     val Sucesso = Color(0xFF2E7D32)

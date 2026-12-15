@@ -4,7 +4,7 @@ package pt.ipca.cuidas.data.repository
 import pt.ipca.cuidas.data.local.CuidasBd
 import pt.ipca.cuidas.data.local.entidades.ContactoEntidade
 import pt.ipca.cuidas.models.Contacto
-import pt.ipca.cuidas.models.TipoContacto
+import pt.ipca.cuidas.models.tipoContactoDe
 
 // Os contactos da pessoa aparecem depois dos números oficiais dentro de cada grupo.
 private const val ORDEM_PESSOAIS = 10
@@ -37,6 +37,5 @@ class ContactoRepositorio(bd: CuidasBd) {
     // Apaga um contacto (o SNS 24 e o 112 não se apagam).
     fun apagar(id: Long) = dao.apagar(id)
 
-    // Função pura: linha da tabela → modelo da app.
-    private fun ContactoEntidade.paraContacto() = Contacto(id, nome, numero, TipoContacto.de(tipo), chave)
+    private fun ContactoEntidade.paraContacto() = Contacto(id, nome, numero, tipoContactoDe(tipo), chave)
 }

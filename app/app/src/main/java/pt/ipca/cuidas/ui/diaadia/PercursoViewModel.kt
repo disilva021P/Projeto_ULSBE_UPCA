@@ -12,11 +12,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.data.repository.ContactoRepositorio
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
+import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
 import pt.ipca.cuidas.models.Acao
-import pt.ipca.cuidas.models.Contacto
+import pt.ipca.cuidas.models.CHAVE_EMERGENCIA
+import pt.ipca.cuidas.models.CHAVE_SNS24
 import pt.ipca.cuidas.models.ContactosServico
 import pt.ipca.cuidas.models.Passo
 import pt.ipca.cuidas.models.Percurso
+import pt.ipca.cuidas.models.TipoEvento
 
 data class PercursoViewState(
     val percurso: Percurso? = null,
@@ -33,6 +36,7 @@ data class PercursoViewState(
 class PercursoViewModel @Inject constructor(
     private val conteudoRepositorio: ConteudoRepositorio,
     private val contactoRepositorio: ContactoRepositorio,
+    private val indicadoresRepositorio: IndicadoresRepositorio,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PercursoViewState())
@@ -44,7 +48,7 @@ class PercursoViewModel @Inject constructor(
         viewModelScope.launch {
             val percurso = withContext(Dispatchers.IO) { conteudoRepositorio.percurso(id) }
             val contactos = withContext(Dispatchers.IO) {
-                ContactosServico(contactoRepositorio.porChave(Contacto.SNS24), contactoRepositorio.porChave(Contacto.EMERGENCIA))
+                ContactosServico(contactoRepositorio.porChave(CHAVE_SNS24), contactoRepositorio.porChave(CHAVE_EMERGENCIA))
             }
             _uiState.value = _uiState.value.copy(percurso = percurso, contactos = contactos, isLoading = false)
         }
@@ -61,6 +65,7 @@ class PercursoViewModel @Inject constructor(
         // Um percurso mal configurado sem pergunta seguinte termina no SNS 24, que é o mais seguro.
         val fim = if (acao == Acao.SEGUINTE) Acao.LIGAR_SNS24 else acao
         _uiState.value = e.copy(destino = fim, instrucao = texto)
+        viewModelScope.launch(Dispatchers.IO) { indicadoresRepositorio.registar(TipoEvento.PERCURSO_CONCLUIDO, percurso.id, fim.name) }
     }
 
     // Sai do destino e volta à última pergunta.

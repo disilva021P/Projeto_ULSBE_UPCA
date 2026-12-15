@@ -18,7 +18,7 @@ import pt.ipca.cuidas.models.EstadoDia
 import pt.ipca.cuidas.ui.components.Icones
 import pt.ipca.cuidas.ui.theme.Cores
 
-// Círculo de um dia no registo: verde com visto se completo, arco laranja se incompleto, cinzento sem tomas.
+// Círculo de um dia no registo: azul-escuro com visto se completo, arco azul se incompleto, cinzento sem tomas.
 @Composable
 fun CirculoDia(estado: EstadoDia, fracao: Float, tamanho: Dp = 40.dp) {
     Box(Modifier.size(tamanho), contentAlignment = Alignment.Center) {
@@ -27,12 +27,12 @@ fun CirculoDia(estado: EstadoDia, fracao: Float, tamanho: Dp = 40.dp) {
             val lado = size.minDimension - traco
             val canto = Offset(traco / 2, traco / 2)
             when (estado) {
-                EstadoDia.COMPLETO -> drawCircle(Cores.Sucesso)
+                EstadoDia.COMPLETO -> drawCircle(Cores.DestaqueEscuro)
                 EstadoDia.INCOMPLETO -> {
-                    drawCircle(Cores.AtencaoClaro, radius = lado / 2)
+                    drawCircle(Cores.DestaqueClaro, radius = lado / 2)
                     drawArc(Cores.Linha, 0f, 360f, false, canto, Size(lado, lado), style = Stroke(traco))
                     if (fracao > 0f) {
-                        drawArc(Cores.Atencao, -90f, 360f * fracao, false, canto, Size(lado, lado),
+                        drawArc(Cores.Destaque, -90f, 360f * fracao, false, canto, Size(lado, lado),
                             style = Stroke(traco, cap = StrokeCap.Round))
                     }
                 }

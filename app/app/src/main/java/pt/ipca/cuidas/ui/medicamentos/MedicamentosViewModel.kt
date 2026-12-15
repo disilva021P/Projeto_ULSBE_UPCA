@@ -10,9 +10,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
 import pt.ipca.cuidas.data.repository.MedicamentoRepositorio
 import pt.ipca.cuidas.data.repository.TomaRepositorio
 import pt.ipca.cuidas.models.Medicamento
+import pt.ipca.cuidas.models.TipoEvento
 import pt.ipca.cuidas.models.TomaDoDia
 
 data class MedicamentosViewState(
@@ -29,6 +31,7 @@ data class MedicamentosViewState(
 class MedicamentosViewModel @Inject constructor(
     private val tomaRepositorio: TomaRepositorio,
     private val medicamentoRepositorio: MedicamentoRepositorio,
+    private val indicadoresRepositorio: IndicadoresRepositorio,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MedicamentosViewState())
@@ -47,7 +50,11 @@ class MedicamentosViewModel @Inject constructor(
     fun mudarToma(toma: TomaDoDia, confirmar: Boolean) {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
-                if (confirmar) tomaRepositorio.confirmar(toma.horario.id) else tomaRepositorio.desfazer(toma.horario.id)
+                if (!confirmar) {
+                    tomaRepositorio.desfazer(toma.horario.id)
+                } else if (tomaRepositorio.confirmar(toma.horario.id)) {
+                    indicadoresRepositorio.registar(TipoEvento.TOMA_CONFIRMADA)
+                }
             }
             fetchTomas()
         }

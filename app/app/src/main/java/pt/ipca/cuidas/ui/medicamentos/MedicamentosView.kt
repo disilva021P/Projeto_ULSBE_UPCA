@@ -48,7 +48,7 @@ fun MedicamentosView(
         textoParaOuvir = falar,
         modifier = modifier,
         navController = navController,
-        // Ecrã da barra de baixo: não tem seta de voltar.
+        // Ecrã base: está na barra de baixo, por isso não tem botão voltar.
         isBaseScreen = true,
     ) {
         if (uiState.tomas == null) return@Ecra

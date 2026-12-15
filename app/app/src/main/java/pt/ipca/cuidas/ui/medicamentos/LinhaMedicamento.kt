@@ -50,7 +50,7 @@ fun LinhaMedicamento(medicamento: Medicamento, aoOuvir: () -> Unit, aoAlterar: (
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     textoPeriodo(medicamento)?.let {
-                        Text(it, style = MaterialTheme.typography.bodyMedium, color = if (terminado) Cores.TextoSuave else Cores.Atencao)
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = if (terminado) Cores.TextoSuave else Cores.DestaqueEscuro)
                     }
                 }
                 if (!estreito) {
@@ -60,8 +60,8 @@ fun LinhaMedicamento(medicamento: Medicamento, aoOuvir: () -> Unit, aoAlterar: (
             }
         }
         ParDeBotoes(
-            { m -> BotaoSecundario("Ouvir", m, icone = Icones.Ouvir, aoCarregar = aoOuvir) },
-            { m -> BotaoSecundario("Alterar", m, icone = Icones.Editar, aoCarregar = aoAlterar) },
+            { m -> BotaoSecundario("Ouvir", m, icone = Icones.Ouvir, altura = 52.dp, aoCarregar = aoOuvir) },
+            { m -> BotaoSecundario("Alterar", m, icone = Icones.Editar, altura = 52.dp, aoCarregar = aoAlterar) },
         )
     }
 }

@@ -31,9 +31,10 @@ fun AprenderView(
     val falar = "Aprender. ${uiState.temas.getOrNull(uiState.indice).orEmpty()}. " +
         uiState.artigos.joinToString(". ") { it.titulo }
 
+    // Ecrã base (barra de baixo): sem botão voltar.
     Ecra(titulo = "Aprender", textoParaOuvir = falar, modifier = modifier, navController = navController, isBaseScreen = true) {
         if (uiState.temas.isEmpty()) {
-            Aviso("Ainda não há artigos. Ligue-se à internet para receber os conteúdos.")
+            Aviso("Ainda não há artigos. Os conteúdos vêm com a aplicação, aprovados pela ULSBE.")
             return@Ecra
         }
         TituloSecao("Escolha um tema")
@@ -42,6 +43,7 @@ fun AprenderView(
         TituloSecao("Artigos deste tema")
         uiState.artigos.forEach { a ->
             BotaoSecundario(a.titulo, icone = Icones.Livro) {
+                // Lista → detalhe: abre o artigo escolhido pelo id.
                 navController.navigate(Screen.ArtigoDetalhe.criar(a.id))
             }
         }

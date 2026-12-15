@@ -16,4 +16,5 @@ data class MedicamentoEntidade(
     // Datas guardadas como texto (2026-12-31), como no resto da aplicação.
     @ColumnInfo(name = "data_inicio") val dataInicio: String,
     @ColumnInfo(name = "data_fim") val dataFim: String? = null,
+    val cnpem: String? = null,
 )

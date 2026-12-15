@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import pt.ipca.cuidas.di.objetosLembretes
+import pt.ipca.cuidas.models.TipoEvento
 
 class TomaReceiver : BroadcastReceiver() {
 
@@ -13,12 +14,8 @@ class TomaReceiver : BroadcastReceiver() {
         if (horarioId < 0) return
         emSegundoPlano {
             val c = objetosLembretes(context)
-            c.tomas().confirmar(horarioId)
+            if (c.tomas().confirmar(horarioId)) c.indicadores().registar(TipoEvento.TOMA_CONFIRMADA)
             Notificacoes.fechar(context, horarioId)
         }
-    }
-
-    companion object {
-        const val EXTRA_HORARIO = "horario_id"
     }
 }

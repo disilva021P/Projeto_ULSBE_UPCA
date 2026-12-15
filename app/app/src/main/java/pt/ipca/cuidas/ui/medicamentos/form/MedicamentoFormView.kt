@@ -1,6 +1,8 @@
 package pt.ipca.cuidas.ui.medicamentos.form
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,18 +15,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import pt.ipca.cuidas.ui.components.BotaoCancelar
 import pt.ipca.cuidas.ui.components.BotaoPerigo
 import pt.ipca.cuidas.ui.components.BotaoPrincipal
-import pt.ipca.cuidas.ui.components.BotaoSecundario
 import pt.ipca.cuidas.ui.components.CampoTexto
+import pt.ipca.cuidas.ui.components.CartaoSecao
 import pt.ipca.cuidas.ui.components.DialogoConfirmar
-import pt.ipca.cuidas.ui.components.Divisoria
 import pt.ipca.cuidas.ui.components.Ecra
 import pt.ipca.cuidas.ui.components.Icones
-import pt.ipca.cuidas.ui.components.TituloSecao
 import pt.ipca.cuidas.ui.components.rememberLeitorQr
 import pt.ipca.cuidas.ui.theme.Cores
 
@@ -71,32 +73,38 @@ fun MedicamentoFormView(
             Text("Ou escreva à mão:", style = MaterialTheme.typography.titleMedium)
         }
 
-        CampoTexto(uiState.nome, { viewModel.editarNome(it) }, "Nome do medicamento")
-        CampoTexto(uiState.dose, { viewModel.editarDose(it) }, "Quantidade por toma (ex.: 1 comprimido)")
+        CartaoSecao("1. Nome e quantidade") {
+            CampoTexto(uiState.nome, { viewModel.editarNome(it) }, "Nome do medicamento")
+            CampoTexto(uiState.dose, { viewModel.editarDose(it) }, "Quantidade por toma (ex.: 1 comprimido)")
+        }
 
-        TituloSecao("Para que serve?")
-        EscolhaParaQueServe(uiState.paraQueServe) { viewModel.escolherParaQueServe(it) }
+        CartaoSecao("2. Para que serve?") {
+            EscolhaParaQueServe(uiState.paraQueServe) { viewModel.escolherParaQueServe(it) }
+        }
 
-        TituloSecao("A que horas toma?")
-        CampoHoras(uiState.horarios, aoJuntar = { viewModel.juntarHorario(it) }, aoTirar = { viewModel.tirarHorario(it) })
+        CartaoSecao("3. A que horas toma?") {
+            CampoHoras(uiState.horarios, aoJuntar = { viewModel.juntarHorario(it) }, aoTirar = { viewModel.tirarHorario(it) })
+        }
 
-        TituloSecao("Data de término da toma")
-        CampoDataTermino(uiState.dataFim, minimo = uiState.dataInicio) { viewModel.mudarDataFim(it) }
+        CartaoSecao("4. Até quando toma?", explicacao = "Opcional, para tratamentos com fim marcado.") {
+            CampoDataTermino(uiState.dataFim, minimo = uiState.dataInicio) { viewModel.mudarDataFim(it) }
+        }
 
-        TituloSecao("Fotografia da embalagem")
-        CampoFotografia(uiState.foto, uiState.nome) { viewModel.novaFoto(it) }
+        CartaoSecao("5. Fotografia da embalagem", explicacao = "Opcional. Ajuda a distinguir caixas parecidas.") {
+            CampoFotografia(uiState.foto, uiState.nome) { viewModel.novaFoto(it) }
+        }
 
-        Divisoria()
+        Spacer(Modifier.height(4.dp))
         BotaoPrincipal("Guardar", icone = Icones.Confirmar, ativo = uiState.nome.isNotBlank() && !uiState.isLoading) {
             viewModel.guardar { mensagem ->
                 avisar(mensagem)
                 voltar()
             }
         }
+        BotaoCancelar(if (id != 0L) "Voltar sem guardar" else "Cancelar", aoCarregar = voltar)
         if (id != 0L) {
+            Spacer(Modifier.height(24.dp))
             BotaoPerigo("Apagar este medicamento", icone = Icones.Apagar) { confirmarApagar = true }
-        } else {
-            BotaoSecundario("Cancelar", aoCarregar = voltar)
         }
     }
 

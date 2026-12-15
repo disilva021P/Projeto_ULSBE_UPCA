@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -36,57 +37,59 @@ import pt.ipca.cuidas.ui.theme.Cores
 fun BlocoQuadrado(
     texto: String,
     icone: ImageVector,
-    cor: Color,
-    fundo: Color,
     largo: Boolean,
     modifier: Modifier = Modifier,
     contador: Int? = null,
     aoCarregar: () -> Unit,
 ) {
     val forma = RoundedCornerShape(14.dp)
-    val base = modifier
+    val base = Modifier
+        .fillMaxWidth()
         .clip(forma)
-        .background(fundo)
-        .border(1.5.dp, cor.copy(alpha = 0.45f), forma)
+        .background(Cores.Campo)
+        .border(1.5.dp, Cores.Destaque.copy(alpha = 0.45f), forma)
         .clickable(role = Role.Button, onClick = aoCarregar)
         .padding(12.dp)
-    if (largo) {
-        Row(base.heightIn(min = 84.dp), verticalAlignment = Alignment.CenterVertically) {
-            Circulo(icone, cor)
-            Spacer(Modifier.width(14.dp))
-            Text(texto, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Contador(contador, cor)
+    // O contador fica por cima do bloco, no canto superior direito.
+    Box(modifier) {
+        if (largo) {
+            Row(base.heightIn(min = 84.dp), verticalAlignment = Alignment.CenterVertically) {
+                Circulo(icone)
+                Spacer(Modifier.width(14.dp))
+                Text(texto, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                // Espaço para o texto não ficar por baixo do contador.
+                if (contador != null && contador > 0) Spacer(Modifier.width(36.dp))
+            }
+        } else {
+            Column(base.aspectRatio(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Circulo(icone)
+                Spacer(Modifier.height(10.dp))
+                Text(texto, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 3,
+                    overflow = TextOverflow.Ellipsis)
+            }
         }
-    } else {
-        Column(base.aspectRatio(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Circulo(icone, cor)
-            Spacer(Modifier.height(10.dp))
-            Text(texto, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 3,
-                overflow = TextOverflow.Ellipsis)
-            Contador(contador, cor)
-        }
+        Contador(contador, Modifier.align(Alignment.TopEnd).padding(8.dp))
     }
 }
 
 @Composable
-private fun Circulo(icone: ImageVector, cor: Color) {
-    // O azul principal leva ícone escuro por contraste; as cores de apoio aguentam ícone branco.
-    val tinta = if (cor == Cores.Destaque) Cores.SobreDestaque else Color.White
-    Box(Modifier.size(52.dp).background(cor, CircleShape), contentAlignment = Alignment.Center) {
-        Icon(icone, contentDescription = null, tint = tinta, modifier = Modifier.size(28.dp))
+private fun Circulo(icone: ImageVector) {
+    // Ícone escuro sobre o azul, por contraste.
+    Box(Modifier.size(52.dp).background(Cores.Destaque, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(icone, contentDescription = null, tint = Cores.SobreDestaque, modifier = Modifier.size(28.dp))
     }
 }
 
+// O contador é um alerta (há temas por esclarecer), por isso é o único com cor: laranja.
 @Composable
-private fun Contador(contador: Int?, cor: Color) {
+private fun Contador(contador: Int?, modifier: Modifier) {
     if (contador == null || contador <= 0) return
     Text(
         "$contador",
         style = MaterialTheme.typography.labelLarge,
         color = Color.White,
-        modifier = Modifier
-            .padding(top = 4.dp, start = 6.dp)
-            .background(if (cor == Cores.Destaque) Cores.DestaqueEscuro else cor, RoundedCornerShape(50))
-            .padding(horizontal = 10.dp, vertical = 1.dp),
+        modifier = modifier
+            .background(Cores.Atencao, RoundedCornerShape(50))
+            .padding(horizontal = 10.dp, vertical = 2.dp),
     )
 }

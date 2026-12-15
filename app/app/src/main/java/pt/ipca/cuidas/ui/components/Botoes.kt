@@ -70,7 +70,7 @@ fun BotaoSecundario(
         modifier = (if (preencher) modifier.fillMaxWidth() else modifier).heightIn(min = altura),
         shape = FORMA,
         contentPadding = MARGENS,
-        border = BorderStroke(2.dp, Cores.Destaque),
+        border = BorderStroke(1.5.dp, Cores.LinhaForte),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = Cores.Campo, contentColor = Cores.DestaqueEscuro),
     ) { ConteudoBotao(texto, icone) }
 }
@@ -108,16 +108,6 @@ fun BotaoPerigo(
         contentPadding = MARGENS,
         colors = ButtonDefaults.buttonColors(containerColor = Cores.Perigo, contentColor = Color.White),
     ) { ConteudoBotao(texto, icone) }
-}
-
-// Botão que fica destacado quando está escolhido (sim/não, opções).
-@Composable
-fun BotaoEscolha(texto: String, escolhido: Boolean, modifier: Modifier = Modifier, aoCarregar: () -> Unit) {
-    if (escolhido) {
-        BotaoPrincipal(texto, modifier, icone = Icones.Confirmar, aoCarregar = aoCarregar)
-    } else {
-        BotaoSecundario(texto, modifier, aoCarregar = aoCarregar)
-    }
 }
 
 @Composable

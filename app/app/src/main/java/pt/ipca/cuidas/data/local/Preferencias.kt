@@ -6,6 +6,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+private const val ESCALA_PADRAO = 1.15f
+private const val ESCALA = "escala"
+private const val LEITURA = "leitura_automatica"
+private const val BOAS_VINDAS = "boas_vindas"
+private const val SATISFACAO = "satisfacao_enviada"
+private const val LEMBRETES = "lembretes_agendados"
+
 class Preferencias(context: Context) {
 
     private val prefs = context.getSharedPreferences("cuidas_preferencias", Context.MODE_PRIVATE)
@@ -32,6 +39,10 @@ class Preferencias(context: Context) {
         get() = prefs.getBoolean(BOAS_VINDAS, false)
         set(v) = prefs.edit().putBoolean(BOAS_VINDAS, v).apply()
 
+    var satisfacaoEnviada: Boolean
+        get() = prefs.getBoolean(SATISFACAO, false)
+        set(v) = prefs.edit().putBoolean(SATISFACAO, v).apply()
+
     var lembretesAgendados: Set<String>
         get() = prefs.getStringSet(LEMBRETES, emptySet()) ?: emptySet()
         set(v) = prefs.edit().putStringSet(LEMBRETES, v).apply()
@@ -41,13 +52,5 @@ class Preferencias(context: Context) {
         prefs.edit().clear().apply()
         _escala.value = ESCALA_PADRAO
         _leituraAutomatica.value = false
-    }
-
-    private companion object {
-        const val ESCALA_PADRAO = 1.15f
-        const val ESCALA = "escala"
-        const val LEITURA = "leitura_automatica"
-        const val BOAS_VINDAS = "boas_vindas"
-        const val LEMBRETES = "lembretes_agendados"
     }
 }

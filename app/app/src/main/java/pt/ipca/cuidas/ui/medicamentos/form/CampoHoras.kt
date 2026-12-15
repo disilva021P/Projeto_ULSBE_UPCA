@@ -31,7 +31,7 @@ fun CampoHoras(horarios: List<Horario>, aoJuntar: (Horario) -> Unit, aoTirar: (H
             Icon(Icones.Relogio, contentDescription = null, tint = Cores.DestaqueEscuro, modifier = Modifier.size(28.dp))
             Spacer(Modifier.width(10.dp))
             Text(h.texto(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            BotaoSecundario("Tirar", icone = Icones.Apagar, preencher = false) { aoTirar(h) }
+            BotaoSecundario("Tirar", icone = Icones.Fechar, preencher = false, altura = 52.dp) { aoTirar(h) }
         }
     }
     BotaoSecundario("Juntar hora", icone = Icones.Adicionar) {

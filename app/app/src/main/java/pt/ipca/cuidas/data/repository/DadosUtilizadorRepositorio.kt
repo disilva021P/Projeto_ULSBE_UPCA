@@ -7,7 +7,7 @@ import pt.ipca.cuidas.utils.Fotos
 
 class DadosUtilizadorRepositorio(private val context: Context, private val bd: CuidasBd) {
 
-    // Medicação, tomas, contactos pessoais e fotografias.
+    // Medicação, tomas, respostas, dúvidas, eventos, contactos pessoais e fotografias.
     fun apagarTudo() {
         bd.apagarDadosDoUtilizador()
         Fotos.apagarTodas(context)
