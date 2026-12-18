@@ -1,12 +1,18 @@
 package pt.ipca.cuidas.ui.dicionario
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
@@ -40,10 +46,19 @@ fun DicionarioView(
         CampoTexto(uiState.procura, { viewModel.editarProcura(it) }, "Procurar palavra")
         if (uiState.filtrados.isEmpty()) Aviso("Não encontrámos essa palavra. Pergunte ao seu médico ou farmacêutico.")
         uiState.filtrados.forEach { t ->
-            Cartao(fundo = Cores.RoxoClaro, contorno = Cores.Roxo) {
-                Text(t.titulo, style = MaterialTheme.typography.titleLarge, color = Cores.Roxo)
+            Cartao(contorno = Cores.Destaque.copy(alpha = 0.45f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        t.titulo,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Cores.DestaqueEscuro,
+                        textDecoration = TextDecoration.Underline,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    BotaoSecundario("Ouvir", icone = Icones.Ouvir, preencher = false, altura = 48.dp) { viewModel.ouvir(t) }
+                }
                 Text(t.texto, style = MaterialTheme.typography.bodyLarge)
-                BotaoSecundario("Ouvir", icone = Icones.Ouvir) { viewModel.ouvir(t) }
             }
         }
     }

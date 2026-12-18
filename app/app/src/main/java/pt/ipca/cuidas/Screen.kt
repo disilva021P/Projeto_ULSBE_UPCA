@@ -5,9 +5,10 @@ import android.net.Uri
 import java.time.LocalDate
 
 /**
- * Define as rotas (com o ResultWrapper, são as únicas sealed classes da app, como nas aulas).
+ * Define as rotas
  */
 sealed class Screen(val route: String) {
+    object Entrar : Screen("entrar")
     object BoasVindas : Screen("boas_vindas")
     object Home : Screen("home")
     object Medicamentos : Screen("medicamentos")
@@ -26,13 +27,16 @@ sealed class Screen(val route: String) {
     }
     object Sinais : Screen("sinais")
     object DiaADia : Screen("dia_a_dia")
-    object PercursoDetalhe : Screen("percurso/{id}") {
-        fun criar(id: Long) = "percurso/$id"
+    object PercursoDetalhe : Screen("percurso/{id}")
+    object Perguntas : Screen("perguntas/{id}") {
+        fun criar(artigoId: Long) = "perguntas/$artigoId"
     }
+    object Duvidas : Screen("duvidas")
     object Aprender : Screen("aprender")
     object ArtigoDetalhe : Screen("artigo/{id}") {
         fun criar(id: Long) = "artigo/$id"
     }
     object Dicionario : Screen("dicionario")
     object Definicoes : Screen("definicoes")
+
 }

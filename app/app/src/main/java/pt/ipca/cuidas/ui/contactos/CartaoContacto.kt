@@ -3,16 +3,13 @@ package pt.ipca.cuidas.ui.contactos
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import pt.ipca.cuidas.models.Contacto
-import pt.ipca.cuidas.models.TipoContacto
 import pt.ipca.cuidas.ui.components.BotaoSecundario
 import pt.ipca.cuidas.ui.components.Cartao
 import pt.ipca.cuidas.ui.components.Icones
 import pt.ipca.cuidas.ui.components.ParDeBotoes
 import pt.ipca.cuidas.ui.theme.Cores
-import pt.ipca.cuidas.ui.theme.CuidasTheme
 import pt.ipca.cuidas.utils.Indicativos
 import pt.ipca.cuidas.utils.Ligacoes
 
@@ -41,14 +38,5 @@ fun CartaoContacto(contacto: Contacto, aoAlterar: () -> Unit) {
                 { m -> BotaoSecundario("Alterar", m, icone = Icones.Editar, altura = ALTURA_CARTAO, aoCarregar = aoAlterar) },
             )
         }
-    }
-}
-
-// Pré-visualização no Android Studio, com um contacto de exemplo.
-@Preview(showBackground = true)
-@Composable
-fun CartaoContactoPreview() {
-    CuidasTheme {
-        CartaoContacto(Contacto(id = 1, nome = "Médico de família", numero = "+351 253 000 000", tipo = TipoContacto.MEDICO)) {}
     }
 }

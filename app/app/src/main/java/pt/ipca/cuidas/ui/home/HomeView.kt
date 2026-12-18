@@ -56,7 +56,7 @@ fun HomeView(
             navController.navigate(Screen.TodosMedicamentos.route)
         }
         TituloSecao("O que quer fazer?")
-        GrelhaBlocos(blocos, emptyMap()) { bloco ->
+        GrelhaBlocos(blocos, mapOf(Screen.Duvidas.route to uiState.duvidasAbertas)) { bloco ->
             navController.navigate(bloco.rota) { launchSingleTop = true }
         }
     }

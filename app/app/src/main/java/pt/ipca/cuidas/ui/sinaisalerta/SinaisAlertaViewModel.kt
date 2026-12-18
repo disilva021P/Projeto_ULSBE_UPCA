@@ -12,7 +12,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.data.repository.ContactoRepositorio
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
-import pt.ipca.cuidas.models.Contacto
+import pt.ipca.cuidas.models.CHAVE_EMERGENCIA
+import pt.ipca.cuidas.models.CHAVE_SNS24
 import pt.ipca.cuidas.models.ContactosServico
 import pt.ipca.cuidas.models.Sinal
 
@@ -38,7 +39,7 @@ class SinaisAlertaViewModel @Inject constructor(
         }
         viewModelScope.launch {
             val contactos = withContext(Dispatchers.IO) {
-                ContactosServico(contactoRepositorio.porChave(Contacto.SNS24), contactoRepositorio.porChave(Contacto.EMERGENCIA))
+                ContactosServico(contactoRepositorio.porChave(CHAVE_SNS24), contactoRepositorio.porChave(CHAVE_EMERGENCIA))
             }
             _uiState.value = _uiState.value.copy(contactos = contactos)
         }

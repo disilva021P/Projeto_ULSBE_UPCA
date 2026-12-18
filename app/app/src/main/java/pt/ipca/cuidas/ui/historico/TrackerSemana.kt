@@ -46,14 +46,14 @@ private val NOMES = mapOf(
 
 // Resumo da semana com um círculo por dia e a legenda.
 @Composable
-fun TrackerSemana(dias: List<RegistoDia>, aoAbrir: () -> Unit) {
+fun TrackerSemana(dias: List<RegistoDia>, titulo: String = "Os seus últimos 7 dias", aoAbrir: () -> Unit) {
     val hoje = LocalDate.now()
     val seguidos = sequenciaCompleta(dias, hoje)
     Cartao(
         modifier = Modifier.clickable(role = Role.Button, onClickLabel = "Abrir o histórico", onClick = aoAbrir),
         fundo = Cores.Campo,
     ) {
-        Text("Os seus últimos 7 dias", style = MaterialTheme.typography.titleMedium)
+        Text(titulo, style = MaterialTheme.typography.titleMedium)
         // A largura de cada dia é fixa (um sétimo da linha); o círculo e a letra adaptam-se a ela
         // em vez de crescerem com o tamanho de letra escolhido, para os sete caberem sempre.
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -70,7 +70,7 @@ fun TrackerSemana(dias: List<RegistoDia>, aoAbrir: () -> Unit) {
                 else -> "$seguidos dias completos seguidos."
             },
             style = MaterialTheme.typography.bodyMedium,
-            color = if (seguidos > 0) Cores.Sucesso else Cores.TextoSuave,
+            color = if (seguidos > 0) Cores.DestaqueEscuro else Cores.TextoSuave,
             fontWeight = if (seguidos > 0) FontWeight.Bold else FontWeight.Normal,
         )
         Legenda()

@@ -15,6 +15,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import pt.ipca.cuidas.ABRIR_MEDICAMENTOS
+import pt.ipca.cuidas.EXTRA_ABRIR
 import pt.ipca.cuidas.MainActivity
 import pt.ipca.cuidas.R
 import pt.ipca.cuidas.models.Horario
@@ -58,12 +60,12 @@ object Notificacoes {
             context, id,
             Intent(context, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                .putExtra(MainActivity.EXTRA_ABRIR, MainActivity.ABRIR_MEDICAMENTOS),
+                .putExtra(EXTRA_ABRIR, ABRIR_MEDICAMENTOS),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val jaTomei = PendingIntent.getBroadcast(
             context, id,
-            Intent(context, TomaReceiver::class.java).putExtra(TomaReceiver.EXTRA_HORARIO, horario.id),
+            Intent(context, TomaReceiver::class.java).putExtra(EXTRA_HORARIO, horario.id),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val texto = listOf(medicamento.dose, ParaQueServe.de(medicamento.paraQueServe).nome)

@@ -97,7 +97,7 @@ fun Ecra(
         Column(
             modifier = (if (comScroll) base.verticalScroll(rememberScrollState()) else base)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             // Se o título não coube na barra, aparece inteiro no início do ecrã.
             if (tituloCortado) Text(titulo, style = MaterialTheme.typography.headlineMedium)

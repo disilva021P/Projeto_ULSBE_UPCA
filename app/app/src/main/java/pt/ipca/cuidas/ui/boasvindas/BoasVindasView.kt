@@ -65,7 +65,7 @@ fun BoasVindasView(
         // Apresentação curta e aviso de privacidade (sem conta, dados só no telemóvel).
         Text("A CUIDAS ajuda a perceber a sua medicação e diz o que fazer no dia a dia.", style = MaterialTheme.typography.titleLarge)
         Aviso(
-            "Não precisa de criar conta. A sua medicação e os seus contactos ficam só neste telemóvel.",
+            "Não precisa de criar conta. A sua medicação e as suas respostas ficam só neste telemóvel.",
         )
 
         // Pergunta se quer a leitura automática de cada ecrã (sim/não). Fica null até responder;

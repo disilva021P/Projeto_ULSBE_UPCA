@@ -16,7 +16,7 @@ fun GrelhaBlocos(blocos: List<BlocoHome>, contadores: Map<String, Int>, aoEscolh
         val largo = colunasPara(maxWidth, larguraMinima = 150.dp, maximo = 2) == 1
         GrelhaResponsiva(blocos.size, larguraMinima = 150.dp, espaco = 12.dp) { i, m ->
             val b = blocos[i]
-            BlocoQuadrado(b.texto, b.icone, b.cor, b.fundo, largo, m, contadores[b.rota]) { aoEscolher(b) }
+            BlocoQuadrado(b.texto, b.icone, largo, m, contadores[b.rota]) { aoEscolher(b) }
         }
     }
 }

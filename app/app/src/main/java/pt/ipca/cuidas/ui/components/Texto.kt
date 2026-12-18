@@ -111,7 +111,7 @@ fun anotarTermos(texto: String, termos: List<Termo>): AnnotatedString {
         for (m in marcas) {
             append(texto.substring(pos, m.inicio))
             pushStringAnnotation(ETIQUETA_TERMO, m.termo.id.toString())
-            pushStyle(SpanStyle(color = Cores.Roxo, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline))
+            pushStyle(SpanStyle(color = Cores.DestaqueEscuro, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline))
             append(texto.substring(m.inicio, m.fim))
             pop()
             pop()

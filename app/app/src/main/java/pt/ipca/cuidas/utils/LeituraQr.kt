@@ -14,26 +14,23 @@ import java.util.zip.GZIPInputStream
 
 // Aceita três formatos de receita: a receita eletrónica do SNS (Base64 + gzip), a ligação curta
 // cuidas://receita gerada pelo backoffice e o JSON. Só este ficheiro precisa de mudar se o formato mudar.
-// O que um código QR pode ser.
-enum class TipoQr { RECEITA, ARTIGO, ABRIR, DESCONHECIDO }
-
-// Resultado da leitura de um código QR ou de uma ligação cuidas://.
-// É uma data class com o tipo (enum) e os dados que só alguns tipos usam: medicamentos na receita, id no artigo.
-data class QrLido(
-    val tipo: TipoQr,
-    val medicamentos: List<Medicamento> = emptyList(),
-    val artigoId: Long = 0,
-)
-
 object LeituraQr {
+
+    // Que código foi lido.
+    enum class TipoQr { RECEITA, ARTIGO, ABRIR, DESCONHECIDO }
+
+    // Resultado da leitura de um código QR ou de uma ligação cuidas:// (data class + enum, sem sealed class).
+    // Na receita vêm os medicamentos; no artigo, o id do artigo.
+    data class QrLido(
+        val tipo: TipoQr,
+        val medicamentos: List<Medicamento> = emptyList(),
+        val artigoId: Long = 0,
+    )
 
     private val ABRIR = QrLido(TipoQr.ABRIR)
     private val DESCONHECIDO = QrLido(TipoQr.DESCONHECIDO)
-
-    // Funções puras que montam cada resultado.
     private fun receita(medicamentos: List<Medicamento>) = QrLido(TipoQr.RECEITA, medicamentos = medicamentos)
     private fun artigo(id: Long) = QrLido(TipoQr.ARTIGO, artigoId = id)
-
 
     // Identifica o tipo de QR (ligação cuidas://, JSON ou receita do SNS) e lê-o.
     fun ler(texto: String?): QrLido {
@@ -97,7 +94,7 @@ object LeituraQr {
     //   LRC|linha|...|validade|embalagens|^^código|posologia||         -> uma linha por medicamento
     //   DIP|
     // Os dados do utente e do médico nunca são lidos nem guardados.
-    // A receita não traz o nome do medicamento, só o código (CNPEM). Para já o nome fica
+    // A receita não traz o nome do medicamento, só o código (CNPEM). Aqui o nome fica
     // "Medicamento <código>" e o utilizador corrige-o no formulário.
     private fun receitaSns(texto: String): QrLido? {
         val bytes = runCatching { Base64.getMimeDecoder().decode(texto) }.getOrNull() ?: return null
@@ -120,6 +117,7 @@ object LeituraQr {
                 paraQueServe = ParaQueServe.de(null).chave,
                 horarios = horariosDaPosologia(posologia),
                 dataFim = fimDaPosologia(posologia, emissao ?: LocalDate.now()),
+                cnpem = codigo.ifEmpty { null },
             )
         }
         return if (lista.isEmpty()) null else receita(lista)

@@ -7,6 +7,9 @@ import android.content.Intent
 import java.time.LocalDate
 import pt.ipca.cuidas.di.objetosLembretes
 
+// Extra do Intent com o id do horário, usado pelos lembretes e pelo botão "Tomei".
+const val EXTRA_HORARIO = "horario_id"
+
 class LembreteReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -20,9 +23,5 @@ class LembreteReceiver : BroadcastReceiver() {
             // Depois da data de término o alarme não volta a ser agendado.
             if (medicamento.ativoEm(hoje.plusDays(1))) c.agendador().agendar(horario, aPartirDeAmanha = true)
         }
-    }
-
-    companion object {
-        const val EXTRA_HORARIO = "horario_id"
     }
 }

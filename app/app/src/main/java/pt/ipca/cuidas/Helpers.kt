@@ -27,7 +27,10 @@ fun LocalDate.toDateWithWeekday(): String {
     return "$semana, ${toShortDate()}"
 }
 
-// Milissegundos guardados no SQLite -> hora local
+// Milissegundos guardados no SQLite -> dia e hora locais
+fun Long.toLocalDate(): LocalDate = Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate()
+
+// Hora de um instante em milissegundos, no formato 08:30.
 fun Long.toShortTime(): String = Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).format(HORA)
 
 // Campos em falta não fazem falhar a aplicação.

@@ -12,6 +12,8 @@ data class Medicamento(
     val horarios: List<Horario> = emptyList(),
     val dataInicio: LocalDate = LocalDate.now(),
     val dataFim: LocalDate? = null,
+    // Só vem preenchido nos medicamentos lidos de uma receita do SNS (código CNPEM).
+    val cnpem: String? = null,
 ) {
     // Verdadeiro se o medicamento está em toma nesse dia.
     fun ativoEm(dia: LocalDate): Boolean = !dia.isBefore(dataInicio) && (dataFim == null || !dia.isAfter(dataFim))

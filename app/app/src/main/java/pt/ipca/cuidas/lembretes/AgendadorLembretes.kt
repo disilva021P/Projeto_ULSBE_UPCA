@@ -59,7 +59,7 @@ class AgendadorLembretes(
     private fun intentAlarme(horarioId: Long): PendingIntent = PendingIntent.getBroadcast(
         context,
         horarioId.toInt(),
-        Intent(context, LembreteReceiver::class.java).putExtra(LembreteReceiver.EXTRA_HORARIO, horarioId),
+        Intent(context, LembreteReceiver::class.java).putExtra(EXTRA_HORARIO, horarioId),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 

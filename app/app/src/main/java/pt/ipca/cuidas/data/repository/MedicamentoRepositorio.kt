@@ -27,9 +27,11 @@ class MedicamentoRepositorio(private val bd: CuidasBd) {
                 horarios = horarios[m.id].orEmpty(),
                 dataInicio = m.dataInicio.toLocalDateOrNull() ?: LocalDate.now(),
                 dataFim = m.dataFim.toLocalDateOrNull(),
+                cnpem = m.cnpem,
             )
         }
     }
+
 
     // Medicamentos em toma num dia.
     fun ativos(dia: LocalDate = LocalDate.now()): List<Medicamento> = listarTodos().filter { it.ativoEm(dia) }
@@ -61,6 +63,7 @@ class MedicamentoRepositorio(private val bd: CuidasBd) {
             criadoEm = existente?.criadoEm ?: System.currentTimeMillis(),
             dataInicio = m.dataInicio.toString(),
             dataFim = m.dataFim?.toString(),
+            cnpem = m.cnpem,
         )
         val id = if (existente == null) dao.inserir(entidade) else entidade.id.also { dao.atualizar(entidade) }
         atualizarHorarios(id, m.horarios)

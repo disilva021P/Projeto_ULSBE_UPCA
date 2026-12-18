@@ -5,6 +5,8 @@ import java.time.LocalDate
 import pt.ipca.cuidas.models.RegistoDia
 import pt.ipca.cuidas.models.ResumoRegisto
 
+private const val PERIODO = 30
+
 class RegistoDiasRepositorio(
     private val medicamentos: MedicamentoRepositorio,
     private val tomas: TomaRepositorio,
@@ -34,9 +36,5 @@ class RegistoDiasRepositorio(
                 RegistoDia(dia, previstos.size, confirmadas[dia].orEmpty().count { it in previstos })
             }
             .toList()
-    }
-
-    companion object {
-        const val PERIODO = 30
     }
 }

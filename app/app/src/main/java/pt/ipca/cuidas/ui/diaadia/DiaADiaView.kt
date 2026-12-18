@@ -34,10 +34,10 @@ fun DiaADiaView(
 
     Ecra(titulo = "Perguntas do dia a dia", textoParaOuvir = falar, modifier = modifier, navController = navController) {
         Text("O que se passa?", style = MaterialTheme.typography.headlineMedium)
-        if (uiState.percursos.isEmpty()) Aviso("Ainda não há perguntas. Ligue-se à internet para receber os conteúdos.")
+        if (uiState.percursos.isEmpty()) Aviso("Ainda não há perguntas. Os conteúdos vêm com a aplicação, aprovados pela ULSBE.")
         uiState.percursos.forEach { p ->
             BotaoSecundario(p.titulo, icone = Icones.Conversa) {
-                navController.navigate(Screen.PercursoDetalhe.criar(p.id))
+                navController.navigate(Screen.PercursoDetalhe.route.replace("{id}", p.id.toString()))
             }
         }
         AvisoNaoSubstitui()

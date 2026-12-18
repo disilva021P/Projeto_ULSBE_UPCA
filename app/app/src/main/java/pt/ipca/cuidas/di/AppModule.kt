@@ -1,5 +1,8 @@
-// Injeção de dependências com Hilt: aqui diz-se como criar cada objeto partilhado da app.
-// Cada objeto é @Singleton (criado uma só vez) e o Hilt entrega-o aos ViewModels pelo construtor (@Inject).
+// Injeção de dependências com Dagger Hilt (substitui o antigo object Contentor).
+// @Module: diz ao Hilt COMO criar os objetos da app (base de dados, preferências, repositórios, ...).
+// @InstallIn(SingletonComponent::class) + @Singleton: cada objeto é criado uma só vez e dura enquanto a app estiver aberta.
+// Os ViewModels recebem estes objetos no construtor (@HiltViewModel + @Inject), por isso nunca os criam nem
+// chamam o Room diretamente: falam só com os repositórios.
 package pt.ipca.cuidas.di
 
 import android.app.Application
@@ -10,10 +13,14 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import pt.ipca.cuidas.data.local.CuidasBd
 import pt.ipca.cuidas.data.local.Preferencias
+import pt.ipca.cuidas.data.remote.AutenticacaoRepositorio
+import pt.ipca.cuidas.data.remote.Rede
 import pt.ipca.cuidas.data.local.criarCuidasBd
+import pt.ipca.cuidas.data.repository.CompreensaoRepositorio
 import pt.ipca.cuidas.data.repository.ContactoRepositorio
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
 import pt.ipca.cuidas.data.repository.DadosUtilizadorRepositorio
+import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
 import pt.ipca.cuidas.data.repository.MedicamentoRepositorio
 import pt.ipca.cuidas.data.repository.RegistoDiasRepositorio
 import pt.ipca.cuidas.data.repository.TomaRepositorio
@@ -29,28 +36,34 @@ object AppModule {
     @Singleton
     fun providePreferencias(app: Application): Preferencias = Preferencias(app)
 
-    // Base de dados Room da app (medicamentos, tomas, contactos e conteúdos).
+    // Base de dados Room: uma só instância para a app inteira (padrão Singleton).
     @Provides
     @Singleton
     fun provideCuidasBd(app: Application): CuidasBd = criarCuidasBd(app)
 
-    // Conteúdos aprovados pela ULSBE (artigos, perguntas, dicionário, percursos e sinais).
+    // Conteúdos aprovados (artigos, perguntas, dicionário, percursos e sinais): guardados no telemóvel.
     @Provides
     @Singleton
-    fun provideConteudoRepositorio(app: Application, bd: CuidasBd): ConteudoRepositorio = ConteudoRepositorio(app, bd)
+    fun provideConteudoRepositorio(app: Application, bd: CuidasBd): ConteudoRepositorio =
+        ConteudoRepositorio(app, bd)
 
-    // Medicamentos e horários.
+    // Guarda os eventos anónimos (para os indicadores).
+    @Provides
+    @Singleton
+    fun provideIndicadoresRepositorio(bd: CuidasBd): IndicadoresRepositorio = IndicadoresRepositorio(bd)
+
+    // Medicamentos e os seus horários (listar, guardar, apagar).
     @Provides
     @Singleton
     fun provideMedicamentoRepositorio(bd: CuidasBd): MedicamentoRepositorio = MedicamentoRepositorio(bd)
 
-    // Tomas confirmadas; usa os medicamentos para saber o que estava previsto.
+    // Registo das tomas (tomada, falhada, ...); usa os medicamentos para saber o que estava previsto.
     @Provides
     @Singleton
     fun provideTomaRepositorio(bd: CuidasBd, medicamentos: MedicamentoRepositorio): TomaRepositorio =
         TomaRepositorio(bd, medicamentos)
 
-    // Resumo de cada dia para o histórico e o início.
+    // Resumo de cada dia (tomas feitas e previstas) para o histórico e o início.
     @Provides
     @Singleton
     fun provideRegistoDiasRepositorio(medicamentos: MedicamentoRepositorio, tomas: TomaRepositorio): RegistoDiasRepositorio =
@@ -61,18 +74,23 @@ object AppModule {
     @Singleton
     fun provideContactoRepositorio(bd: CuidasBd): ContactoRepositorio = ContactoRepositorio(bd)
 
-    // Apagar os dados pessoais (RF03).
+    // Respostas às perguntas de compreensão e temas "ainda não percebi".
+    @Provides
+    @Singleton
+    fun provideCompreensaoRepositorio(bd: CuidasBd): CompreensaoRepositorio = CompreensaoRepositorio(bd)
+
+    // Apagar todos os dados pessoais (Definições).
     @Provides
     @Singleton
     fun provideDadosUtilizadorRepositorio(app: Application, bd: CuidasBd): DadosUtilizadorRepositorio =
         DadosUtilizadorRepositorio(app, bd)
 
-    // Leitura em voz alta (botão "Ouvir").
+    // Leitura em voz alta dos textos dos ecrãs (botão "Ouvir").
     @Provides
     @Singleton
     fun provideVoz(app: Application): Voz = Voz(app)
 
-    // Alarmes dos lembretes de cada toma.
+    // Marca e desmarca os alarmes dos lembretes de cada toma.
     @Provides
     @Singleton
     fun provideAgendadorLembretes(
@@ -80,4 +98,14 @@ object AppModule {
         medicamentos: MedicamentoRepositorio,
         preferencias: Preferencias,
     ): AgendadorLembretes = AgendadorLembretes(app, medicamentos, preferencias)
+
+    // Login com a conta Google (Firebase Auth).
+    @Provides
+    @Singleton
+    fun provideAutenticacaoRepositorio(): AutenticacaoRepositorio = AutenticacaoRepositorio()
+
+    // Estado da internet, para o ecrã Entrar.
+    @Provides
+    @Singleton
+    fun provideRede(app: Application): Rede = Rede(app)
 }

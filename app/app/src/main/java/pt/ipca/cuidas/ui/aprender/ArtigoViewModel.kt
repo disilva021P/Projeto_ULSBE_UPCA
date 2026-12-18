@@ -11,16 +11,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
+import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
 import pt.ipca.cuidas.models.Artigo
+import pt.ipca.cuidas.models.Pergunta
+import pt.ipca.cuidas.models.TipoEvento
 
 data class ArtigoViewState(
     val artigo: Artigo? = null,
+    val perguntas: List<Pergunta> = emptyList(),
     val isLoading: Boolean = true,
 )
 
 @HiltViewModel
 class ArtigoViewModel @Inject constructor(
     private val conteudoRepositorio: ConteudoRepositorio,
+    private val indicadoresRepositorio: IndicadoresRepositorio,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ArtigoViewState())
@@ -28,13 +33,17 @@ class ArtigoViewModel @Inject constructor(
 
     private var carregado: Long? = null
 
-    // Carrega o artigo.
+    // Carrega o artigo e as suas perguntas.
     fun fetchArtigo(id: Long) {
         if (carregado == id) return
         carregado = id
         viewModelScope.launch {
             val artigo = withContext(Dispatchers.IO) { conteudoRepositorio.artigo(id) }
-            _uiState.value = ArtigoViewState(artigo = artigo, isLoading = false)
+            val perguntas = withContext(Dispatchers.IO) { conteudoRepositorio.perguntasDoArtigo(id) }
+            _uiState.value = ArtigoViewState(artigo = artigo, perguntas = perguntas, isLoading = false)
+            if (artigo != null) {
+                withContext(Dispatchers.IO) { indicadoresRepositorio.registar(TipoEvento.MODULO_VISTO, artigo.id, artigo.modulo) }
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
-// Atividade única: arranca o tema, o dicionário partilhado e a navegação entre ecrãs.
+// Atividade única: arranca o tema, o dicionário partilhado, a navegação entre ecrãs (NavHost + barra de baixo)
+// e a atualização dos conteúdos.
 package pt.ipca.cuidas
 
 import android.content.Intent
@@ -12,47 +13,52 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.lifecycleScope
-import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import dagger.hilt.android.AndroidEntryPoint
-import java.time.LocalDate
 import javax.inject.Inject
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.data.local.Preferencias
+import pt.ipca.cuidas.data.remote.AutenticacaoRepositorio
 import pt.ipca.cuidas.data.repository.ConteudoRepositorio
 import pt.ipca.cuidas.lembretes.AgendadorLembretes
-import pt.ipca.cuidas.models.Termo
-import pt.ipca.cuidas.ui.aprender.AprenderView
-import pt.ipca.cuidas.ui.aprender.ArtigoView
-import pt.ipca.cuidas.ui.boasvindas.BoasVindasView
 import pt.ipca.cuidas.ui.components.BarraNavegacao
 import pt.ipca.cuidas.ui.components.ITENS_BARRA
 import pt.ipca.cuidas.ui.components.LocalFalar
 import pt.ipca.cuidas.ui.components.LocalLeituraAutomatica
-import pt.ipca.cuidas.ui.components.LocalTermos
 import pt.ipca.cuidas.ui.components.isBaseScreen
+import pt.ipca.cuidas.utils.Voz
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import pt.ipca.cuidas.models.Termo
+import pt.ipca.cuidas.ui.aprender.AprenderView
+import pt.ipca.cuidas.ui.aprender.ArtigoView
+import pt.ipca.cuidas.ui.boasvindas.BoasVindasView
+import pt.ipca.cuidas.ui.components.LocalTermos
+import pt.ipca.cuidas.ui.compreensao.DuvidasView
+import pt.ipca.cuidas.ui.compreensao.PerguntasView
 import pt.ipca.cuidas.ui.contactos.ContactoFormView
 import pt.ipca.cuidas.ui.contactos.ContactosView
 import pt.ipca.cuidas.ui.definicoes.DefinicoesView
 import pt.ipca.cuidas.ui.diaadia.DiaADiaView
 import pt.ipca.cuidas.ui.diaadia.PercursoView
 import pt.ipca.cuidas.ui.dicionario.DicionarioView
+import pt.ipca.cuidas.ui.entrar.EntrarView
 import pt.ipca.cuidas.ui.historico.DiaHistoricoView
 import pt.ipca.cuidas.ui.historico.HistoricoView
 import pt.ipca.cuidas.ui.home.HomeView
@@ -61,9 +67,10 @@ import pt.ipca.cuidas.ui.medicamentos.TodosMedicamentosView
 import pt.ipca.cuidas.ui.medicamentos.form.MedicamentoFormView
 import pt.ipca.cuidas.ui.sinaisalerta.SinaisAlertaView
 import pt.ipca.cuidas.ui.theme.CuidasTheme
-import pt.ipca.cuidas.utils.Voz
 
-const val TAG = "CUIDAS"
+// Pedido vindo de fora (notificação) para abrir um ecrã da app.
+const val EXTRA_ABRIR = "abrir"
+const val ABRIR_MEDICAMENTOS = "medicamentos"
 
 // @AndroidEntryPoint: o Hilt preenche os campos @Inject desta atividade e permite usar hiltViewModel() nos ecrãs.
 @AndroidEntryPoint
@@ -73,6 +80,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var conteudos: ConteudoRepositorio
     @Inject lateinit var agendador: AgendadorLembretes
     @Inject lateinit var voz: Voz
+    @Inject lateinit var autenticacao: AutenticacaoRepositorio
 
     private var destinoExterno by mutableStateOf<String?>(null)
 
@@ -88,11 +96,19 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             val escala by preferencias.escala.collectAsState()
             val leituraAutomatica by preferencias.leituraAutomatica.collectAsState()
-            // Termos do dicionário, lidos do SQLite ao abrir a aplicação.
-            val termos by produceState(emptyList<Termo>()) {
+            val revisao by conteudos.revisao.collectAsState()
+            // Termos do dicionário, lidos outra vez sempre que os conteúdos mudam.
+            val termos by produceState(emptyList<Termo>(), revisao) {
                 value = withContext(Dispatchers.IO) { conteudos.termos() }
             }
-            val inicial = if (preferencias.boasVindasConcluidas) Screen.Home.route else Screen.BoasVindas.route
+            // Na primeira vez abre as boas vindas; depois começa no Início.
+            // Sem sessão começa no ecrã Entrar (conta Google, precisa de internet na primeira vez).
+            // Depois a sessão do Firebase fica guardada e a app abre sem internet.
+            val inicial = when {
+                autenticacao.utilizador() == null -> Screen.Entrar.route
+                preferencias.boasVindasConcluidas -> Screen.Home.route
+                else -> Screen.BoasVindas.route
+            }
 
             // Rota do ecrã que está aberto, para saber se é um ecrã base (mostra a barra de baixo).
             val backStackEntry by navController.currentBackStackEntryAsState()
@@ -132,6 +148,9 @@ class MainActivity : ComponentActivity() {
                     ) { innerPadding ->
                         Box(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                             NavHost(navController = navController, startDestination = inicial) {
+                                composable(Screen.Entrar.route) {
+                                    EntrarView(navController = navController)
+                                }
                                 composable(Screen.BoasVindas.route) {
                                     BoasVindasView(navController = navController)
                                 }
@@ -188,6 +207,15 @@ class MainActivity : ComponentActivity() {
                                         id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
                                     )
                                 }
+                                composable(Screen.Perguntas.route) { backStackEntry ->
+                                    PerguntasView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                    )
+                                }
+                                composable(Screen.Duvidas.route) {
+                                    DuvidasView(navController = navController)
+                                }
                                 composable(Screen.Aprender.route) {
                                     AprenderView(navController = navController)
                                 }
@@ -203,15 +231,16 @@ class MainActivity : ComponentActivity() {
                                 composable(Screen.Definicoes.route) {
                                     DefinicoesView(navController = navController)
                                 }
+
                             }
                         }
                     }
                 }
 
-                // Só depois das boas vindas: sem a escolha da leitura e da letra não se salta para outro ecrã.
+                // Só depois de entrar e das boas vindas: sem conta e sem a escolha da leitura e da letra não se salta para outro ecrã.
                 LaunchedEffect(destinoExterno) {
                     val destino = destinoExterno
-                    if (destino != null && preferencias.boasVindasConcluidas) {
+                    if (destino != null && autenticacao.utilizador() != null && preferencias.boasVindasConcluidas) {
                         navController.navigate(destino) { launchSingleTop = true }
                         destinoExterno = null
                     }
@@ -228,10 +257,5 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         destinoExterno = DestinoExterno.de(intent)
-    }
-
-    companion object {
-        const val EXTRA_ABRIR = "abrir"
-        const val ABRIR_MEDICAMENTOS = "medicamentos"
     }
 }

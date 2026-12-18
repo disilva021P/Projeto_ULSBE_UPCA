@@ -1,23 +1,27 @@
-// Base de dados SQLite da aplicação, feita com o Room. Todos os dados do utilizador ficam só no telemóvel:
-// medicamentos, horários, tomas, contactos e os conteúdos aprovados.
+// Base de dados SQLite da aplicação, feita com o Room. Todos os dados ficam só no telemóvel:
+// medicação, tomas, contactos, respostas, eventos anónimos e os conteúdos aprovados (com as versões).
 package pt.ipca.cuidas.data.local
 
-import android.content.ContentValues
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
+import pt.ipca.cuidas.data.local.dao.BackofficeDao
+import pt.ipca.cuidas.data.local.dao.CompreensaoDao
 import pt.ipca.cuidas.data.local.dao.ContactoDao
-import pt.ipca.cuidas.data.local.dao.ConteudoDao
+import pt.ipca.cuidas.data.local.dao.EventoDao
 import pt.ipca.cuidas.data.local.dao.MedicamentoDao
 import pt.ipca.cuidas.data.local.dao.TomaDao
 import pt.ipca.cuidas.data.local.entidades.ContactoEntidade
 import pt.ipca.cuidas.data.local.entidades.ConteudoEntidade
+import pt.ipca.cuidas.data.local.entidades.DuvidaEntidade
+import pt.ipca.cuidas.data.local.entidades.EventoEntidade
 import pt.ipca.cuidas.data.local.entidades.HorarioEntidade
 import pt.ipca.cuidas.data.local.entidades.MedicamentoEntidade
+import pt.ipca.cuidas.data.local.entidades.RespostaEntidade
 import pt.ipca.cuidas.data.local.entidades.TomaEntidade
+import pt.ipca.cuidas.data.local.entidades.VersaoEntidade
 
 private const val NOME = "cuidas.db"
 
@@ -28,7 +32,11 @@ private const val NOME = "cuidas.db"
         HorarioEntidade::class,
         TomaEntidade::class,
         ContactoEntidade::class,
+        RespostaEntidade::class,
+        DuvidaEntidade::class,
+        EventoEntidade::class,
         ConteudoEntidade::class,
+        VersaoEntidade::class,
     ],
     version = 1,
     exportSchema = false,
@@ -38,43 +46,32 @@ abstract class CuidasBd : RoomDatabase() {
     abstract fun medicamentoDao(): MedicamentoDao
     abstract fun tomaDao(): TomaDao
     abstract fun contactoDao(): ContactoDao
-    abstract fun conteudoDao(): ConteudoDao
+    abstract fun compreensaoDao(): CompreensaoDao
+    abstract fun eventoDao(): EventoDao
+    abstract fun backofficeDao(): BackofficeDao
 
-    // RF03. Os conteúdos aprovados e os números oficiais ficam, porque não são pessoais.
+    // RF03. Os conteúdos aprovados, e os números oficiais ficam, porque não são pessoais.
     fun apagarDadosDoUtilizador() {
         runInTransaction(Runnable {
             tomaDao().apagarTodas()
             medicamentoDao().apagarTodos()
+            compreensaoDao().apagarRespostas()
+            compreensaoDao().apagarDuvidas()
+            eventoDao().apagarTodos()
             contactoDao().apagarPessoais()
         })
     }
 }
 
-// Cria a base de dados; na primeira vez grava os números oficiais (SNS 24 e 112).
-// Só é chamada uma vez, pelo AppModule (@Singleton): a app inteira usa a mesma instância (padrão Singleton).
-// As consultas são feitas fora da thread principal (Dispatchers.IO), nos ViewModels.
+// Cria a base de dados; na primeira vez grava os números oficiais.
+// Só é chamada uma vez, pelo AppModule (@Singleton): a app inteira usa a mesma instância (padrão Singleton),
+// porque abrir várias ligações à mesma base de dados gasta memória e pode dar conflitos.
+// As consultas são feitas fora da thread principal (Dispatchers.IO).
 fun criarCuidasBd(context: Context): CuidasBd =
     Room.databaseBuilder(context, CuidasBd::class.java, NOME)
         .addCallback(object : RoomDatabase.Callback() {
             override fun onCreate(db: SupportSQLiteDatabase) {
-                gravarContactosDeServico(db)
+                DadosIniciais.gravar(db)
             }
         })
         .build()
-
-// Números oficiais usados pelos sinais de alerta e pelas perguntas do dia a dia.
-// Têm chave para serem encontrados sem depender do nome escrito.
-private fun gravarContactosDeServico(db: SupportSQLiteDatabase) {
-    listOf(
-        Triple("sns24", "SNS 24", "808242424"),
-        Triple("112", "Emergência médica", "112"),
-    ).forEachIndexed { i, (chave, nome, numero) ->
-        db.insert("contacto", SQLiteDatabase.CONFLICT_IGNORE, ContentValues().apply {
-            put("nome", nome)
-            put("numero", numero)
-            put("tipo", "SERVICO_SAUDE")
-            put("chave", chave)
-            put("ordem", i)
-        })
-    }
-}

@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 
 // Quantas colunas cabem: a largura mínima de cada uma cresce com a letra escolhida.
 @Composable
-fun colunasPara(larguraDisponivel: Dp, larguraMinima: Dp, maximo: Int, espaco: Dp = 10.dp): Int {
+fun colunasPara(larguraDisponivel: Dp, larguraMinima: Dp, maximo: Int, espaco: Dp = 12.dp): Int {
     val escala = LocalDensity.current.fontScale
     val minima = larguraMinima * escala
     return ((larguraDisponivel + espaco) / (minima + espaco)).toInt().coerceIn(1, maximo)
@@ -29,7 +29,7 @@ fun GrelhaResponsiva(
     quantidade: Int,
     larguraMinima: Dp,
     maximoColunas: Int = 2,
-    espaco: Dp = 10.dp,
+    espaco: Dp = 12.dp,
     item: @Composable (indice: Int, modifier: Modifier) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {

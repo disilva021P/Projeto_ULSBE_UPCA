@@ -32,8 +32,8 @@ fun LinhaRegistoDia(registo: RegistoDia, hoje: LocalDate, aoAbrir: (() -> Unit)?
     val modificador = if (aoAbrir != null) Modifier.clickable(role = Role.Button, onClick = aoAbrir) else Modifier
     Cartao(
         modifier = modificador,
-        contorno = if (registo.completo) Cores.Sucesso else Cores.Linha,
-        fundo = if (registo.completo) Cores.SucessoClaro else Cores.Campo,
+        contorno = if (registo.completo) Cores.Destaque else Cores.Linha,
+        fundo = if (registo.completo) Cores.DestaqueClaro else Cores.Campo,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             CirculoDia(registo.estado, registo.fracao, tamanho = 32.dp)

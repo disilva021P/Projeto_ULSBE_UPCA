@@ -23,53 +23,66 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 ### Princípios
 
 1. **Conteúdo clínico fechado e pré-aprovado.** Só mostra informação de fontes oficiais (DGS, SNS 24, INFARMED, Ordem dos Farmacêuticos), revista por profissionais de saúde. Não gera respostas livres nem diagnósticos.
-2. **Privacidade por desenho.** Sem conta e sem recolha de dados pessoais ou de saúde. Os dados do utilizador ficam só no telemóvel. Os indicadores são sempre anónimos e agregados.
+2. **Privacidade por desenho.** O utilizador entra com a conta Google, mas os seus dados ficam só no telemóvel. Os indicadores são sempre anónimos e agregados.
 
 ### Funcionalidades
 
 * **App do utilizador:** a minha medicação (dose, horário e para que serve, com texto simples, pictogramas e áudio), inserção por QR da receita ou à mão, lembretes e registo de tomas, perguntas de confirmação, perguntas do dia a dia (terminam sempre em ficar em casa, ligar SNS 24 ou ligar 112), dicionário, sinais de alerta, modo acessível e cuidador, e apagar todos os dados numa só ação.
-* **Área web e backoffice na app (profissionais da ULSBE):** edição de conteúdos sem programação, perfis de editor e aprovador, histórico de versões e painel de indicadores exportável para Excel.
+* **Área profissional (próximo passo):** edição e aprovação de conteúdos e painel de indicadores. Nesta versão os conteúdos vêm só no pacote inicial.
 * **Integrações:** a MyULSBE abre a CUIDAS por ligação direta, sem partilha de dados pessoais (a confirmar com a Informática da ULSBE). O SNS 24 e o 112 são só destinos de encaminhamento; a app não comunica com eles.
 
 ## Stack e estrutura do repositório
 
 | Pasta | O que é | Tecnologia |
 |---|---|---|
-| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, Room, Hilt |
+| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, Room, Hilt, Firebase Auth (login com Google) |
 
-* O utente não tem conta. Medicação, fotografias, tomas e contactos ficam só na base de dados Room do telemóvel.
-* A app traz um pacote inicial de conteúdos (`app/app/src/main/assets/conteudo_inicial.json`). Na primeira utilização copia esse pacote para a base de dados Room e funciona sem internet.
+Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app funciona sem internet.
+
+## Como o sistema funciona
+
+* O utente entra com a conta Google (Firebase Auth). Na primeira vez é precisa internet; depois a sessão fica guardada e a app abre sem internet. A conta serve só para entrar: medicação, tomas, respostas, dúvidas e contactos ficam só no Room do telemóvel. As fotografias também.
+* Na primeira utilização a app copia o pacote inicial `app/app/src/main/assets/conteudo_inicial.json` para o Room.
+* Os eventos anónimos (tipo, conteúdo e dia) ficam na tabela `evento` e vão servir para os indicadores da área profissional.
 
 ## Identidade visual
 
 * Fundo e superfícies `#EDEDED`, destaque e ações `#00A0EA`.
-* Texto escuro sobre o azul.
+* Texto escuro sobre o azul (o branco não chega ao contraste mínimo de 4,5:1).
+* Sem gradientes e sem emojis. Ícones simples do Material, todos do mesmo estilo.
 * O vermelho só aparece no 112 e nos botões de apagar.
+
+## Firebase (login com Google, configurar uma vez)
+
+1. Em [console.firebase.google.com](https://console.firebase.google.com) criar um projeto e adicionar uma app Android com o pacote `pt.ipca.cuidas`.
+2. Juntar a impressão digital SHA-1 da chave de debug (no Android Studio: Gradle > app > Tasks > android > signingReport).
+3. Authentication > Sign-in method: ativar **Google**.
+4. Descarregar o `google-services.json` (depois de ativar o Google) e pô-lo em `app/app/google-services.json` (não o pôr num repositório público).
 
 ## Arrancar a app Android
 
 1. Abrir a pasta `app/` no Android Studio e esperar pela sincronização do Gradle.
-2. Correr num emulador (Android 8.0 ou superior).
+2. Correr num emulador ou telemóvel com Google Play (Android 8.0 ou superior).
 
 ### Ecrãs da app
 
 | Ecrã | Requisitos |
 |---|---|
+| Entrar: entrar ou registar com a conta Google (só na primeira vez, com internet) | RF02, RF28 |
 | Boas vindas: privacidade, pergunta se quer leitura em voz alta, tamanho da letra | RF02, RF18 |
-| Início: as secções em blocos quadrados iguais | RNF02 |
-| Início: próxima toma com "Já tomei" e botão "Mostrar todos os medicamentos" | RF11 |
+| Início: registo dos últimos 7 dias (completo, incompleto ou sem tomas), próxima toma com "Já tomei", botão "Mostrar todos os medicamentos" e as secções em blocos quadrados iguais | RNF02, RF11 |
 | A minha medicação: só as tomas de hoje ("Por tomar" e "Já tomei") e os medicamentos sem horário fixo | RF05, RF11 |
-| Todos os medicamentos: em curso e terminados, com o botão "Adicionar medicamento" | RF05 |
+| Todos os medicamentos: em curso e terminados, com o botão "Adicionar medicamento" e a quantidade à direita de cada um | RF05 |
 | Adicionar medicamento: leitura do QR da receita ou escrita à mão, para que serve, horas, data de término, fotografia | RF06, RF19 |
-| Lembretes: notificação com som, vibração e luz, botão "Já tomei", param depois da data de término | RF10, RF11 |
-| Início: registo dos últimos 7 dias (completo, incompleto ou sem tomas) | RF11 |
 | Histórico: "X de Y dias completos" nos últimos 30 dias; cada dia abre a lista dos medicamentos tomados e a hora | RF11 |
-| Contactos importantes: médico, farmácia, familiares e serviços de saúde, com chamada direta; o número leva a bandeira e o indicativo do país (🇵🇹 +351 por omissão) | RF15 |
-| Aprender: os temas uns por baixo dos outros (escolhe-se um) e artigos com ligações para sites oficiais | RF20 |
+| Lembretes: notificação com som, vibração e luz, botão "Já tomei", param depois da data de término | RF10, RF11 |
+| Ver se percebi (dentro de cada artigo, só com as perguntas desse artigo) e Ainda não percebi | RF07, RF08, RF09 |
 | Perguntas do dia a dia: percursos de sim ou não que acabam em casa, SNS 24 ou 112 | RF12 a RF15 |
 | Sinais de alerta: cada cartão tem o seu botão de chamada, com o número lido do SQLite | RF17 |
+| Contactos importantes: médico, farmácia, familiares e serviços de saúde, com chamada direta; o número leva a bandeira e o indicativo do país (🇵🇹 +351 por omissão) | RF15 |
+| Aprender: os temas uns por baixo dos outros (escolhe-se um), artigos com ligações para sites oficiais e o botão "Ver se percebi" | RF20 |
 | Dicionário em toda a app: qualquer palavra do dicionário aparece sublinhada e, ao tocar, abre o significado | RF16 |
-| Definições: letra, leitura automática, notificações dos lembretes e apagar todos os dados | RF03, RF18 |
+| Definições: letra, leitura automática, satisfação, notificações dos lembretes, apagar todos os dados | RF03, RF18 |
 
 A leitura automática vem desligada. A app pergunta na primeira utilização e a escolha pode ser mudada nas Definições. O botão "Ouvir" está sempre no topo de cada ecrã.
 
@@ -80,54 +93,56 @@ A leitura automática vem desligada. A app pergunta na primeira utilização e a
 | `cuidas://artigo/7` | Abre o artigo 7 |
 | `cuidas://receita?n=Ramipril&d=1%20comprimido&h=08:00,20:00&p=tensao&f=2026-12-31` | Abre "Adicionar medicamento" já preenchido (`f` é a data de término, opcional) |
 | Receita eletrónica do SNS (Base64 + gzip) | Lê cada linha `LRC`: código CNPEM, quantidade, horas e duração a partir da posologia |
-| `{"tipo":"receita","medicamentos":[...]}` | Formato JSON, vários medicamentos no mesmo código |
+| `{"tipo":"receita","medicamentos":[...]}` | Vários medicamentos no mesmo código |
 | `cuidas://abrir` | Abre a app (botão na MyULSBE) |
 
-`p` aceita `tensao`, `diabetes`, `coracao`, `colesterol`, `dor`, `estomago`, `sono` e `outro`. Se o formato das receitas mudar, só `utils/LeituraQr.kt` precisa de mudar.
+O QR pode ser lido no ecrã "Adicionar medicamento" ou com a câmara do telemóvel. `p` aceita `tensao`, `diabetes`, `coracao`, `colesterol`, `dor`, `estomago`, `sono` e `outro`. Se o formato das receitas mudar, só `utils/LeituraQr.kt` precisa de mudar.
 
 ## Organização do código
 
-Arquitetura MVVM em camadas (como nas aulas): **View → ViewModel → Repositório → Room**.
-
 ```
 app/app/src/main/java/pt/ipca/cuidas/
-  MainActivity.kt   @AndroidEntryPoint: Scaffold com a barra de baixo, NavHost e a sealed class Screen (rotas)
-  CuidasApp.kt      @HiltAndroidApp
+  MainActivity.kt   atividade única (@AndroidEntryPoint): Scaffold com a barra de baixo, NavHost com todos os ecrãs
+                    e a sealed class Screen (rotas)
+  CuidasApp.kt      Application com @HiltAndroidApp (arranca o Hilt)
+  di/               AppModule (@Module/@Provides: base de dados, preferências, repositórios) e
+                    LembretesEntryPoint (para os BroadcastReceivers irem buscar os mesmos objetos)
   Helpers.kt        funções de extensão (datas em pt-PT, leitura de JSON)
-  di/               AppModule (@Module/@Provides/@Singleton) e o EntryPoint dos lembretes
-  models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...)
-  data/             ResultWrapper (Loading, Success, Error)
-  data/local/       Room: entidades (@Entity), DAOs (@Dao), CuidasBd (@Database), preferências e pacote inicial
-  data/repository/  repositórios injetados nos ViewModels (medicamentos, tomas, contactos, conteúdos, ...)
+  models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...; backoffice/ com os nomes dos tipos e módulos)
+  data/ResultWrapper.kt  Loading / Success / Error, usado na lista de contactos (LazyColumn)
+  data/local/       base de dados Room (CuidasBd), entidades/ (tabelas), dao/ (consultas), dados iniciais,
+                    preferências e pacote inicial de conteúdos
+  data/remote/      login com a conta Google (AutenticacaoRepositorio) e estado da internet (Rede)
+  data/repository/  repositórios usados pelos ViewModels (medicamentos, tomas, conteúdos, indicadores,
+                    eventos para os indicadores, ...)
   lembretes/        alarmes e notificações das tomas
   utils/            fotos, chamadas, sites oficiais, voz e leitura de QR
   ui/theme/         Color.kt, Type.kt, Theme.kt (CuidasTheme)
-  ui/components/    componentes reutilizáveis (MyTopBar, BarraNavegacao, Ecra, Botoes, Cartao, Aviso, Texto, Locais, ...)
-  ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (@HiltViewModel, XxxViewState + StateFlow):
+  ui/components/    componentes reutilizáveis (MyTopBar, Ecra, Botoes, Cartao, Aviso, Texto, ...)
+  ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (XxxViewState + StateFlow):
                     home, medicamentos (+ form), historico, contactos, sinaisalerta, diaadia, aprender,
-                    dicionario, definicoes, boasvindas
+                    compreensao, dicionario, definicoes, boasvindas, entrar
 ```
 
-* **Injeção de dependências (Hilt):** os objetos partilhados são criados no `di/AppModule.kt`. Os ViewModels recebem-nos pelo construtor (`@Inject constructor`) e os ecrãs obtêm-nos com `hiltViewModel()`.
-* **Navegação:** barra de baixo com Início, Medicação e Aprender (ecrãs base, sem seta de voltar). Nos outros ecrãs a barra esconde-se e aparece o voltar na barra de topo.
-* **Estado:** cada ViewModel expõe um `StateFlow<XxxViewState>` (data class). A lista de contactos usa o `ResultWrapper` (a carregar, com dados ou com erro) e uma `LazyColumn`.
-* **Sealed classes:** só a `Screen` e o `ResultWrapper`. O resultado da leitura de um QR é uma data class (`QrLido`) com um enum (`TipoQr`).
+## Base de dados (SQLite com Room, versão 1)
 
-## Base de dados local (Room, versão 1)
-
-| Tabela (entidade) | Conteúdo |
+| Tabela | Conteúdo |
 |---|---|
-| `medicamento` (`MedicamentoEntidade`) | nome, quantidade por toma, para que serve, fotografia, data de início, data de término |
-| `horario` (`HorarioEntidade`) | horas de cada medicamento |
-| `toma` (`TomaEntidade`) | tomas confirmadas (uma por horário e por dia) |
-| `contacto` (`ContactoEntidade`) | contactos importantes; o SNS 24 e o 112 têm chave fixa e não se podem apagar |
-| `conteudo` (`ConteudoEntidade`) | cada conteúdo aprovado com a sua versão |
+| `medicamento` | nome, quantidade por toma, para que serve, fotografia, data de início, data de término, código CNPEM (quando vem de uma receita) |
+| `horario` | horas de cada medicamento |
+| `toma` | tomas confirmadas (uma por horário e por dia) |
+| `contacto` | contactos importantes; o SNS 24 e o 112 têm chave fixa e não se podem apagar |
+| `resposta`, `duvida` | resultados das perguntas e temas "ainda não percebi" |
+| `evento` | eventos anónimos, só com o dia, para os indicadores |
+| `conteudo` | cada conteúdo, o módulo, a versão publicada e se está ativo |
+| `versao_conteudo` | versões de cada conteúdo, com as respostas, os passos e as ligações em JSON |
 
-Os DAOs fazem as consultas e os repositórios transformam as entidades nos modelos da app. Ao mudar de SQLite manual para Room, a app deve ser desinstalada antes de a instalar de novo.
+"Apagar todos os dados" apaga medicamentos, horários, tomas, respostas, dúvidas, eventos e contactos pessoais. Os conteúdos e os números oficiais ficam, porque não são pessoais.
 
 ## Pontos a confirmar com a ULSBE
 
-* Os conteúdos e os percursos de exemplo.
+* Os conteúdos, as perguntas e os percursos de exemplo.
+* O número de tentativas antes de "ainda não percebi" (agora 2, em `ui/compreensao/PerguntasViewModel.kt`).
 * O formato do QR das receitas (SPMS).
 * A ligação a partir da MyULSBE.
 
