@@ -37,6 +37,7 @@ sealed class Screen(val route: String) {
         fun criar(id: Long) = "artigo/$id"
     }
     object Dicionario : Screen("dicionario")
+    object Acompanhar : Screen("acompanhar")
     object Definicoes : Screen("definicoes")
 
 }

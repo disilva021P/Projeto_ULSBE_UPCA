@@ -82,7 +82,8 @@ Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app fu
 | Contactos importantes: médico, farmácia, familiares e serviços de saúde, com chamada direta; o número leva a bandeira e o indicativo do país (🇵🇹 +351 por omissão) | RF15 |
 | Aprender: os temas uns por baixo dos outros (escolhe-se um), artigos com ligações para sites oficiais e o botão "Ver se percebi" | RF20 |
 | Dicionário em toda a app: qualquer palavra do dicionário aparece sublinhada e, ao tocar, abre o significado | RF16 |
-| Definições: letra, leitura automática, satisfação, notificações dos lembretes, apagar todos os dados | RF03, RF18 |
+| Acompanhar (cuidador), só se o utente autorizar | RF19 |
+| Definições: letra, leitura automática, cuidador, satisfação, notificações dos lembretes, apagar todos os dados | RF03, RF18 |
 
 A leitura automática vem desligada. A app pergunta na primeira utilização e a escolha pode ser mudada nas Definições. O botão "Ouvir" está sempre no topo de cada ecrã.
 
@@ -121,7 +122,7 @@ app/app/src/main/java/pt/ipca/cuidas/
   ui/components/    componentes reutilizáveis (MyTopBar, Ecra, Botoes, Cartao, Aviso, Texto, ...)
   ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (XxxViewState + StateFlow):
                     home, medicamentos (+ form), historico, contactos, sinaisalerta, diaadia, aprender,
-                    compreensao, dicionario, definicoes, boasvindas, entrar
+                    compreensao, dicionario, cuidador, definicoes, boasvindas, entrar
 ```
 
 ## Base de dados (SQLite com Room, versão 1)

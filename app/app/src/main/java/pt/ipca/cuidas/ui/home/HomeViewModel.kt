@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import pt.ipca.cuidas.data.local.Preferencias
 import pt.ipca.cuidas.data.repository.CompreensaoRepositorio
 import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
 import pt.ipca.cuidas.data.repository.RegistoDiasRepositorio
@@ -22,10 +23,12 @@ data class HomeViewState(
     val proximaToma: TomaDoDia? = null,
     val semana: List<RegistoDia> = emptyList(),
     val duvidasAbertas: Int = 0,
+    val cuidadorAutorizado: Boolean = false,
 )
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
+    private val preferencias: Preferencias,
     private val tomaRepositorio: TomaRepositorio,
     private val registoDiasRepositorio: RegistoDiasRepositorio,
     private val compreensaoRepositorio: CompreensaoRepositorio,
@@ -37,6 +40,7 @@ class HomeViewModel @Inject constructor(
 
     // Carrega a próxima toma, a última semana e as dúvidas por resolver.
     fun fetchResumo() {
+        _uiState.value = _uiState.value.copy(cuidadorAutorizado = preferencias.cuidadorAutorizado.value)
         viewModelScope.launch {
             val proxima = withContext(Dispatchers.IO) { tomaRepositorio.tomasDoDia().firstOrNull { !it.confirmada } }
             val semana = withContext(Dispatchers.IO) { registoDiasRepositorio.ultimosDias(7) }

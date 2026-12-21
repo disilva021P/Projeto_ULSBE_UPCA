@@ -21,7 +21,7 @@ import pt.ipca.cuidas.ui.components.EscolhaEscala
 import pt.ipca.cuidas.ui.components.LinhaInterruptor
 import pt.ipca.cuidas.ui.theme.Cores
 
-// Definições: letra, leitura automática, conteúdos, satisfação e privacidade.
+// Definições: letra, leitura automática, cuidador, conteúdos, satisfação e privacidade.
 @Composable
 fun DefinicoesView(
     modifier: Modifier = Modifier,
@@ -37,7 +37,7 @@ fun DefinicoesView(
 
     Ecra(
         titulo = "Definições",
-        textoParaOuvir = "Definições. Pode mudar o tamanho da letra e a leitura em voz alta.",
+        textoParaOuvir = "Definições. Pode mudar o tamanho da letra, a leitura em voz alta e a ajuda do cuidador.",
         modifier = modifier,
         navController = navController,
     ) {
@@ -47,6 +47,12 @@ fun DefinicoesView(
             HorizontalDivider(thickness = 1.dp, color = Cores.Linha)
             LinhaInterruptor("Ler cada ecrã em voz alta ao abrir", uiState.leituraAutomatica) {
                 viewModel.definirLeituraAutomatica(it)
+            }
+        }
+
+        CartaoSecao("Ajuda do cuidador") {
+            LinhaInterruptor("Autorizo o meu cuidador a ver as minhas tomas e respostas neste telemóvel", uiState.cuidadorAutorizado) {
+                viewModel.definirCuidadorAutorizado(it)
             }
         }
 

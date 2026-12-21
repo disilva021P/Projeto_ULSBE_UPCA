@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 private const val ESCALA_PADRAO = 1.15f
 private const val ESCALA = "escala"
 private const val LEITURA = "leitura_automatica"
+private const val CUIDADOR = "cuidador_autorizado"
 private const val BOAS_VINDAS = "boas_vindas"
 private const val SATISFACAO = "satisfacao_enviada"
 private const val LEMBRETES = "lembretes_agendados"
@@ -24,6 +25,9 @@ class Preferencias(context: Context) {
     private val _leituraAutomatica = MutableStateFlow(prefs.getBoolean(LEITURA, false))
     val leituraAutomatica: StateFlow<Boolean> = _leituraAutomatica.asStateFlow()
 
+    private val _cuidadorAutorizado = MutableStateFlow(prefs.getBoolean(CUIDADOR, false))
+    val cuidadorAutorizado: StateFlow<Boolean> = _cuidadorAutorizado.asStateFlow()
+
     // Guardam a escolha e atualizam o StateFlow, para os ecrãs mudarem logo.
     fun definirEscala(escala: Float) {
         prefs.edit().putFloat(ESCALA, escala).apply()
@@ -33,6 +37,11 @@ class Preferencias(context: Context) {
     fun definirLeituraAutomatica(ligada: Boolean) {
         prefs.edit().putBoolean(LEITURA, ligada).apply()
         _leituraAutomatica.value = ligada
+    }
+
+    fun definirCuidadorAutorizado(autorizado: Boolean) {
+        prefs.edit().putBoolean(CUIDADOR, autorizado).apply()
+        _cuidadorAutorizado.value = autorizado
     }
 
     var boasVindasConcluidas: Boolean
@@ -52,5 +61,6 @@ class Preferencias(context: Context) {
         prefs.edit().clear().apply()
         _escala.value = ESCALA_PADRAO
         _leituraAutomatica.value = false
+        _cuidadorAutorizado.value = false
     }
 }

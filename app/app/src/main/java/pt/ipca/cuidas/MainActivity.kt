@@ -54,6 +54,7 @@ import pt.ipca.cuidas.ui.compreensao.DuvidasView
 import pt.ipca.cuidas.ui.compreensao.PerguntasView
 import pt.ipca.cuidas.ui.contactos.ContactoFormView
 import pt.ipca.cuidas.ui.contactos.ContactosView
+import pt.ipca.cuidas.ui.cuidador.AcompanharView
 import pt.ipca.cuidas.ui.definicoes.DefinicoesView
 import pt.ipca.cuidas.ui.diaadia.DiaADiaView
 import pt.ipca.cuidas.ui.diaadia.PercursoView
@@ -227,6 +228,9 @@ class MainActivity : ComponentActivity() {
                                 }
                                 composable(Screen.Dicionario.route) {
                                     DicionarioView(navController = navController)
+                                }
+                                composable(Screen.Acompanhar.route) {
+                                    AcompanharView(navController = navController)
                                 }
                                 composable(Screen.Definicoes.route) {
                                     DefinicoesView(navController = navController)

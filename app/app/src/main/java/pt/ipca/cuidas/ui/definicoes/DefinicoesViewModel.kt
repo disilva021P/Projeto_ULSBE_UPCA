@@ -22,6 +22,7 @@ data class DefinicoesViewState(
     val escala: Float = 1f,
     val leituraAutomatica: Boolean = false,
     val notificacoesPermitidas: Boolean = true,
+    val cuidadorAutorizado: Boolean = false,
     val satisfacaoEnviada: Boolean = false,
 )
 
@@ -45,6 +46,7 @@ class DefinicoesViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             escala = preferencias.escala.value,
             leituraAutomatica = preferencias.leituraAutomatica.value,
+            cuidadorAutorizado = preferencias.cuidadorAutorizado.value,
         )
     }
 
@@ -64,6 +66,11 @@ class DefinicoesViewModel @Inject constructor(
     fun definirLeituraAutomatica(ligada: Boolean) {
         preferencias.definirLeituraAutomatica(ligada)
         _uiState.value = _uiState.value.copy(leituraAutomatica = ligada)
+    }
+
+    fun definirCuidadorAutorizado(autorizado: Boolean) {
+        preferencias.definirCuidadorAutorizado(autorizado)
+        _uiState.value = _uiState.value.copy(cuidadorAutorizado = autorizado)
     }
 
     // Regista a nota de satisfação como evento anónimo.

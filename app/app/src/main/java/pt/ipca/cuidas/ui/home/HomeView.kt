@@ -28,7 +28,7 @@ fun HomeView(
         viewModel.fetchResumo()
     }
 
-    val blocos = blocosHome()
+    val blocos = blocosHome(uiState.cuidadorAutorizado)
 
     val falar = buildString {
         append("Olá. ")
