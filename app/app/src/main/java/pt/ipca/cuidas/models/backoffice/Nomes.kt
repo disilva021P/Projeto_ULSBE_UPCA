@@ -1,4 +1,4 @@
-// Nomes mostrados para os tipos, módulos, ações, estados e perfis guardados no SQLite.
+// Nomes mostrados na área profissional para os tipos, módulos, ações, estados e perfis guardados no SQLite.
 package pt.ipca.cuidas.models.backoffice
 
 val TIPOS = listOf(

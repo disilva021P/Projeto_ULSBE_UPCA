@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "828715718640",
+    "project_id": "loginpdm2627",
+    "storage_bucket": "loginpdm2627.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828715718640:android:79ea25d14bf511be842f35",
+        "android_client_info": {
+          "package_name": "com.upcadiogo31504.loginpdm2627"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "828715718640-t71bnhhpsalsns80tjpfnagu0g80i20s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0-lMHfoJY4gTR17ottOdL2QhE31A67xI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "828715718640-t71bnhhpsalsns80tjpfnagu0g80i20s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828715718640:android:05d5bc1a5b8f712e842f35",
+        "android_client_info": {
+          "package_name": "pt.ipca.cuidas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "828715718640-07tnna170659n4hif4954a8qsmtim0i0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "pt.ipca.cuidas",
+            "certificate_hash": "38329a56c41f9b4a3f715a59b8f9c4183e52d87a"
+          }
+        },
+        {
+          "client_id": "828715718640-t71bnhhpsalsns80tjpfnagu0g80i20s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0-lMHfoJY4gTR17ottOdL2QhE31A67xI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "828715718640-t71bnhhpsalsns80tjpfnagu0g80i20s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -34,7 +34,7 @@ fun SinaisAlertaView(
 
     Ecra(titulo = "Sinais de alerta", textoParaOuvir = falar, modifier = modifier, navController = navController) {
         Text("Se tiver algum destes sinais, peça ajuda.", style = MaterialTheme.typography.titleLarge)
-        if (uiState.sinais.isEmpty()) Aviso("Ainda não há sinais de alerta. Os conteúdos vêm com a aplicação, aprovados pela ULSBE.")
+        if (uiState.sinais.isEmpty()) Aviso("Ainda não há sinais de alerta. Os conteúdos são publicados pela ULSBE na área profissional.")
         uiState.sinais.forEach { CartaoSinal(it, uiState.contactos) }
         AvisoNaoSubstitui()
     }

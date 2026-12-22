@@ -1,4 +1,4 @@
-// Consultas às tabelas dos conteúdos: conteudo e versao_conteudo (cada conteúdo e as suas versões).
+// Consultas às tabelas da área profissional: profissional, conteudo e versao_conteudo.
 package pt.ipca.cuidas.data.local.dao
 
 import androidx.room.Dao
@@ -6,10 +6,21 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import pt.ipca.cuidas.data.local.entidades.ConteudoEntidade
+import pt.ipca.cuidas.data.local.entidades.ProfissionalEntidade
 import pt.ipca.cuidas.data.local.entidades.VersaoEntidade
 
 @Dao
 interface BackofficeDao {
+
+    // Profissionais.
+    @Query("SELECT * FROM profissional WHERE email = :email COLLATE NOCASE")
+    fun profissionalPorEmail(email: String): ProfissionalEntidade?
+
+    @Query("SELECT * FROM profissional WHERE id = :id")
+    fun profissional(id: Long): ProfissionalEntidade?
+
+    @Insert
+    fun inserirProfissional(profissional: ProfissionalEntidade): Long
 
     // Conteúdos.
     @Query("SELECT COUNT(*) FROM conteudo")

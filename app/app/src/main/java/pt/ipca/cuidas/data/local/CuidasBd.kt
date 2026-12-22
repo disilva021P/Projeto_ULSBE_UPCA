@@ -1,5 +1,5 @@
 // Base de dados SQLite da aplicação, feita com o Room. Todos os dados ficam só no telemóvel:
-// medicação, tomas, contactos, respostas, eventos anónimos e os conteúdos aprovados (com as versões).
+// medicação, tomas, contactos, respostas, e também os conteúdos e as contas da área profissional.
 package pt.ipca.cuidas.data.local
 
 import android.content.Context
@@ -19,6 +19,7 @@ import pt.ipca.cuidas.data.local.entidades.DuvidaEntidade
 import pt.ipca.cuidas.data.local.entidades.EventoEntidade
 import pt.ipca.cuidas.data.local.entidades.HorarioEntidade
 import pt.ipca.cuidas.data.local.entidades.MedicamentoEntidade
+import pt.ipca.cuidas.data.local.entidades.ProfissionalEntidade
 import pt.ipca.cuidas.data.local.entidades.RespostaEntidade
 import pt.ipca.cuidas.data.local.entidades.TomaEntidade
 import pt.ipca.cuidas.data.local.entidades.VersaoEntidade
@@ -35,6 +36,7 @@ private const val NOME = "cuidas.db"
         RespostaEntidade::class,
         DuvidaEntidade::class,
         EventoEntidade::class,
+        ProfissionalEntidade::class,
         ConteudoEntidade::class,
         VersaoEntidade::class,
     ],
@@ -50,7 +52,7 @@ abstract class CuidasBd : RoomDatabase() {
     abstract fun eventoDao(): EventoDao
     abstract fun backofficeDao(): BackofficeDao
 
-    // RF03. Os conteúdos aprovados, e os números oficiais ficam, porque não são pessoais.
+    // RF03. Os conteúdos aprovados, as contas profissionais e os números oficiais ficam, porque não são pessoais.
     fun apagarDadosDoUtilizador() {
         runInTransaction(Runnable {
             tomaDao().apagarTodas()
@@ -63,7 +65,7 @@ abstract class CuidasBd : RoomDatabase() {
     }
 }
 
-// Cria a base de dados; na primeira vez grava os números oficiais.
+// Cria a base de dados; na primeira vez grava os números oficiais e as contas de demonstração.
 // Só é chamada uma vez, pelo AppModule (@Singleton): a app inteira usa a mesma instância (padrão Singleton),
 // porque abrir várias ligações à mesma base de dados gasta memória e pode dar conflitos.
 // As consultas são feitas fora da thread principal (Dispatchers.IO).

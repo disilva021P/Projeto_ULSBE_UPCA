@@ -40,4 +40,15 @@ sealed class Screen(val route: String) {
     object Acompanhar : Screen("acompanhar")
     object Definicoes : Screen("definicoes")
 
+    object BoEntrar : Screen("bo/entrar")
+    object BoPainel : Screen("bo")
+    object BoConteudos : Screen("bo/conteudos")
+    object BoConteudo : Screen("bo/conteudos/{id}") {
+        fun criar(id: Long) = "bo/conteudos/$id"
+    }
+    object BoNovo : Screen("bo/novo")
+    object BoVersao : Screen("bo/versoes/{id}?tipo={tipo}") {
+        // Para um conteúdo novo, o tipo escolhido segue na rota.
+        fun criar(id: Long, tipo: String? = null) = "bo/versoes/$id" + (tipo?.let { "?tipo=$it" } ?: "")
+    }
 }

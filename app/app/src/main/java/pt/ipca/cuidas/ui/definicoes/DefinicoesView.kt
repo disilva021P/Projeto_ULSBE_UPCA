@@ -1,6 +1,8 @@
 package pt.ipca.cuidas.ui.definicoes
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,10 +20,12 @@ import pt.ipca.cuidas.Screen
 import pt.ipca.cuidas.ui.components.CartaoSecao
 import pt.ipca.cuidas.ui.components.Ecra
 import pt.ipca.cuidas.ui.components.EscolhaEscala
+import pt.ipca.cuidas.ui.components.Icones
 import pt.ipca.cuidas.ui.components.LinhaInterruptor
+import pt.ipca.cuidas.ui.components.LinhaMenu
 import pt.ipca.cuidas.ui.theme.Cores
 
-// Definições: letra, leitura automática, cuidador, conteúdos, satisfação e privacidade.
+// Definições: letra, leitura automática, cuidador, conteúdos, satisfação, privacidade e acesso ao backoffice.
 @Composable
 fun DefinicoesView(
     modifier: Modifier = Modifier,
@@ -77,6 +81,12 @@ fun DefinicoesView(
                     navController.navigate(Screen.BoasVindas.route) { popUpTo(0) { inclusive = true } }
                 }
             }
+        }
+
+        // Área profissional: uma linha discreta no fim, porque a maioria das pessoas não a usa.
+        Spacer(Modifier.height(8.dp))
+        LinhaMenu("Área profissional", "Só para editores e aprovadores da ULSBE", Icones.Cadeado, cor = Cores.TextoSuave) {
+            navController.navigate(if (uiState.sessaoBackoffice) Screen.BoPainel.route else Screen.BoEntrar.route)
         }
     }
 }

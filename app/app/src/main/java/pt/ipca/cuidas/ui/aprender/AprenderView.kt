@@ -34,7 +34,7 @@ fun AprenderView(
     // Ecrã base (barra de baixo): sem botão voltar.
     Ecra(titulo = "Aprender", textoParaOuvir = falar, modifier = modifier, navController = navController, isBaseScreen = true) {
         if (uiState.temas.isEmpty()) {
-            Aviso("Ainda não há artigos. Os conteúdos vêm com a aplicação, aprovados pela ULSBE.")
+            Aviso("Ainda não há artigos. Os conteúdos são publicados pela ULSBE na área profissional.")
             return@Ecra
         }
         TituloSecao("Escolha um tema")

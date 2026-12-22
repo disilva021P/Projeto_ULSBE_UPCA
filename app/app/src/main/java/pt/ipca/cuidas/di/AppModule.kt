@@ -23,6 +23,7 @@ import pt.ipca.cuidas.data.repository.DadosUtilizadorRepositorio
 import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
 import pt.ipca.cuidas.data.repository.MedicamentoRepositorio
 import pt.ipca.cuidas.data.repository.RegistoDiasRepositorio
+import pt.ipca.cuidas.data.repository.SessaoBackoffice
 import pt.ipca.cuidas.data.repository.TomaRepositorio
 import pt.ipca.cuidas.lembretes.AgendadorLembretes
 import pt.ipca.cuidas.utils.Voz
@@ -47,7 +48,7 @@ object AppModule {
     fun provideConteudoRepositorio(app: Application, bd: CuidasBd): ConteudoRepositorio =
         ConteudoRepositorio(app, bd)
 
-    // Guarda os eventos anónimos (para os indicadores).
+    // Guarda os eventos anónimos e calcula os indicadores da área profissional.
     @Provides
     @Singleton
     fun provideIndicadoresRepositorio(bd: CuidasBd): IndicadoresRepositorio = IndicadoresRepositorio(bd)
@@ -89,6 +90,15 @@ object AppModule {
     @Provides
     @Singleton
     fun provideVoz(app: Application): Voz = Voz(app)
+
+    // Sessão do profissional na área profissional (backoffice) dentro da app.
+    @Provides
+    @Singleton
+    fun provideSessaoBackoffice(
+        bd: CuidasBd,
+        conteudos: ConteudoRepositorio,
+        indicadores: IndicadoresRepositorio,
+    ): SessaoBackoffice = SessaoBackoffice(bd, conteudos, indicadores)
 
     // Marca e desmarca os alarmes dos lembretes de cada toma.
     @Provides

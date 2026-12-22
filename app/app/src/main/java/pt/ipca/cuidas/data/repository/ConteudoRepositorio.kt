@@ -1,5 +1,5 @@
 // Conteúdos aprovados que a aplicação mostra: a versão publicada de cada conteúdo ativo, lida do SQLite (Room).
-// Os conteúdos vêm no pacote inicial da aplicação e ficam guardados com a versão publicada de cada um.
+// Os conteúdos são escritos e aprovados na área profissional, no próprio telemóvel.
 package pt.ipca.cuidas.data.repository
 
 import android.content.Context
@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import pt.ipca.cuidas.data.local.CuidasBd
+import pt.ipca.cuidas.data.local.EMAIL_APROVADOR
+import pt.ipca.cuidas.data.local.EMAIL_EDITOR
 import pt.ipca.cuidas.data.local.PacoteInicial
 import pt.ipca.cuidas.data.local.entidades.ConteudoEntidade
 import pt.ipca.cuidas.data.local.entidades.VersaoEntidade
@@ -27,7 +29,7 @@ class ConteudoRepositorio(private val context: Context, private val bd: CuidasBd
     private val _revisao = MutableStateFlow(0)
     val revisao: StateFlow<Int> = _revisao.asStateFlow()
 
-    // Chamado quando muda o que está publicado (os ecrãs leem outra vez).
+    // Chamado pela área profissional depois de mudar o que está publicado.
     fun mudou() {
         _revisao.value++
     }
@@ -76,11 +78,13 @@ class ConteudoRepositorio(private val context: Context, private val bd: CuidasBd
     }
 
     // Na primeira utilização copia o pacote que vem com a aplicação para as tabelas dos conteúdos,
-    // já publicado (versão 1 aprovada), para tudo funcionar logo.
+    // já publicado (escrito pelo editor e aprovado pelo aprovador de demonstração), para tudo funcionar logo.
     @Synchronized
     fun garantirPacoteInicial() {
         if (dao.contarConteudos() > 0) return
         val pacote = runCatching { PacoteInicial.ler(context) }.getOrNull() ?: return
+        val editor = dao.profissionalPorEmail(EMAIL_EDITOR)?.id
+        val aprovador = dao.profissionalPorEmail(EMAIL_APROVADOR)?.id
         val agora = System.currentTimeMillis()
         bd.runInTransaction(Runnable {
             pacote.itens.forEach { item ->
@@ -103,8 +107,10 @@ class ConteudoRepositorio(private val context: Context, private val bd: CuidasBd
                         opcoes = (d.optJSONArray("opcoes") ?: JSONArray()).toString(),
                         passos = (d.optJSONArray("passos") ?: JSONArray()).toString(),
                         ligacoes = (d.optJSONArray("ligacoes") ?: JSONArray()).toString(),
+                        autorId = editor,
                         criadaEm = agora,
                         submetidaEm = agora,
+                        revisorId = aprovador,
                         revistaEm = agora,
                     )
                 )

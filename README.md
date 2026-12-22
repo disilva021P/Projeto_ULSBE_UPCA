@@ -28,14 +28,14 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 ### Funcionalidades
 
 * **App do utilizador:** a minha medicação (dose, horário e para que serve, com texto simples, pictogramas e áudio), inserção por QR da receita ou à mão, lembretes e registo de tomas, perguntas de confirmação, perguntas do dia a dia (terminam sempre em ficar em casa, ligar SNS 24 ou ligar 112), dicionário, sinais de alerta, modo acessível e cuidador, e apagar todos os dados numa só ação.
-* **Área profissional (próximo passo):** edição e aprovação de conteúdos e painel de indicadores. Nesta versão os conteúdos vêm só no pacote inicial.
+* **Área profissional dentro da app (profissionais da ULSBE):** edição de conteúdos sem programação, perfis de editor e aprovador e histórico de versões. Aprovações e indicadores ainda em desenvolvimento.
 * **Integrações:** a MyULSBE abre a CUIDAS por ligação direta, sem partilha de dados pessoais (a confirmar com a Informática da ULSBE). O SNS 24 e o 112 são só destinos de encaminhamento; a app não comunica com eles.
 
 ## Stack e estrutura do repositório
 
 | Pasta | O que é | Tecnologia |
 |---|---|---|
-| `app/` | Aplicação Android do utente e do cuidador | Kotlin, Jetpack Compose, Room, Hilt, Firebase Auth (login com Google) |
+| `app/` | Aplicação Android do utente, do cuidador e dos profissionais | Kotlin, Jetpack Compose, Room, Hilt, Firebase Auth (login com Google) |
 
 Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app funciona sem internet.
 
@@ -43,7 +43,8 @@ Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app fu
 
 * O utente entra com a conta Google (Firebase Auth). Na primeira vez é precisa internet; depois a sessão fica guardada e a app abre sem internet. A conta serve só para entrar: medicação, tomas, respostas, dúvidas e contactos ficam só no Room do telemóvel. As fotografias também.
 * Na primeira utilização a app copia o pacote inicial `app/app/src/main/assets/conteudo_inicial.json` para o Room.
-* Os eventos anónimos (tipo, conteúdo e dia) ficam na tabela `evento` e vão servir para os indicadores da área profissional.
+* Os profissionais da ULSBE entram na área profissional da própria app (Definições > Área profissional). Aí escrevem conteúdos, enviam-nos para aprovação e veem o histórico de versões. O ecrã das aprovações e o dos indicadores ainda estão por fazer.
+* Os eventos anónimos (tipo, conteúdo e dia) ficam na tabela `evento` e são usados nos indicadores da área profissional.
 
 ## Identidade visual
 
@@ -64,6 +65,24 @@ Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app fu
 1. Abrir a pasta `app/` no Android Studio e esperar pela sincronização do Gradle.
 2. Correr num emulador ou telemóvel com Google Play (Android 8.0 ou superior).
 
+### Área profissional (backoffice na app)
+
+Na primeira utilização são criadas estas contas de demonstração, todas com a palavra passe `cuidas123`:
+
+* `editor@cuidas.pt` (editor);
+* `aprovador@cuidas.pt` (aprovador);
+* `admin@cuidas.pt` (os dois perfis).
+
+Há também o **modo debug**, que entra sem palavra passe como «Modo debug», com os dois perfis. Só serve para testes.
+
+* **Conteúdos:** artigos dos módulos, perguntas de compreensão, termos do dicionário, percursos do dia a dia e sinais de alerta (RF21).
+* **Ligações oficiais:** cada artigo pode ter até 3 ligações. Só são aceites endereços HTTPS de `gov.pt`, `min-saude.pt`, `dgs.pt` e `infarmed.pt`.
+* **Fluxo de aprovação (RF22):** o editor já envia para aprovação; o ecrã para aprovar ou rejeitar está em desenvolvimento.
+* **Histórico de versões (RF23).** O painel de indicadores (RF24, RF25) está em desenvolvimento.
+* **Perguntas ligadas a artigos:** cada pergunta de compreensão pertence a um artigo e aparece no «Ver se percebi» desse artigo.
+
+**Os conteúdos de exemplo têm de ser revistos e aprovados pela ULSBE antes de qualquer uso real.**
+
 ### Ecrãs da app
 
 | Ecrã | Requisitos |
@@ -83,7 +102,8 @@ Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app fu
 | Aprender: os temas uns por baixo dos outros (escolhe-se um), artigos com ligações para sites oficiais e o botão "Ver se percebi" | RF20 |
 | Dicionário em toda a app: qualquer palavra do dicionário aparece sublinhada e, ao tocar, abre o significado | RF16 |
 | Acompanhar (cuidador), só se o utente autorizar | RF19 |
-| Definições: letra, leitura automática, cuidador, satisfação, notificações dos lembretes, apagar todos os dados | RF03, RF18 |
+| Definições: letra, leitura automática, cuidador, satisfação, notificações dos lembretes, apagar todos os dados, aceder à área profissional | RF03, RF18 |
+| Área profissional (backoffice) no telemóvel: entrar, painel, conteúdos (criar, editar, submeter, retirar, repor), tudo guardado no SQLite | RF01, RF21 a RF25 |
 
 A leitura automática vem desligada. A app pergunta na primeira utilização e a escolha pode ser mudada nas Definições. O botão "Ouvir" está sempre no topo de cada ecrã.
 
@@ -109,20 +129,20 @@ app/app/src/main/java/pt/ipca/cuidas/
   di/               AppModule (@Module/@Provides: base de dados, preferências, repositórios) e
                     LembretesEntryPoint (para os BroadcastReceivers irem buscar os mesmos objetos)
   Helpers.kt        funções de extensão (datas em pt-PT, leitura de JSON)
-  models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...; backoffice/ com os nomes dos tipos e módulos)
+  models/           data classes (Medicamento, Contacto, Conteudos, RegistoDia, ...; backoffice/ para a área profissional)
   data/ResultWrapper.kt  Loading / Success / Error, usado na lista de contactos (LazyColumn)
   data/local/       base de dados Room (CuidasBd), entidades/ (tabelas), dao/ (consultas), dados iniciais,
                     preferências e pacote inicial de conteúdos
   data/remote/      login com a conta Google (AutenticacaoRepositorio) e estado da internet (Rede)
   data/repository/  repositórios usados pelos ViewModels (medicamentos, tomas, conteúdos, indicadores,
-                    eventos para os indicadores, ...)
+                    sessão e regras da área profissional, ...)
   lembretes/        alarmes e notificações das tomas
   utils/            fotos, chamadas, sites oficiais, voz e leitura de QR
   ui/theme/         Color.kt, Type.kt, Theme.kt (CuidasTheme)
   ui/components/    componentes reutilizáveis (MyTopBar, Ecra, Botoes, Cartao, Aviso, Texto, ...)
   ui/<ecrã>/        cada ecrã com XxxView.kt (Compose) e XxxViewModel.kt (XxxViewState + StateFlow):
                     home, medicamentos (+ form), historico, contactos, sinaisalerta, diaadia, aprender,
-                    compreensao, dicionario, cuidador, definicoes, boasvindas, entrar
+                    compreensao, dicionario, cuidador, definicoes, boasvindas, entrar, backoffice (+ components)
 ```
 
 ### Medicamentos da receita
@@ -139,10 +159,11 @@ A receita do SNS só traz o código CNPEM de cada medicamento, sem o nome. O med
 | `contacto` | contactos importantes; o SNS 24 e o 112 têm chave fixa e não se podem apagar |
 | `resposta`, `duvida` | resultados das perguntas e temas "ainda não percebi" |
 | `evento` | eventos anónimos, só com o dia, para os indicadores |
+| `profissional` | contas da área profissional (só o sal e o resumo SHA-256 da palavra passe) |
 | `conteudo` | cada conteúdo, o módulo, a versão publicada e se está ativo |
 | `versao_conteudo` | versões de cada conteúdo, com as respostas, os passos e as ligações em JSON |
 
-"Apagar todos os dados" apaga medicamentos, horários, tomas, respostas, dúvidas, eventos e contactos pessoais. Os conteúdos e os números oficiais ficam, porque não são pessoais.
+"Apagar todos os dados" apaga medicamentos, horários, tomas, respostas, dúvidas, eventos e contactos pessoais. Os conteúdos, as contas profissionais e os números oficiais ficam, porque não são pessoais.
 
 ## Pontos a confirmar com a ULSBE
 

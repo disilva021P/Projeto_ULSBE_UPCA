@@ -15,6 +15,7 @@ import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.data.local.Preferencias
 import pt.ipca.cuidas.data.repository.DadosUtilizadorRepositorio
 import pt.ipca.cuidas.data.repository.IndicadoresRepositorio
+import pt.ipca.cuidas.data.repository.SessaoBackoffice
 import pt.ipca.cuidas.lembretes.AgendadorLembretes
 import pt.ipca.cuidas.models.TipoEvento
 
@@ -24,11 +25,13 @@ data class DefinicoesViewState(
     val notificacoesPermitidas: Boolean = true,
     val cuidadorAutorizado: Boolean = false,
     val satisfacaoEnviada: Boolean = false,
+    val sessaoBackoffice: Boolean = false,
 )
 
 @HiltViewModel
 class DefinicoesViewModel @Inject constructor(
     private val preferencias: Preferencias,
+    private val sessaoBackoffice: SessaoBackoffice,
     private val app: Application,
     private val indicadoresRepositorio: IndicadoresRepositorio,
     private val agendadorLembretes: AgendadorLembretes,
@@ -44,6 +47,7 @@ class DefinicoesViewModel @Inject constructor(
     fun fetchDefinicoes() {
         verificarNotificacoes()
         _uiState.value = _uiState.value.copy(
+            sessaoBackoffice = sessaoBackoffice.profissional.value != null,
             escala = preferencias.escala.value,
             leituraAutomatica = preferencias.leituraAutomatica.value,
             cuidadorAutorizado = preferencias.cuidadorAutorizado.value,

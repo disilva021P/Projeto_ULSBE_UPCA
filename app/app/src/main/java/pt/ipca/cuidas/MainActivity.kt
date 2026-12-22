@@ -48,6 +48,12 @@ import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.models.Termo
 import pt.ipca.cuidas.ui.aprender.AprenderView
 import pt.ipca.cuidas.ui.aprender.ArtigoView
+import pt.ipca.cuidas.ui.backoffice.ConteudoBackofficeView
+import pt.ipca.cuidas.ui.backoffice.ConteudosBackofficeView
+import pt.ipca.cuidas.ui.backoffice.EntrarBackofficeView
+import pt.ipca.cuidas.ui.backoffice.NovoConteudoView
+import pt.ipca.cuidas.ui.backoffice.PainelBackofficeView
+import pt.ipca.cuidas.ui.backoffice.VersaoFormBackofficeView
 import pt.ipca.cuidas.ui.boasvindas.BoasVindasView
 import pt.ipca.cuidas.ui.components.LocalTermos
 import pt.ipca.cuidas.ui.compreensao.DuvidasView
@@ -236,6 +242,39 @@ class MainActivity : ComponentActivity() {
                                     DefinicoesView(navController = navController)
                                 }
 
+                                // Área profissional (backoffice no telemóvel)
+                                composable(Screen.BoEntrar.route) {
+                                    EntrarBackofficeView(navController = navController)
+                                }
+                                composable(Screen.BoPainel.route) {
+                                    PainelBackofficeView(navController = navController)
+                                }
+                                composable(Screen.BoConteudos.route) {
+                                    ConteudosBackofficeView(navController = navController)
+                                }
+                                composable(Screen.BoNovo.route) {
+                                    NovoConteudoView(navController = navController)
+                                }
+                                composable(Screen.BoConteudo.route) { backStackEntry ->
+                                    ConteudoBackofficeView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                    )
+                                }
+                                composable(
+                                    Screen.BoVersao.route,
+                                    arguments = listOf(navArgument("tipo") {
+                                        type = NavType.StringType
+                                        nullable = true
+                                        defaultValue = null
+                                    }),
+                                ) { backStackEntry ->
+                                    VersaoFormBackofficeView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
+                                        tipoNovo = backStackEntry.arguments?.getString("tipo"),
+                                    )
+                                }
                             }
                         }
                     }
