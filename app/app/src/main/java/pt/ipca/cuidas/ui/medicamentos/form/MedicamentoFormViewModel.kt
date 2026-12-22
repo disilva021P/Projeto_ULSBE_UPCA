@@ -29,6 +29,7 @@ data class MedicamentoFormViewState(
     val dataInicio: LocalDate = LocalDate.now(),
     val dataFim: LocalDate? = null,
     val horarios: List<Horario> = emptyList(),
+    val cnpem: String? = null,
     val carregado: Boolean = true,
     val isLoading: Boolean = false,
 ) {
@@ -134,11 +135,11 @@ class MedicamentoFormViewModel @Inject constructor(
         }
     }
 
-    // Guarda o medicamento e reagenda os lembretes.
+    // Guarda o medicamento (o código CNPEM da receita fica guardado com ele) e reagenda os lembretes.
     fun guardar(onSuccess: (mensagem: String) -> Unit) {
         val e = _uiState.value
         val medicamento = Medicamento(
-            e.id, e.nome, e.dose, e.paraQueServe, e.foto, e.horarios, e.dataInicio, e.dataFim,
+            e.id, e.nome, e.dose, e.paraQueServe, e.foto, e.horarios, e.dataInicio, e.dataFim, e.cnpem,
         )
         _uiState.value = e.copy(isLoading = true)
         viewModelScope.launch {
@@ -172,6 +173,7 @@ class MedicamentoFormViewModel @Inject constructor(
             dose = m.dose,
             paraQueServe = m.paraQueServe,
             dataFim = m.dataFim,
+            cnpem = m.cnpem,
         )
         m.horarios.forEach { juntarHorario(it) }
     }

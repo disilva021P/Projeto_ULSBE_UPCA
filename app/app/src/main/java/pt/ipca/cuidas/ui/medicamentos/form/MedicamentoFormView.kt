@@ -75,6 +75,10 @@ fun MedicamentoFormView(
 
         CartaoSecao("1. Nome e quantidade") {
             CampoTexto(uiState.nome, { viewModel.editarNome(it) }, "Nome do medicamento")
+            // Medicamento lido da receita: mostra o código CNPEM, que fica guardado com o medicamento.
+            uiState.cnpem?.let {
+                Text("Código da receita (CNPEM): $it", style = MaterialTheme.typography.bodyMedium, color = Cores.TextoSuave)
+            }
             CampoTexto(uiState.dose, { viewModel.editarDose(it) }, "Quantidade por toma (ex.: 1 comprimido)")
         }
 

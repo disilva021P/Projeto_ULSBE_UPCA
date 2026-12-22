@@ -38,7 +38,7 @@ class AcompanharViewModel @Inject constructor(
     fun fetchResumo() {
         _uiState.value = _uiState.value.copy(autorizado = preferencias.cuidadorAutorizado.value)
         viewModelScope.launch {
-            val registo = withContext(Dispatchers.IO) { registoDiasRepositorio.resumo() }
+            val registo = withContext(Dispatchers.IO) { registoDiasRepositorio.resumo(dias = 7) }
             val compreensao = withContext(Dispatchers.IO) { compreensaoRepositorio.resumo() }
             val duvidas = withContext(Dispatchers.IO) { compreensaoRepositorio.duvidasAbertas() }
             _uiState.value = _uiState.value.copy(registo = registo, compreensao = compreensao, duvidas = duvidas)

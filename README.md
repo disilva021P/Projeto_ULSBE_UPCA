@@ -125,6 +125,10 @@ app/app/src/main/java/pt/ipca/cuidas/
                     compreensao, dicionario, cuidador, definicoes, boasvindas, entrar
 ```
 
+### Medicamentos da receita
+
+A receita do SNS só traz o código CNPEM de cada medicamento, sem o nome. O medicamento fica "Medicamento <código>" e o nome escreve-se no formulário. O código CNPEM fica guardado na coluna `cnpem` da tabela `medicamento` e aparece no formulário.
+
 ## Base de dados (SQLite com Room, versão 1)
 
 | Tabela | Conteúdo |
