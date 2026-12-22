@@ -14,3 +14,5 @@ _backup-*.zip
 
 # Configuração do Firebase (chaves do projeto)
 google-services.json
+
+/.idea/
