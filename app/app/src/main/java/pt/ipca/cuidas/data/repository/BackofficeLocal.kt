@@ -188,7 +188,7 @@ class BackofficeLocal(
     suspend fun rejeitar(versaoId: Long, comentario: String) {
         noSqlite {
             val revisor = exigirAprovador()
-            if (comentario.isBlank()) throw RegraNegocio("Escreva um comentário a explicar o que deve ser corrigido.")
+            if (comentario.isEmpty()) throw RegraNegocio("Escreva um comentário a explicar o que deve ser corrigido.")
             val v = obterVersao(versaoId)
             if (v.estado != "PENDENTE") throw RegraNegocio("Só é possível rejeitar versões a aguardar aprovação.")
             dao.atualizarVersao(

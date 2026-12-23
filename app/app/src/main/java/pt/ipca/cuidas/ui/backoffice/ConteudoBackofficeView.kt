@@ -77,6 +77,11 @@ fun ConteudoBackofficeView(
                         BotaoSecundario("Submeter para aprovação", icone = Icones.Confirmar) { viewModel.submeter(emCurso.id) }
                     }
                 }
+                if (p.podeAprovar && emCurso?.estado == "PENDENTE") {
+                    BotaoPrincipal("Rever esta versão", icone = Icones.Certo) {
+                        navController.navigate(Screen.BoRevisao.criar(emCurso.id))
+                    }
+                }
 
                 // Só a versão em curso aparece inteira; a publicada abre-se se for pedida.
                 d.publicada?.let { publicada ->

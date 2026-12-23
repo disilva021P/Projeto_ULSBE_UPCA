@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="843a1770-f378-4cf7-b507-4e24639884c8" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/assets/conteudo_inicial.json" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/assets/conteudo_inicial.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/CuidasApp.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/CuidasApp.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/DestinoExterno.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/DestinoExterno.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/Helpers.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/Helpers.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/Screen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/Screen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/ResultWrapper.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/ResultWrapper.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/CuidasBd.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/CuidasBd.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/DadosIniciais.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/DadosIniciais.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/PacoteInicial.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/PacoteInicial.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/Preferencias.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/Preferencias.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/BackofficeDao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/BackofficeDao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/CompreensaoDao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/CompreensaoDao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/ContactoDao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/ContactoDao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/EventoDao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/EventoDao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/MedicamentoDao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/MedicamentoDao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/TomaDao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/dao/TomaDao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/ContactoEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/ContactoEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/ConteudoEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/ConteudoEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/DuvidaEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/DuvidaEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/EventoEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/EventoEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/HorarioEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/HorarioEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/MedicamentoEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/MedicamentoEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/RespostaEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/RespostaEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/TomaEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/TomaEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/VersaoEntidade.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/local/entidades/VersaoEntidade.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/remote/AutenticacaoRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/remote/AutenticacaoRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/remote/Rede.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/remote/Rede.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/CompreensaoRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/CompreensaoRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/ContactoRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/ContactoRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/ConteudoRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/ConteudoRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/DadosUtilizadorRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/DadosUtilizadorRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/IndicadoresRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/IndicadoresRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/MedicamentoRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/MedicamentoRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/RegistoDiasRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/RegistoDiasRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/TomaRepositorio.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/data/repository/TomaRepositorio.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/di/AppModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/di/AppModule.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/di/LembretesEntryPoint.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/di/LembretesEntryPoint.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/AgendadorLembretes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/AgendadorLembretes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/ArranqueReceiver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/ArranqueReceiver.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/LembreteReceiver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/LembreteReceiver.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/Notificacoes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/Notificacoes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/TomaReceiver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/lembretes/TomaReceiver.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Contacto.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Contacto.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/ContactosServico.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/ContactosServico.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Conteudos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Conteudos.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Duvida.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Duvida.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Medicamento.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/Medicamento.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/TipoEvento.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/TipoEvento.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/backoffice/ModelosBackoffice.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/backoffice/ModelosBackoffice.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/backoffice/Nomes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/models/backoffice/Nomes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/AprenderView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/AprenderView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/AprenderViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/AprenderViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/ArtigoView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/ArtigoView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/ArtigoViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/ArtigoViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/EscolhaTema.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/EscolhaTema.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/LigacoesOficiais.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/aprender/LigacoesOficiais.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/boasvindas/BoasVindasView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/boasvindas/BoasVindasView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/boasvindas/BoasVindasViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/boasvindas/BoasVindasViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/boasvindas/EscolhaLeitura.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/boasvindas/EscolhaLeitura.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/BarraNavegacao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/BarraNavegacao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/BlocoQuadrado.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/BlocoQuadrado.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Botoes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Botoes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Cartao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Cartao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/CartaoLinhas.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/CartaoLinhas.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Ecra.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Ecra.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaEscala.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaEscala.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaLista.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaLista.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaSegmentada.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaSegmentada.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaSimNao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/EscolhaSimNao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Icones.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Icones.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Locais.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Locais.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/OpcaoEscolha.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/OpcaoEscolha.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Responsivo.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Responsivo.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Secao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Secao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Texto.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/components/Texto.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/DuvidasView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/DuvidasView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/DuvidasViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/DuvidasViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/IconeGrande.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/IconeGrande.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/PerguntasView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/PerguntasView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/PerguntasViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/compreensao/PerguntasViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/BotaoLigar.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/BotaoLigar.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactoFormView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactoFormView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactoFormViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactoFormViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactosView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactosViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/contactos/ContactosViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/ApagarDados.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/ApagarDados.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/DefinicoesView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/DefinicoesView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/DefinicoesViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/DefinicoesViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/SecaoNotificacoes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/SecaoNotificacoes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/SecaoSatisfacao.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/definicoes/SecaoSatisfacao.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/DestinoPercurso.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/DestinoPercurso.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/DiaADiaView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/DiaADiaView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/DiaADiaViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/DiaADiaViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/PercursoView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/PercursoView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/PercursoViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/diaadia/PercursoViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/dicionario/DicionarioView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/dicionario/DicionarioView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/dicionario/DicionarioViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/dicionario/DicionarioViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/entrar/EntrarView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/entrar/EntrarView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/entrar/EntrarViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/entrar/EntrarViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/CirculoDia.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/CirculoDia.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/DiaHistoricoView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/DiaHistoricoView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/DiaHistoricoViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/DiaHistoricoViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/HistoricoView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/HistoricoView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/HistoricoViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/HistoricoViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/LinhaRegistoDia.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/LinhaRegistoDia.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/TrackerSemana.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/historico/TrackerSemana.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/BlocosHome.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/BlocosHome.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/GrelhaBlocos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/GrelhaBlocos.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/HomeView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/HomeView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/HomeViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/home/HomeViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/CartaoToma.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/CartaoToma.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/LinhaMedicamento.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/LinhaMedicamento.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/MedicamentoSemHorario.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/MedicamentoSemHorario.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/MedicamentosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/MedicamentosView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/MedicamentosViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/MedicamentosViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/ResumoHoje.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/ResumoHoje.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/TodosMedicamentosView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/TodosMedicamentosView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/TodosMedicamentosViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/TodosMedicamentosViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/CampoHoras.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/CampoHoras.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/EscolhaParaQueServe.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/EscolhaParaQueServe.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/MedicamentoFormView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/MedicamentoFormView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/MedicamentoFormViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/medicamentos/form/MedicamentoFormViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/sinaisalerta/CartaoSinal.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/sinaisalerta/CartaoSinal.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/sinaisalerta/SinaisAlertaView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/sinaisalerta/SinaisAlertaView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/sinaisalerta/SinaisAlertaViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/sinaisalerta/SinaisAlertaViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/theme/Color.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/ui/theme/Color.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/utils/LeituraQr.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/utils/LeituraQr.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/utils/SitesOficiais.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/app/src/main/java/pt/ipca/cuidas/utils/SitesOficiais.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/gradle/libs.versions.toml" beforeDir="false" afterPath="$PROJECT_DIR$/app/gradle/libs.versions.toml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MpBnqOo9OHnlp1LOQaYHFO0ROC" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/HP/OneDrive/Documentos/IPCA/3ANO/trabalhoia/Projeto_ULSBE_UPCA"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="843a1770-f378-4cf7-b507-4e24639884c8" name="Changes" comment="" />
+      <created>1796037798264</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796037798264</updated>
+    </task>
+    <servers />
+  </component>
+</project>

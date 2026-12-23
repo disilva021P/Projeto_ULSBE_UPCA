@@ -51,4 +51,8 @@ sealed class Screen(val route: String) {
         // Para um conteúdo novo, o tipo escolhido segue na rota.
         fun criar(id: Long, tipo: String? = null) = "bo/versoes/$id" + (tipo?.let { "?tipo=$it" } ?: "")
     }
+    object BoAprovacoes : Screen("bo/aprovacoes")
+    object BoRevisao : Screen("bo/aprovacoes/{id}") {
+        fun criar(id: Long) = "bo/aprovacoes/$id"
+    }
 }

@@ -48,11 +48,13 @@ import kotlinx.coroutines.withContext
 import pt.ipca.cuidas.models.Termo
 import pt.ipca.cuidas.ui.aprender.AprenderView
 import pt.ipca.cuidas.ui.aprender.ArtigoView
+import pt.ipca.cuidas.ui.backoffice.AprovacoesBackofficeView
 import pt.ipca.cuidas.ui.backoffice.ConteudoBackofficeView
 import pt.ipca.cuidas.ui.backoffice.ConteudosBackofficeView
 import pt.ipca.cuidas.ui.backoffice.EntrarBackofficeView
 import pt.ipca.cuidas.ui.backoffice.NovoConteudoView
 import pt.ipca.cuidas.ui.backoffice.PainelBackofficeView
+import pt.ipca.cuidas.ui.backoffice.RevisaoBackofficeView
 import pt.ipca.cuidas.ui.backoffice.VersaoFormBackofficeView
 import pt.ipca.cuidas.ui.boasvindas.BoasVindasView
 import pt.ipca.cuidas.ui.components.LocalTermos
@@ -273,6 +275,15 @@ class MainActivity : ComponentActivity() {
                                         navController = navController,
                                         id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
                                         tipoNovo = backStackEntry.arguments?.getString("tipo"),
+                                    )
+                                }
+                                composable(Screen.BoAprovacoes.route) {
+                                    AprovacoesBackofficeView(navController = navController)
+                                }
+                                composable(Screen.BoRevisao.route) { backStackEntry ->
+                                    RevisaoBackofficeView(
+                                        navController = navController,
+                                        id = backStackEntry.arguments?.getString("id")?.toLongOrNull() ?: 0L,
                                     )
                                 }
                             }

@@ -28,7 +28,7 @@ A CUIDAS ajuda o utilizador a perceber a sua medicação e **confirma essa compr
 ### Funcionalidades
 
 * **App do utilizador:** a minha medicação (dose, horário e para que serve, com texto simples, pictogramas e áudio), inserção por QR da receita ou à mão, lembretes e registo de tomas, perguntas de confirmação, perguntas do dia a dia (terminam sempre em ficar em casa, ligar SNS 24 ou ligar 112), dicionário, sinais de alerta, modo acessível e cuidador, e apagar todos os dados numa só ação.
-* **Área profissional dentro da app (profissionais da ULSBE):** edição de conteúdos sem programação, perfis de editor e aprovador e histórico de versões. Aprovações e indicadores ainda em desenvolvimento.
+* **Área profissional dentro da app (profissionais da ULSBE):** edição de conteúdos sem programação, perfis de editor e aprovador, histórico de versões. Painel de indicadores em desenvolvimento.
 * **Integrações:** a MyULSBE abre a CUIDAS por ligação direta, sem partilha de dados pessoais (a confirmar com a Informática da ULSBE). O SNS 24 e o 112 são só destinos de encaminhamento; a app não comunica com eles.
 
 ## Stack e estrutura do repositório
@@ -43,7 +43,7 @@ Ainda não há backend: tudo fica na base de dados Room do telemóvel e a app fu
 
 * O utente entra com a conta Google (Firebase Auth). Na primeira vez é precisa internet; depois a sessão fica guardada e a app abre sem internet. A conta serve só para entrar: medicação, tomas, respostas, dúvidas e contactos ficam só no Room do telemóvel. As fotografias também.
 * Na primeira utilização a app copia o pacote inicial `app/app/src/main/assets/conteudo_inicial.json` para o Room.
-* Os profissionais da ULSBE entram na área profissional da própria app (Definições > Área profissional). Aí escrevem conteúdos, enviam-nos para aprovação e veem o histórico de versões. O ecrã das aprovações e o dos indicadores ainda estão por fazer.
+* Os profissionais da ULSBE entram na área profissional da própria app (Definições > Área profissional). Aí escrevem conteúdos, enviam-nos para aprovação, aprovam ou rejeitam, veem o histórico de versões. O ecrã dos indicadores ainda está por fazer. Quando uma versão é aprovada, passa logo a aparecer na app.
 * Os eventos anónimos (tipo, conteúdo e dia) ficam na tabela `evento` e são usados nos indicadores da área profissional.
 
 ## Identidade visual
@@ -77,7 +77,7 @@ Há também o **modo debug**, que entra sem palavra passe como «Modo debug», c
 
 * **Conteúdos:** artigos dos módulos, perguntas de compreensão, termos do dicionário, percursos do dia a dia e sinais de alerta (RF21).
 * **Ligações oficiais:** cada artigo pode ter até 3 ligações. Só são aceites endereços HTTPS de `gov.pt`, `min-saude.pt`, `dgs.pt` e `infarmed.pt`.
-* **Fluxo de aprovação (RF22):** o editor já envia para aprovação; o ecrã para aprovar ou rejeitar está em desenvolvimento.
+* **Fluxo de aprovação (RF22):** o editor envia para aprovação e outro profissional aprova ou rejeita. Ninguém aprova uma versão escrita por si.
 * **Histórico de versões (RF23).** O painel de indicadores (RF24, RF25) está em desenvolvimento.
 * **Perguntas ligadas a artigos:** cada pergunta de compreensão pertence a um artigo e aparece no «Ver se percebi» desse artigo.
 
@@ -103,7 +103,7 @@ Há também o **modo debug**, que entra sem palavra passe como «Modo debug», c
 | Dicionário em toda a app: qualquer palavra do dicionário aparece sublinhada e, ao tocar, abre o significado | RF16 |
 | Acompanhar (cuidador), só se o utente autorizar | RF19 |
 | Definições: letra, leitura automática, cuidador, satisfação, notificações dos lembretes, apagar todos os dados, aceder à área profissional | RF03, RF18 |
-| Área profissional (backoffice) no telemóvel: entrar, painel, conteúdos (criar, editar, submeter, retirar, repor), tudo guardado no SQLite | RF01, RF21 a RF25 |
+| Área profissional (backoffice) no telemóvel: entrar, painel, conteúdos (criar, editar, submeter, retirar, repor), aprovações, tudo guardado no SQLite | RF01, RF21 a RF25 |
 
 A leitura automática vem desligada. A app pergunta na primeira utilização e a escolha pode ser mudada nas Definições. O botão "Ouvir" está sempre no topo de cada ecrã.
 

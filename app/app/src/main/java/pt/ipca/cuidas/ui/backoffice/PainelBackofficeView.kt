@@ -14,6 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import pt.ipca.cuidas.Screen
+import pt.ipca.cuidas.ui.backoffice.components.Carga
 import pt.ipca.cuidas.ui.backoffice.components.ExigirSessao
 import pt.ipca.cuidas.ui.backoffice.components.MostrarCarga
 import pt.ipca.cuidas.ui.backoffice.components.Numero
@@ -25,7 +26,7 @@ import pt.ipca.cuidas.ui.components.LinhaMenu
 import pt.ipca.cuidas.ui.components.TituloSecao
 import pt.ipca.cuidas.ui.theme.Cores
 
-// Painel da área profissional: números principais e acesso aos conteúdos.
+// Painel da área profissional: números principais e acesso a conteúdos e aprovações.
 @Composable
 fun PainelBackofficeView(
     modifier: Modifier = Modifier,
@@ -64,8 +65,19 @@ fun PainelBackofficeView(
             LinhaMenu("Conteúdos", "Criar e editar artigos, perguntas e termos", Icones.Livro) {
                 navController.navigate(Screen.BoConteudos.route)
             }
-            // TODO: aprovações e indicadores ainda por fazer (os dados já estão no BackofficeLocal).
-            Text("Aprovações e indicadores: em desenvolvimento.", style = MaterialTheme.typography.bodyMedium, color = Cores.TextoSuave)
+            if (p.podeAprovar) {
+                val pendentes = (uiState.resumo as? Carga.Pronto)?.dados?.pendentes
+                val descricao = when (pendentes) {
+                    null -> "Versões à espera de aprovação"
+                    1L -> "1 versão à espera"
+                    else -> "$pendentes versões à espera"
+                }
+                LinhaMenu("Aprovações", descricao, Icones.Certo) {
+                    navController.navigate(Screen.BoAprovacoes.route)
+                }
+            }
+            // TODO: painel de indicadores ainda por fazer.
+            Text("Indicadores: em desenvolvimento.", style = MaterialTheme.typography.bodyMedium, color = Cores.TextoSuave)
             Spacer(Modifier.height(8.dp))
             BotaoSecundario("Terminar sessão", icone = Icones.Sair, altura = 52.dp) {
                 viewModel.terminarSessao { navController.popBackStack(Screen.Definicoes.route, inclusive = false) }
